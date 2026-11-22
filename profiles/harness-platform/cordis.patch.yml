@@ -6,7 +6,7 @@
         displayName: 业务模型
         api: openai-completions
         baseURL: http://172.16.138.233:8000/v1
-        apiKeyEnv: LOCAL_LLM_API_KEY
+        apiKeyEnv: !!js "process.env.HEP_LLM_API_KEY_PROVIDER === 'local-qwen' && process.env.HEP_LLM_API_KEY_FILE ? 'HEP_MANAGED_LLM_API_KEY' : 'LOCAL_LLM_API_KEY'"
         models:
           - id: Qwen3.8-27B
             name: Qwen3.8-27B
@@ -17,7 +17,7 @@
         displayName: MiMo
         api: openai-completions
         baseURL: https://token-plan-cn.xiaomimimo.com/v1
-        apiKeyEnv: XIAOMI_TOKEN_PLAN_CN_API_KEY
+        apiKeyEnv: !!js "process.env.HEP_LLM_API_KEY_PROVIDER === 'xiaomi-token-plan-cn' && process.env.HEP_LLM_API_KEY_FILE ? 'HEP_MANAGED_LLM_API_KEY' : 'XIAOMI_TOKEN_PLAN_CN_API_KEY'"
         models:
           - id: mimo-v2.6-flash
             name: MiMo-V2.6-Flash
@@ -33,5 +33,6 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: local-qwen
-    model: Qwen3.8-27B
+    provider: !!js process.env.HEP_LLM_PROVIDER ?? 'local-qwen'
+    model: !!js process.env.HEP_LLM_MODEL ?? 'Qwen3.8-27B'
+    reasoningEffort: !!js process.env.HEP_LLM_REASONING_EFFORT
