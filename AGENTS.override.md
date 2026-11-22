@@ -9,3 +9,5 @@
 根据变更检查实际 Profile/Skill 装载，并通过新建的管理会话验证受影响的理解、工具调用与效果。静态检查与真实模型结果分别说明。跨仓事项查阅父工作区 AGENTS.md（存在时）；按用户授权连续完成实现、验证和提交。
 
 完成任务前运行 `hep check`。检查失败先修复或登记附理由、期限的豁免，见[ADR-0002](../harness-engineering-platform/docs/adr/0002-checks.md)。
+
+研发指引、生成物、运行记录与提交格式分别见 C-AGENTS-01、C-SSOT-06、C-SEC-01、C-COMMIT-01。
