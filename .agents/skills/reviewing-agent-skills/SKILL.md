@@ -13,7 +13,7 @@ metadata:
 
 ## 目标与边界
 
-本入口维护管理助手与业务运行 Skill 的审查方法；平台程序研发 Skill 使用[程序仓审查入口](https://github.com/wr5912/harness-engineering-platform/blob/main/.agents/skills/reviewing-agent-skills/SKILL.md)，共享开发投影治理使用工作区 `hep-skill-governance`。
+本入口维护管理助手与业务运行 Skill 的审查方法；平台程序研发 Skill 使用工作区的 `hep-code-review`，共享开发投影治理使用工作区 `hep-skill-governance`。
 
 严格审查 Skill 的规范性、内容完整性和工整性，并按本次范围判断技能集合、主/子智能体分工、调用流程及实际收益。结论必须有来源、定位及检查覆盖记录；格式可读、静态零命中、官方验证器成功、原生加载成功和业务有效分别判断。
 

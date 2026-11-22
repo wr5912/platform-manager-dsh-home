@@ -35,3 +35,6 @@ artifacts/
 evidence/
 screenshots/
 *.tsbuildinfo
+
+# 工作区同步生成的研发 Skill。
+/.codex/skills/hep-code-review
