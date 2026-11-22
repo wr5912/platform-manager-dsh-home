@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "C-DATA-01",
+    "C-SSOT-06",
+    "C-COMMIT-01",
+    "C-SEC-01",
+    "C-PORT-01",
+    "C-DOC-02",
+    "C-TEST-01",
+    "C-REV-01"
+  ],
+  "test_suites": {
+    "python": [
+      "tests/**/test_*.py",
+      ".agents/skills/kev-training/scripts/tests/**/test_*.py",
+      ".agents/skills/reviewing-agent-skills/tests/**/test_*.py"
+    ]
+  }
+}
