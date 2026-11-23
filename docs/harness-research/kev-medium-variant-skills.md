@@ -101,7 +101,7 @@ KEV 套件保留 5 个顶层入口；与已有 compute-variant-research、decisi
 
 ## 程序侧仍需接入的能力
 
-下表是 KEV 套件首次接入时记录的程序能力边界，依据固定为 [19a877e3](https://github.com/wr5912/harness-engineering-platform/tree/19a877e337a288cc4364d1fbe0f440e65030ff37)。下表保留该固定版本的观察，当前入口与训练回执合同见[算力变体方法](compute-variants.md#kev-中算力变体当前平台的办理路径)，不能用历史表推断当前工具能力。
+下表是 KEV 套件首次接入时记录的程序能力边界，依据固定为 [19a877e3](https://github.com/wr5912/harness-engineering-platform/tree/19a877e337a288cc4364d1fbe0f440e65030ff37)。下表保留该固定版本的观察，当前入口与训练回执合同见[算力变体方法](compute-variants.md#按需进入-kev)，不能用历史表推断当前工具能力。
 
 | 当前边界 | 后续程序侧最小工作 |
 |---|---|
