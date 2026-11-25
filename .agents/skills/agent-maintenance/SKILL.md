@@ -50,12 +50,14 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 ## 页面与浏览器核验
 
-涉及平台页面或已登记业务实例的页面加载、交互、插件激活、入口可达性或界面证据时，使用平台原生 `platform_browser` 的 `inspect`。该能力由平台锁定的 DSH Runtime 提供，不在管理助手 HOME 另装 Playwright 或 Chromium。
+实例名称已知时用 `platform_instances` 的 `detail`，按需用 `url` 补查登记入口或用 `logs` 排障。MCP 连接用 `platform_mcp` 的 `configuration` 或 `test` 核对，评测结果用 `platform_agents` 的 `runs/show` 回读。已有接口能提供任务所需证据时，直接使用接口结果，避免重复查看内部文件或重复探测。
+
+需要确认实际页面加载、插件在页面内的激活效果、交互或视觉证据时，使用平台原生 `platform_browser inspect`。该能力由平台锁定的 DSH Runtime 提供，不在管理助手 HOME 另装 Playwright 或 Chromium。
 
 1. 目标使用 `target: {kind: "platform", page: ...}` 或 `target: {kind: "instance", name: ...}`；页面枚举和实例名称先从当前工具回执取得，不猜测入口 URL。
 2. 操作只使用合同允许的 `role`、`label`、`text`、`placeholder` 或 `test_id` 定位器，以及必要的 `click`、`fill`、`press`、`wait_for`；需要证据时请求 `viewport`、`full_page` 或元素截图。
-3. 先核对 API/实例状态，再进行 UI smoke。浏览器回执只能证明页面和交互层结果；业务功能、模型效果和外部服务仍须用对应 API、真实 Run 或 MCP 回执验证。
-4. 保存并引用回执中的 snapshot、actions、screenshot 和 trace 证据。认证、镜像或驱动失败时修复平台运行配置并重试，不绕过平台工具调用任意 shell 浏览器。
+3. 同一目标的导航、交互和结果检查合在一个 `actions` 中。仅在需要视觉证据时请求截图，已有回执足以作答时结束检查。
+4. 业务功能、模型效果和外部服务用对应 API、真实 Run 或 MCP 回执验证。页面检查保留任务需要的 snapshot、actions、screenshot 或 trace。认证、镜像或驱动失败时先核对对应运行配置。
 
 ## 进入研究改进
 
