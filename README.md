@@ -1,6 +1,6 @@
 # 平台管理助手 DSH Home
 
-本仓库以文件保存平台管理助手的原生 Harness：原则、技能、研究方法和稳定 Profile。Harness 资产不写入数据库。初始化后的目录同时作为实际 DSH HOME；会话、附件、身份、反馈、工作区登记和生成配置保存在这里，运行状态由 Git 忽略；凭据可按任务需要随所属配置纳入 Git。
+本仓库以文件保存平台管理助手的原生 Harness：原则、技能、研究方法和稳定 Profile。Harness 资产不写入数据库。初始化后的目录同时作为实际 DSH HOME；会话、附件、身份、反馈、工作区登记和生成配置保存在这里，运行状态由 Git 忽略；凭据可按任务需要随所属配置纳入 Git。用户明确排除的 DeepSeek API Key 保留在 Git 工作树之外，不提交或推送到 GitHub。
 
 运行环境使用 Node.js 24.9+、Python 3.10+。从匹配程序仓运行 `platform/hep platform prepare`；入口统一加载环境，直接脚本使用五仓 `tools/with-env.sh` 或程序 `platform/tool-env.sh`，无需逐条 export 解释器和业务路径。Python 测试使用 pytest。`hep-lab` 将本目录登记为管理助手 HOME，独立安装默认使用数据根 `.local/platform-home`；同一工作区使用统一入口解析出的这一份 HOME。
 
@@ -11,6 +11,10 @@
 | `studio-dev` | 原生基础组合，供开发扩展 |
 
 原生 bundle 从匹配的 DSH 安装解析；平台插件及路径 Overlay 由 `prepare` 构建，生成文件不绑定源仓。用户自行创建的 `web`、`web-source` Profile 可共存，平台不依赖它们。
+
+`harness-platform` 默认启用 `dsh-plugin-subscriptions`，由 DSH 原生 Profile 装载。Profile 锁定 npm 发布版本，离线安装包携带打包时已安装的依赖。安装时订阅依赖不可取得，或 DSH 启动时跳过订阅 bundle，管理助手继续使用部署环境配置的默认模型，默认来源为 `local-qwen/Qwen3.8-27B`。 [DSH 插件打包与发布规范](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
+
+可在 DSH 设置中授权 Codex，随后在模型选择器中选用其订阅模型。订阅查询和请求失败由订阅入口或相应会话显示，已选用 Codex 的会话可以手动切换模型。新安装的订阅授权由现场配置，部署更新保留目标 HOME 中已有的授权状态。
 
 含数据的部署包保存现场配置和完整 HOME 状态；更新保留目标现场状态。会话、附件、反馈、身份及凭据需要随包备份和恢复，日志、缓存与依赖可重建。部署包含秘密，应作为私有运行制品保存。
 

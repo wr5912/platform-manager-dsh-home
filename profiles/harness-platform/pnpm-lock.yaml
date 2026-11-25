@@ -14,6 +14,10 @@ importers:
       dsh-think-zh:
         specifier: github:Len7183/DSH-Think-zh#2ba0a1e338410b44c07f221087907e210ad65b59
         version: https://codeload.github.com/Len7183/DSH-Think-zh/tar.gz/2ba0a1e338410b44c07f221087907e210ad65b59
+    optionalDependencies:
+      dsh-plugin-subscriptions:
+        specifier: 0.9.14
+        version: 0.9.14
 
 packages:
 
@@ -49,6 +53,17 @@ packages:
         optional: true
       snappyjs:
         optional: true
+
+  dsh-plugin-subscriptions@0.9.14:
+    resolution: {integrity: sha512-CxWi3GUj11Hnjpvz6t00ByT/IZ4vR+JJ1SQHBQx1A2HsRGeOzfUjbVvdxIsieoJcbWaqYlKi4mvr/PgNSCAE6w==}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1 || 4.0.5-alpha.1 || 4.0.5-alpha.2
+      '@deepseek-ai/dsh-attachment': '>=0.2.0-rc.2 || >=0.2.1-0 || >=0.2.2-0'
+      '@deepseek-ai/dsh-home-paths': '>=0.2.0-rc.2 || >=0.2.1-0 || >=0.2.2-0'
+      '@deepseek-ai/dsh-llm': '>=0.2.0-rc.2 || >=0.2.1-0 || >=0.2.2-0'
+      '@deepseek-ai/dsh-tools': '>=0.2.0-rc.2 || >=0.2.1-0 || >=0.2.2-0'
+      '@deepseek-ai/dsh-web': '>=0.2.0-rc.2 || >=0.2.1-0 || >=0.2.2-0'
+      '@deepseek-ai/schemastery': ^3.18.1 || 3.18.5-alpha.1 || 3.18.5-alpha.2
 
   dsh-think-zh@https://codeload.github.com/Len7183/DSH-Think-zh/tar.gz/2ba0a1e338410b44c07f221087907e210ad65b59:
     resolution: {gitHosted: true, integrity: sha512-TZTkwd0pqVMWW1c4xQr84aTsQC30V+Lyx0USDFKwe7OIaPiiEjfcAA4zRsNjU0dSTExAZkl+rbb3TX8slPzTcw==, tarball: https://codeload.github.com/Len7183/DSH-Think-zh/tar.gz/2ba0a1e338410b44c07f221087907e210ad65b59}
@@ -196,6 +211,10 @@ packages:
     resolution: {integrity: sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==}
     engines: {node: '>=18'}
 
+  undici@7.30.2:
+    resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
+    engines: {node: '>=20.18.1'}
+
   webidl-conversions@7.0.0:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
     engines: {node: '>=12'}
@@ -245,6 +264,11 @@ snapshots:
   dmdb@1.0.52452:
     dependencies:
       iconv-lite: 0.5.2
+
+  dsh-plugin-subscriptions@0.9.14:
+    dependencies:
+      undici: 7.30.2
+    optional: true
 
   dsh-think-zh@https://codeload.github.com/Len7183/DSH-Think-zh/tar.gz/2ba0a1e338410b44c07f221087907e210ad65b59: {}
 
@@ -353,6 +377,9 @@ snapshots:
   tr46@5.1.1:
     dependencies:
       punycode: 2.3.1
+
+  undici@7.30.2:
+    optional: true
 
   webidl-conversions@7.0.0: {}
 
