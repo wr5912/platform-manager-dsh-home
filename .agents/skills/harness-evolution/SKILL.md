@@ -18,4 +18,6 @@ description: 改进业务仓中的 DSH Harness，核对当前或固定 Git 来�
 
 按 `research-eval` 选择实际 Case、比较环境与新 Run。业务 `evaluation.md` 是当前用例唯一来源，Run 冻结本次来源和输入；同次比较不改变口径，历史结果不改写。构建通过不表示实例已加载，按 `platform_instances` 的资产状态与重载回执核对，再验证新 Session 的实际行为。
 
-需要保存本轮观察时按[观察与结论](references/decision-update.md)维护所属业务文档，引用实际 Run、反例、回归、限制与下一步；只查询时仅报告。结论可为 adopt、continue、reject 或 inconclusive，说明证据与适用范围，不把采纳意见写成实例切换或发布成功。
+### 保存观察与结论
+
+用户授权保存时，接收实际业务 Agent、来源、Run、取舍、反例、回归及限制。按[观察与结论](references/decision-update.md)维护所属业务文档并返回回读位置及摘要。摘要冲突先重读，状态未知查询实际文件。只查询时返回观察。结论可为 adopt、continue、reject 或 inconclusive，说明证据与适用范围，实例切换和发布以各自回执为准。

@@ -12,6 +12,6 @@ description: 核对同一业务智能体的多个固定 Git 来源，保留有�
 3. 目标为授权的 `business:<id>` 当前工作树。用 `edit/read` 获取目标摘要，以完整正文通过 `edit/preview`、`edit/apply` 保存；源内容与目标摘要分别核对，移动和引用变更同批。二进制、截断正文或无法完整处理的文件不能用空内容冒充完成。并行修改发生冲突时重读，不覆盖他人修改。
 4. 对真实 Managed 依赖和制品使用 `assets/dependencies/prepare`、`assets/build-preview`、`assets/build`，再通过 `platform_instances` 核对并重载明确目标。构建、当前装载和来源自身测试分别取证，不能互相替代。
 5. 按 `research-eval` 执行各来源关键能力和共同场景，读取新的 Run、轨迹、产物与实际装载回执。失败、回归与未覆盖能力保留；仅有文件保存或容器运行不能宣布集成完成。
-6. 用[观察与结论](../harness-evolution/references/decision-update.md)保存授权范围内的取舍与实际证据；不改写来源或历史 Run，不自动提交、推送或切换其他实例。
+6. 用户授权保存时，将目标业务与固定来源、实际 Run、融合取舍、回归和限制交给 [harness-evolution 的保存入口](../harness-evolution/SKILL.md#保存观察与结论)，沿其回读与恢复约定继续。来源与历史 Run 保持原样，提交、推送和实例切换分别遵循其授权。
 
 每步以当前返回的来源、ID 和摘要继续。未知写入先查询实际状态，不重复执行；用户取消停止依赖步骤。未核对的来源不作全称结论，资源优化或训练结果也不构成排除其他有效能力的依据。

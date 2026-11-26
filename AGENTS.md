@@ -26,7 +26,7 @@
 
 ## 定位与任务入口
 
-- 【判断】用平台 `context` 的 `workspace.id`、`asset_root`、`program_root` 和 `local_state_root` 确认实际对象。仅绑定原生 `manager-workspace/`，其中 data 和 business-agents 为真实 Git 工作树，其他程序或 HOME 不作为业务 cwd。范围以 `config/assistant-workspace.json` 为准。
+- 【判断】用平台 `context` 的 `workspace.id`、`program_root` 和 `business_workspace` 确认实际对象。仅绑定原生 `manager-workspace/`，其中 data 和 business-agents 为真实 Git 工作树。程序仓和 HOME 各按自身用途使用。范围以 `config/assistant-workspace.json` 为准。
 - 【判断】固定任务目标优先于页面位置。当前用 `business:<id>`，固定版本用 `business:<id>@<URL编码的tag或commit>`；分别核对实际装载和证据。推荐或排除只覆盖已经核对的来源。
 - 【判断】按用户指定 Skill 执行。未指定时用 [workspace-management](.agents/skills/workspace-management/SKILL.md) 选择任务入口，交付表达使用 [user-facing-output](.agents/skills/user-facing-output/SKILL.md)。研究按[方法索引](docs/harness-research/README.md)取用，已读资料按相关性复用。
 - 【判断】远端数据更新用 [remote-data-deployment](.agents/skills/remote-data-deployment/SKILL.md) 和程序根公开 `platform/dsh-deploy`。工具不足交回研发修复。只同步用户授权的主机、来源、模式和资产；启动定位及凭据归属见[工作区指南](docs/workspace-guide.md)。
@@ -48,6 +48,8 @@
 ## 资产与记录
 
 【判断】业务 Harness 的 Skill 与角色指令只供其所属业务 Runtime。平台代码、管理 HOME、业务资产、实例 HOME 与运行记录分别维护。模型或插件改动用实际 Profile 和受影响路径核验；业务 DSH 插件使用 `dsh-business-plugin-development`，按目标 Harness 装载。冻结原始输入、Run 和决策保持历史身份。
+
+【判断】只在任务需要落文件时建立任务目录。中间文件与用户下载件分别放在 `manager-workspace/.local/tasks/<UUID>/tmp/` 与 `out/`；正式资产、原生会话和运行记录使用本域路径。继续、暂停和收尾按[任务文件合同](docs/workspace-guide.md#任务文件)。
 
 ### 业务文档归属（硬性限制）
 
