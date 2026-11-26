@@ -134,6 +134,37 @@ class TestEncodingContract:
         assert ('GPU_hardware') in (report['not_verified'])
         assert (report['training']) == ('not_run')
 
+    def test_fp32_encoding_accepts_legacy_checkpoint_without_weights_dtype(self):
+        metadata = planner.read_json(self.metadata)
+        del metadata['args']['weights_dtype']
+        metadata['args']['dtype'] = 'bf16'
+        planner.write_json(self.metadata, metadata)
+        self.plan['checkpoint']['metadata_sha256'] = encoding.digest(self.metadata)
+        self.plan['training']['recipe'] = 'cuda-fp32-lora'
+        self.plan['commands']['train']['argv'] = planner.training_argv(
+            self.plan['checkpoint'], self.plan['dataset'], self.plan['training'], self.plan['environment']['run_root'])
+        self.plan['commands']['train']['requires'] = ['CUDA/fp32/VRAM-checked']
+        self.write_plan()
+
+        with patch.object(encoding.importlib.util, 'find_spec', return_value=None):
+            code, report = self.invoke()
+
+        assert code == 2
+        assert report['checks']['metadata'] == 'passed'
+        assert report['training_recipe'] == 'cuda-fp32-lora'
+        assert report['checked_records'] == 0
+        assert report['training'] == 'not_run'
+
+    @pytest.mark.parametrize('weights_dtype', (None, 'fp16'))
+    def test_bf16_encoding_rejects_explicit_invalid_checkpoint_weights_dtype(self, weights_dtype):
+        metadata = planner.read_json(self.metadata)
+        metadata['args'].update(dtype='bf16', weights_dtype=weights_dtype)
+        planner.write_json(self.metadata, metadata)
+        self.plan['checkpoint']['metadata_sha256'] = encoding.digest(self.metadata)
+        self.write_plan()
+
+        self.assert_blocked_before_native('checkpoint_metadata_conflict')
+
     def test_recipe_and_dtype_mismatch_blocks_before_native_imports(self):
         self.plan['training']['recipe'] = 'cuda-fp32-lora'
         self.write_plan()

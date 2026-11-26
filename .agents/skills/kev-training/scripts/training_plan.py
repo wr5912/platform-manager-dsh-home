@@ -211,6 +211,11 @@ def inspect_dataset(directory, kind):
             "audit": audit_identity, "review_scope": review_scope}
 
 
+def checkpoint_weights_dtype(args):
+    # Kev Meta 首次加入 weights_dtype 时，旧 LoRA 检查点按原生规则使用 fp32。
+    return args.get("weights_dtype", "fp32")
+
+
 def checkpoint_contract(request):
     init = text(request.get("init_from"), "checkpoint.init_from")
     require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*@[0-9a-f]{40}", init),
@@ -235,8 +240,9 @@ def checkpoint_contract(request):
         require(type(args.get(key)) in (int, bool) and args[key] in (0, 1), key + " missing from checkpoint metadata")
         result[key] = int(args[key])
     require(args.get("lora_targets") in ("all", "dense", "attn", "qv"), "invalid_checkpoint_lora_targets")
-    require(args.get("weights_dtype") in ("fp32", "bf16"), "invalid_checkpoint_weights_dtype")
-    result.update({key: args[key] for key in ("lora_targets", "weights_dtype")})
+    weights_dtype = checkpoint_weights_dtype(args)
+    require(weights_dtype in ("fp32", "bf16"), "invalid_checkpoint_weights_dtype")
+    result.update(lora_targets=args["lora_targets"], weights_dtype=weights_dtype)
     if request.get("local_snapshot") is not None:
         result["local_snapshot"] = local_snapshot_binding(request["local_snapshot"])
         verify_checkpoint_source(result)

@@ -106,6 +106,37 @@ class TestTrainingPlan:
         assert ("--full_ft") not in (args)
         assert (plan["execution"]["training"]) == ("not_run")
 
+    @pytest.mark.parametrize("autocast", ("bf16", "fp32"))
+    def test_legacy_checkpoint_defaults_weights_to_fp32_independent_of_autocast(self, autocast):
+        config = planner.read_json(self.config)
+        del config["args"]["weights_dtype"]
+        config["args"]["dtype"] = "bf16"
+        planner.write_json(self.config, config)
+        original = self.config.read_bytes()
+        metadata_sha256 = planner.digest(self.config)
+        self.request["checkpoint"]["training_config_sha256"] = metadata_sha256
+        self.request["training"]["recipe"] = f"cuda-{autocast}-lora"
+
+        plan = self.build()
+
+        checkpoint = plan["checkpoint"]
+        argv = plan["commands"]["train"]["argv"]
+        assert checkpoint["weights_dtype"] == "fp32"
+        assert checkpoint["metadata_sha256"] == metadata_sha256
+        assert argv[argv.index("--weights_dtype") + 1] == "fp32"
+        assert argv[argv.index("--dtype") + 1] == autocast
+        assert self.config.read_bytes() == original
+
+    @pytest.mark.parametrize("weights_dtype", (None, "fp16"))
+    def test_explicit_invalid_checkpoint_weights_dtype_does_not_fall_back(self, weights_dtype):
+        config = planner.read_json(self.config)
+        config["args"].update(dtype="bf16", weights_dtype=weights_dtype)
+        planner.write_json(self.config, config)
+        self.request["checkpoint"]["training_config_sha256"] = planner.digest(self.config)
+
+        with pytest.raises(ValueError, match="invalid_checkpoint_weights_dtype"):
+            self.build()
+
     def test_fp32_recipe_cannot_retain_bf16_backbone_weights(self):
         config = planner.read_json(self.config)
         config["args"]["weights_dtype"] = "bf16"

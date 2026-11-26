@@ -221,9 +221,9 @@ def check_metadata(plan_path, kev_root, report):
             and (not args.get('base_revision') or args['base_revision'] == revision)
             and type(args.get('option_isolation')) in (int, bool) and args.get('option_isolation') == isolation,
             'checkpoint_metadata_conflict', 'Base, revision, or option isolation differs from checkpoint metadata')
-    if report['training_recipe'] == 'cuda-fp32-lora':
-        require(args.get('weights_dtype') == checkpoint.get('weights_dtype'), 'checkpoint_metadata_conflict',
-                'FP32 recipe weights dtype differs from checkpoint metadata')
+    weights_dtype = planner.checkpoint_weights_dtype(args)
+    require(weights_dtype in ('fp32', 'bf16') and weights_dtype == checkpoint.get('weights_dtype'), 'checkpoint_metadata_conflict',
+            'Backbone weights dtype differs from checkpoint metadata')
     try:
         report['checkpoint_source'] = planner.verify_checkpoint_source(checkpoint)
     except (ValueError, OSError) as exc:
