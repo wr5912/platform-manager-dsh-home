@@ -12,7 +12,7 @@ description: 为业务 Harness 设计有区分力的比较，通过真实评测�
 1. `business/detail {source}` 核对当前 `business:<id>` 或固定 tag/commit；`cases/list`、`cases/read` 的 experiment_id 使用同一业务选择器。业务 Case 在业务仓 `agents/<id>/evaluation.md` 单处维护；历史输入用 `cases/from-run` 读取，不能将失败输出改成预期。
 2. 按假设选择有区分力的正常、边界及回归项，不默认固定数量。先核对实际附件、候选条件、外部写入授权与恢复、时钟、工具和产物要求。动态事实按同次真实工具结果核对，不固定某次示例值。多轮选择、上传、到期或声音等固定执行器不能覆盖的交互，使用实际原生交互验证并保留证据，缺口保持未知。
 3. `eval/preview {source:"business:<id>",cases:["实际ID"],mode:"fast",executor:"api",review:"none"}` 核对展开的 Case、来源、运行方式和环境；固定版本在 source 中携带 tag/commit，当前工作树不必填 source_ref。沿预览的 run_id 和相同参数调用 `eval/start`，依据真实回执继续；批量比较可用 `eval/batch-start`。
-4. `eval/status {run_id}` 有界查询，保留实际 job_id/run_id；需要取消时使用 `eval/cancel` 并核对收尾。结果未知先查询，不重复启动。相同请求恢复沿用原 request_id；新一轮执行用新请求、新 Run，不将旧结果冒称本次执行。
+4. 断线、刷新或启动回执丢失后，用预览取得的原 `run_id` 调用 `eval/status {run_id}`。若已创建，返回同一 Run 的编号和评测记录入口。查询失败或准备中时保留原编号供回查。已明确未创建或预留失效时，才可按任务范围重新预览启动。取消使用同一 `run_id` 调用 `eval/cancel`，查到终态后再报告取消结果。
 5. 修改共享口径时按 `evaluation-review` 与 `agent-maintenance` 的用例入口办理；比较中保持资产、Case、模型和外部条件一致。dirty 只说明当前工作树状态，不阻止运行；实际输入和资产以 Run 冻结记录为准。
 
 ## 读证据与判断

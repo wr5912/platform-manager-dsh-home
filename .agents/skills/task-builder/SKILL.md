@@ -36,7 +36,7 @@ description: 根据用户任务复用能力，在业务仓装配原生 DSH Harne
 
 用 platform_instances 按约定来源创建、启动或重载实例，再读 detail、url 与 asset_status。需要重新执行业务验收时使用新 Session，并核对真实产物；只有启动或重载回执不能宣布业务通过。停止再启动使用同名实例，保留 HOME、会话、端口、模型与入口，不操作无关实例。
 
-要求独立部署时，通过现有一键打包入口导出同一业务来源；平台和独立包统一交付 ZIP、校验文件与外部 install.sh。目标执行 `./install.sh --archive <安装包.zip>` 完成离线安装与启动，维护使用 standalone_agent_launcher；现场参数在 config/deployment.env，模型与MCP连接使用包内配置入口。包内提供运行依赖，所用模型和外部 MCP 仍须在目标网络可达，不把离线安装当作模型离线。
+要求独立部署时，通过现有一键打包入口导出同一业务来源；平台和独立包统一交付 ZIP、校验文件与外部 install.sh。目标执行 `./install.sh --archive <安装包.zip>` 完成离线安装与启动，维护使用 ./dsh-dev，启动用 up，重启用 up --replace；现场参数在 config/deployment.env，模型与MCP连接使用包内配置入口。包内提供运行依赖，所用模型和外部 MCP 仍须在目标网络可达，不把离线安装当作模型离线。
 
 托管与独立共用 DSH 原生 MCP 机制，托管连接参数由平台动态提供，独立实例使用本地配置；组合执行器与 LFX 仍在平台，不内嵌到业务包。按[独立部署合同](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/platform-design/23_离线一键打包与安装.md)核对真实入口、模型、工具调用、报告下载和重启后的配置/会话保持。
 

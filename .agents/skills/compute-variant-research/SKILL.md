@@ -23,6 +23,8 @@ description: 在相同业务任务下研究 Harness 的质量与资源变化，�
 
 依赖和编译通过 `assets/dependencies/prepare`、`assets/build-preview`、`assets/build`，参数使用同一 business 选择器与当前回执。核对实际制品、Preset/Plugin/MCP引用，再通过 `platform_instances` 重载约定实例，验证新 Session。构建成功不表示已装载，不自动创建 Git 提交或 tag。
 
+低算力代码工作流绑定目标 Preset，新增工具沿现有角色策略登记。工作流提供本地标题时，在目标 Profile 停用 `session-title-llm`，保留原生 `session-title` 服务。用新会话核对工作流装载和实际工具回执。需要跨轮复用时，读取同一会话中同一工作流上次执行的成功回执。
+
 ## 3. 按需处理 KEV 数据、训练与服务
 
 只在任务需要且已授权时进入：
@@ -41,3 +43,5 @@ description: 在相同业务任务下研究 Harness 的质量与资源变化，�
 concurrency 与 parallel_cases 只用于明确独立的任务；共享资源写入、到期和未知副作用保持必要顺序。Run 内屏障不隔离其他 Run，不能以并行加速为由漏掉计划 Case。
 
 用 `runs/compare {left,right}` 核对真实来源可比性、质量、资源与限制。关键任务退步、双方失败、重复不足、环境变化或成本未知不能宣布等效；保留失败和反例，不修改预期让结果通过。结论限定本次任务与证据，不自动发布、切换其他实例或推送 Git。
+
+核对零模型执行时，从业务会话的原生轨迹确认实际调用和 Token。独立评审与诊断的模型用量仍计入评测总量，按角色记录。

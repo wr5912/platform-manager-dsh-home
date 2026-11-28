@@ -8,6 +8,7 @@ state/
 attachments/
 storages/
 /plugins/subscriptions/
+/llm-deepseek/files-v3.json
 indexes/
 *.sqlite
 *.sqlite3

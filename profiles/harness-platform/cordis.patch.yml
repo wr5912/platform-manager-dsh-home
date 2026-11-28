@@ -1,26 +1,7 @@
 - id: llm-pi-ai
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
-    providers:
-      local-qwen:
-        displayName: 业务模型
-        api: openai-completions
-        baseURL: http://172.16.138.233:8000/v1
-        apiKeyEnv: LOCAL_LLM_API_KEY
-        models:
-          - id: Qwen3.8-27B
-            name: Qwen3.8-27B
-            contextWindow: 131072
-            maxTokens: 8192
-            reasoningEfforts: false
-      xiaomi-token-plan-cn:
-        displayName: MiMo
-        api: openai-completions
-        baseURL: https://token-plan-cn.xiaomimimo.com/v1
-        apiKeyEnv: XIAOMI_TOKEN_PLAN_CN_API_KEY
-        models:
-          - id: mimo-v2.6-flash
-            name: MiMo-V2.6-Flash
+    providers: {}
 
 - id: agent-instructions
   config:
@@ -33,9 +14,9 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: !!js process.env.HEP_LLM_PROVIDER ?? 'local-qwen'
-    model: !!js process.env.HEP_LLM_MODEL ?? 'Qwen3.8-27B'
-    reasoningEffort: !!js process.env.HEP_LLM_REASONING_EFFORT
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: 'off'
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
   config:
@@ -47,3 +28,6 @@
 - id: llm-subscriptions
   config:
     providers: [ codex ]
+- id: platform-database-browser
+  config:
+    databaseBrowserEnabled: true
