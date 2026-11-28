@@ -46,7 +46,7 @@ def test_current_method_action_examples_match_actual_public_contracts(public_con
     methods.extend((HOME / "docs/harness-research").glob("*.md"))
     pattern = re.compile(
         r"`((?:business|edit|cases|assets|eval|runs|datasets|research|documents|tasks|"
-        r"migrations|fusion|features|compute-variants|versions|decision)/[a-z][a-z/-]*)(?=[\s`{])"
+        r"migrations|fusion|features|compute-variants|versions|decision|feedback)/[a-z][a-z/-]*)(?=[\s`{])"
     )
     checked, unavailable = set(), []
     for path in methods:
@@ -55,7 +55,8 @@ def test_current_method_action_examples_match_actual_public_contracts(public_con
             if action not in public_contracts:
                 unavailable.append(f"{path.relative_to(HOME)}: {action}")
     assert not unavailable, "当前方法引导调用非公开或退休动作：\n" + "\n".join(unavailable)
-    assert {"business/detail", "edit/read", "edit/preview", "edit/apply", "eval/preview", "runs/compare"} <= checked
+    assert {"business/detail", "edit/read", "edit/preview", "edit/apply", "eval/preview", "runs/compare",
+            "feedback/candidate-preview", "feedback/selected-trace", "feedback/draft-save"} <= checked
 
 
 @pytest.mark.parametrize("action", ["business/detail", "business/read"])

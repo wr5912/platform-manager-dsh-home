@@ -35,7 +35,7 @@ description: 定位平台管理任务的工作区、目标和当前状态，澄�
 | 创建角色与业务 Case，或在已有授权目标内整理特性、维护用例和实例 | `agent-maintenance` |
 | 从既有版本改变 Harness 业务行为，并形成研究结论 | `harness-evolution` |
 | 融合同一智能体的多个固定来源 | `harness-experiment-fusion` |
-| 审查、精简或去重 evaluation.md，核对真实用户任务、预期、判定证据与评测成本 | `evaluation-review` |
+| 从评测反馈提炼验收用例，或设计、审查、精简 evaluation.md | `evaluation-review` |
 | 执行评测、比较结果 | `research-eval` |
 | 研究质量与资源优化、训练接入及业务对比 | `compute-variant-research` |
 | 接入或编排 MCP 工具、查看组合运行 | `mcp-composition` |
