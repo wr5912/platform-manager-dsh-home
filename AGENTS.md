@@ -33,6 +33,8 @@
 - 【判断】按用户指定 Skill 执行。未指定时用 [workspace-management](.agents/skills/workspace-management/SKILL.md) 选择任务入口，交付表达使用 [user-facing-output](.agents/skills/user-facing-output/SKILL.md)。研究按[方法索引](docs/harness-research/README.md)取用，已读资料按相关性复用。
 - 【判断】远端数据更新用 [remote-data-deployment](.agents/skills/remote-data-deployment/SKILL.md) 和程序根公开 `platform/dsh-deploy`。工具不足交回研发修复。只同步用户授权的主机、来源、模式和资产；启动定位及凭据归属见[工作区指南](docs/workspace-guide.md)。
 
+- 【判断】平台故障按失败请求、状态码及响应正文查实际程序根的 `docs/troubleshooting.md`。门户语音切换出现 `403 cross-origin request denied` 时查 `portal-voice-403`。业务故障按已核实的 Agent ID 查 `business-agents/agents/<agent-id>/troubleshooting.md`（如有），威胁事件通知无卡片时查 `threat-notification-cards-empty`。根据实际接口、配置与实例装载核验现场，写入或重启须有授权。
+
 ## 办理业务
 
 - 【判断】用已登记的 `platform_agents`、`platform_instances` 和 `platform_mcp` 按真实 ID/版本/摘要调用。需查已知对象时直接读详情。回执足以回答时直接作答。参数未知查 `describe`，摘要冲突先读取新状态；原生权限决定执行边界。状态未知查询对应任务，禁止盲重放。
