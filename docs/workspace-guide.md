@@ -43,6 +43,11 @@
 
 验收区分文件保存、实际装载、工具执行和业务结果。外部服务未配置或不可达时记录实际限制，历史记录、模型目录和 Skill 文件不能替代本次执行证据。
 
+### 排障入口
+
+- 平台故障按失败请求、状态码与响应正文查实际程序根的 `docs/troubleshooting.md`。门户语音切换出现 `403 cross-origin request denied` 时查 `portal-voice-403`。
+- 业务故障按已核实的 Agent ID 查管理工作区的 `business-agents/agents/<agent-id>/troubleshooting.md`（如有）。威胁事件通知无卡片时查 `threat-notification-cards-empty`。根据实际接口、配置与实例装载核验现场，配置写入或重启遵循用户授权。
+
 ## 任务文件
 
 只在任务需要写临时文件或提供下载时开目录。先从 `context` 核对 `program_root` 和 `business_workspace.manager_workspace_root`，用原生 `bash` 执行公开 CLI。以下 `PROGRAM_ROOT` 和 `TASK_ID` 来自实际回执。
