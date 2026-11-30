@@ -7,7 +7,7 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 从固定任务上下文取得目标。业务仓当前主线用 `platform_agents` 的 `business/detail {agent_id}` 读取实际资产目录、Git 提交与文件摘要，文件用 `business/read {agent_id,path}`；需要清单时用 `business/list`。可选版本来自 business-agents 的 Git tag；历史评测记录只用于追溯运行结果。读取业务角色指令不改变管理身份。
 
-从业务仓主线创建实例时指定 `source:"business:<agent-id>"`，装载当前业务仓文件；固定版本指定 `source:"business:<agent-id>@<URL编码后的Git tag>"`。已有实例的来源不会随页面选择改变，按 `platform_instances` 的实际来源、挂载和装载摘要核对。独立包导出同一份原生 Harness，MCP 连接平台服务，组合执行器和 LFX 在平台端运行。
+从业务仓主线创建实例时指定 `source:"business:<agent-id>"`，装载当前业务仓文件。主线固定版本指定 `source:"business:<agent-id>@<URL编码后的Git tag或commit>"`。算力变体先通过 `compute-variants/list` 读取已登记的完整固定来源。已有实例按 `platform_instances` 的实际来源、挂载和装载摘要核对。独立包导出同一份原生 Harness，MCP 连接平台服务，组合执行器和 LFX 在平台端运行。
 
 创建或改变 active 状态时，同步业务仓已有 `release-manifest.yaml` 的 active_agent_ids 与 manifest.yaml；该登记保证当前资产与打包选择一致，不表示已经发布。
 

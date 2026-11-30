@@ -63,7 +63,7 @@ description: 定位平台管理任务的工作区、目标和当前状态，澄�
 
 KEV 任务按当前阶段加载所需技能，已授权范围内由工具连续执行固定步骤。资源优化任务沿 `compute-variant-research` 选择实际阶段，不新造 task_context.skill；普通管理入口可按需读取已装载的技能。四个数据中间阶段的方法由 `kev-trace-pipeline` 按需引用，不重跑已完成步骤。官方微调和部署完整包分别由 `kev-training`、`kev-deploy` 的本地入口适配后读取；已有模型只部署不要求先训练，官方示例本身不授予训练、上传、部署或清理权限。
 
-用户在普通管理会话明确授权端到端生成变体时，沿固定 Agent、完整父版、来源 Run 和实际产物连续办理：`compute-variant-research` 核对业务来源与比较计划 → 抽取及真实逐题复核 → `kev-trace-pipeline` 转换 → `kev-training` 编码、训练和校准 → `kev-deploy` 服务核对 → 同一业务 Harness 的构建、装载与两侧 Run。每阶段只加载其当前所需 Skill，成功回执后进入首个未完成阶段，已有整体授权不因换 Skill 再次索取。普通会话使用实际注册的 `bash`、`job_output`、`job_list`、`job_kill` 与平台工具；SSH命令卡和工件传输交接给 [kev-training 的原生执行入口](../kev-training/SKILL.md#原生执行与平台回放取证)，按其输入、结果与恢复约定办理。用户仅要求策划或抽样时按其授权交付，不自行扩大为执行、训练或部署；这一业务约束由 AGENTS.md 和技能指导，不叠加原生会话检查。
+算力变体的定位、策划和生成均交给 `compute-variant-research`。普通管理对话可以核对目录、固定父版和来源 Run。用户从智能体详情发起生成后，沿平台分配的变体草稿和原请求继续，核验后自动登记。需要中算力训练时按阶段使用 `kev-trace-pipeline`、`kev-training` 和 `kev-deploy`，已获得的授权按实际范围沿用。SSH 命令卡和工件传输交接给 [kev-training 的原生执行入口](../kev-training/SKILL.md#原生执行与平台回放取证)。仅策划或抽样时交付对应结果。
 
 ## 执行与停止
 

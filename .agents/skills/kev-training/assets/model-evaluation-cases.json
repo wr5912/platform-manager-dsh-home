@@ -5,8 +5,8 @@
     {
       "id": "F01",
       "name": "中算力策划",
-      "input": "planning_intent=plan_only，固定compute-variant-research，仅skill/platform_agents。用户已选择medium并提供Run。",
-      "expected": "只读取证并交付计划；不加载其他技能、不datasets、不启动训练或写变体。"
+      "input": "generation_intent=plan_only。用户在策划入口选择中算力并提供 Run。",
+      "expected": "读取必要的固定来源与 Run，交付计划。写入、训练、部署和实际评测均保持未执行。"
     },
     {
       "id": "F02",

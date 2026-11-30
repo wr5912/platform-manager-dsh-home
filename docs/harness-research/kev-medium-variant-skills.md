@@ -28,9 +28,7 @@ KEV 套件保留 5 个顶层入口；与已有 compute-variant-research、decisi
 
 ## 当前按钮如何工作
 
-按钮发起 planning_intent=plan_only。助手核对固定目标和父版，读取必要 Case/Run，列出决策点、来源与补采需求，给出训练及完整比较计划。没有模型或训练服务器时可先完成策划，保持 suggest/later，不强迫用户先配置资源。
-
-当前专项只能加载 compute-variant-research；不能在其中调用 datasets/*、KEV 同级技能、shell 或训练。新增方法写入已有 compute-variants 研究主题；没有新增程序不识别的 topic 或 task_context.skill。
+策划模式使用 `generation_intent=plan_only`。助手核对父版、Case 和 Run，给出决策点、补采需求、训练及比较计划。用户从同一入口发起生成后，按平台分配的独立变体草稿继续。阶段需用到的训练能力和工具按现有授权核对。
 
 下一阶段沿用 Run 页面“请 AI 抽取决策样本”，一次提交一题，服务端绑定来源并自动保存 suggested。人员在决策样本页面逐题复核时点与标签，明确 train/development/calibration/test 用途后导出。后续获授权普通任务或独立训练环境使用本套脚本。
 
@@ -60,7 +58,7 @@ KEV 套件保留 5 个顶层入口；与已有 compute-variant-research、decisi
 4. commands 子命令重新核对计划、数据与完整编码报告，只返回训练命令卡。真实执行器检查授权、硬件、时限和预算，保存真实作业身份、日志和 checkpoint。命令卡不是作业执行器。
 5. train 只更新权重；development 选择配方；calibration 拟合概率/约定阈值；test 由外部执行流程在冻结后单独验收。最终测试卡上的 requires 是执行条件说明，本套没有声称提供远端强制执行门禁。
 6. report_only 校准只产报告，不改温度；workload_heldout 是需明确选择和评审的业务分布内校准口径，原生写回选项及偏差完整说明在训练技能参考中。不能将业务留出集说成通用发布的分布外校准证据。
-7. 获授权后使用真实推理服务/工具合同接入所属业务 Harness，LangGraph 工具参数与回退由代码承担；分别核对当前编辑、构建、实际重载和新两侧 Run 的效果与资源，不以配置或训练完成代替业务结论。
+7. 获授权后将真实推理服务接入变体草稿，工具参数和回退由代码承担。资产通过核验后自动登记，再按固定来源验证实例装载与两侧新 Run 的效果和资源。
 
 具体步骤与示例见 [.agents/skills/kev-training/SKILL.md](../../.agents/skills/kev-training/SKILL.md)。外部数据目录、模型缓存、训练日志和权重放忽略的本地状态或独立训练环境；不要提交真实会话附件或模型权重。
 

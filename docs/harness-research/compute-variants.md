@@ -1,6 +1,6 @@
 # Harness 质量与资源研究
 
-研究相同业务任务能否以更少资源保持约定效果。目标资产在业务仓单处维护，当前工作树用 business:<id>，固定 Git tag/commit 为只读对照；实际执行步骤由 compute-variant-research Skill 维护。
+研究相同业务任务能否以更少资源保持约定效果。变体在业务仓 `agents/<agent_id>/variants/<variant_id>/` 保存独立的 `harness.yaml` 和原生 `dsh/`。生成从固定父版开始，核验后自动登记为固定版本。路径核对、草稿编辑和登记步骤由 `compute-variant-research` Skill 维护。
 
 ## 从实际成本出发
 
@@ -14,7 +14,7 @@ no-compute、low-compute、medium-compute 和 full-compute 只是研究目标，
 
 明确假设、真实 Case、关键任务、独立次数、允许的质量变化、资源指标与预期收益；选择理由与风险对应，默认阈值不保证统计充分。新增 Case 先保存再开始比较，不能看到结果后降低标准。
 
-比较双方各自核对业务来源与冻结 Run，保持 Case、模型与外部条件一致。历史 Run 可诊断，不追认为新一轮独立比较，同一 Run 重复选择不增加独立次数。工作树允许 dirty，其实际来源与内容由本次 Run 记录，不强制提交或建 tag。
+比较双方各自核对固定业务来源与冻结 Run，保持 Case 和外部条件一致，单独记录算力路线需要的模型差异。历史 Run 用于诊断，同一 Run 重复选择不增加独立次数。
 
 资源分别记录主子 Session、重试、评审和外部模型的调用、Token、耗时及实际可采集费用或硬件；未采集项保持未知，不将 Token 换算成硬件算力或账单。共享外部后端、负载和观测缺口单列为混淆因素。
 
@@ -33,8 +33,8 @@ no-compute、low-compute、medium-compute 和 full-compute 只是研究目标，
 1. 真实 Run 的决策前材料由 decision-sample-extraction、kev-trace-pipeline 抽取与复核；历史动作和未来结果不能当成当时可见状态或正确标签。
 2. kev-dataset-audit 检查来源、标签与 train/development/calibration/test 四分区。关联样本、同 Run/Session 和等价输入不跨用途，拆行不能制造独立测试。
 3. kev-training 固定 checkpoint、tokenizer、输入构造器、代码与配方，完成真实编码检查后，通过已授权原生命令卡执行训练、开发评估、校准与独立测试。模型路由不自动等于可训练权重，服务器探测不证明真实认证、GPU或依赖可用。
-4. kev-deploy 核对实际服务、模型工件与工具合同，再把路由接入所属业务 Harness。保存实际文件、恢复依赖、摘要与回执，不能用配置声明或公开初始化 checkpoint 代替本次训练。
-5. 按当前资产编辑、构建和实例重载合同使代码生效，再运行两侧新的业务 Run，使用 runs/compare 判断质量、资源与限制。没有平台训练调度动作就复用已有原生执行工具，不编造接口、自动归档或冻结状态。
+4. kev-deploy 核对实际服务、模型工件与工具合同，再把路由接入已分配的变体草稿。保存实际文件、恢复依赖、摘要与回执。训练以本次真实执行结果为准。
+5. 使用核验后自动登记的固定来源验证实例装载。运行两侧新的业务 Run，使用 `runs/compare` 判断质量、资源与限制。训练继续使用实际获授权的原生执行工具。
 
 官方 KEV 训练和部署快照按各自 Skill 固定来源读取，不能直接修改上游副本。原生 LoRA 配方与官方 Modal 配方分开核对，数据、编码、训练、服务和业务等效分别取证。只有已有 checkpoint 且只要求部署时直接进入 kev-deploy，不强制重新训练。
 

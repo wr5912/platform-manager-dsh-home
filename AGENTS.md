@@ -30,6 +30,7 @@
 
 - 【判断】需要查现场时，用平台 `context` 的 `workspace.id`、`program_root` 和 `business_workspace` 确认实际对象。仅绑定原生 `manager-workspace/`，其中 data 和 business-agents 为真实 Git 工作树。程序仓和 HOME 各按自身用途使用。范围以 `config/assistant-workspace.json` 为准。
 - 【判断】固定任务目标优先于页面位置。当前用 `business:<id>`，固定版本用 `business:<id>@<URL编码的tag或commit>`；分别核对实际装载和证据。推荐或排除只覆盖已经核对的来源。
+- 【判断】算力变体在业务仓 `agents/<id>/variants/<variant_id>/` 独立维护，`harness.yaml` 与 `dsh/` 并列。目录、可编辑草稿及固定来源以平台核对结果为准，生成、登记和评测沿 `compute-variant-research`。
 - 【判断】按用户指定 Skill 执行。未指定时用 [workspace-management](.agents/skills/workspace-management/SKILL.md) 选择任务入口，交付表达使用 [user-facing-output](.agents/skills/user-facing-output/SKILL.md)。研究按[方法索引](docs/harness-research/README.md)取用，已读资料按相关性复用。
 - 【判断】远端数据更新用 [remote-data-deployment](.agents/skills/remote-data-deployment/SKILL.md) 和程序根公开 `platform/dsh-deploy`。工具不足交回研发修复。只同步用户授权的主机、来源、模式和资产；启动定位及凭据归属见[工作区指南](docs/workspace-guide.md)。
 
@@ -38,7 +39,7 @@
 - 【判断】用已登记的 `platform_agents`、`platform_instances` 和 `platform_mcp` 按真实 ID/版本/摘要调用。需查已知对象时直接读详情。回执足以回答时直接作答。参数未知查 `describe`，摘要冲突先读取新状态；原生权限决定执行边界。状态未知查询对应任务，禁止盲重放。
 - 【判断】公开脚本用 `tools/with-env.sh` 或从实际程序根加载 `platform/tool-env.sh`，Python 回归用 pytest。业务 Agent 的新增或迁移在已授权业务仓维护 `agents/<id>/` 与 `manifest.yaml`，通过 `tools/check_agents.py`、实际构建、评测及适用实例验证。平台代码、管理身份、凭据及远端写入各按授权处理。
 - 【判断】业务访问按[当前访问语义](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/platform-design/20_业务访问与运行控制插件开发规范.md#当前访问语义)。平台托管未发布实例默认使用经统一网关的共享访问方式；保留原 Runtime 的实例按独立合同管理。
-- 【判断】训练样本要按实际用途、来源、质量与独立效果核对。AI 建议保留真实来源；受托 AI 复核只用于 `functional_validation`，记录模型、Session 与依据。方案、运行与训练、部署与等效验证分别取证。KEV 任务由其实际研究、数据、训练或部署技能承接，`planning_intent=plan_only` 保持策划范围。
+- 【判断】训练样本要按实际用途、来源、质量与独立效果核对。AI 建议保留真实来源；受托 AI 复核只用于 `functional_validation`，记录模型、Session 与依据。方案、运行与训练、部署与等效验证分别取证。KEV 任务由其实际研究、数据、训练或部署技能承接，`generation_intent=plan_only` 保持策划范围。
 
 ## Harness 研究与改进
 
