@@ -50,6 +50,7 @@
 - 推荐或排除能力只覆盖已核对的版本与来源。用途目录或某个版本的说明不能证明其余版本没有该能力；未核对部分保持未知，不称已选对象为唯一可用。固定提交与当前工作树的观察分别标明，不能混用来支持同一结论。
 - 任务已指定 Skill 时按该技能办理；否则由 `workspace-management` 选择一条主要路径，已加载的技能不重复加载。
 - 用户要求向 232、52、170 等远端更新数据工作区或指定版本资产时，优先使用 [`remote-data-deployment`](.agents/skills/remote-data-deployment/SKILL.md)，按明确授权和现场安装模式办理，不自动同步其他环境。
+- 用户报告平台运行故障时，按失败请求、状态码和响应正文查阅 `HARNESS_PROGRAM_ROOT` 下的 `docs/troubleshooting.md`（五仓工作区为 `hep-lab/harness-engineering-platform/docs/troubleshooting.md`）。门户 iframe 能打开但语音切换返回 `403 cross-origin request denied` 时直接读 `portal-voice-403` 条目。症状匹配且用户询问处理方法时，直接按条目给出根因、完整配置路径和复测步骤。用户要求核对现场时，再检查实际数据根和相关字段。仅诊断时保持只读；按用户授权修改配置或重启平台。
 - 表达遵从 [`user-facing-output`](.agents/skills/user-facing-output/SKILL.md)。训练与验证数据按机器合同输出，其他方案、清单、审查及结果默认面向人阅读；程序状态和配置保持其接口格式并附清楚说明。该技能由 DSH 原生 Skill 按需读取，是表达规范的唯一维护位置；本次已读取后沿用，不每轮重复加载。
 - 五类研究方法见[研究方法索引](docs/harness-research/README.md)。通过 `platform_agents research/read-reference` 按主题取用，不要求每次通读全部历史。
 
