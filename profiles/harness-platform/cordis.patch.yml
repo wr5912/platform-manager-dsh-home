@@ -1,7 +1,16 @@
 - id: llm-pi-ai
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
-    providers: {}
+    providers:
+      local-qwen:
+        displayName: 业务模型
+        api: openai-completions
+        baseURL: http://172.16.138.233:8000/v1
+        models:
+          - id: Qwen3.8-27B
+            name: Qwen3.8-27B
+            contextWindow: 256000
+        apiKeyEnv: LOCAL_QWEN_API_KEY
 
 - id: agent-instructions
   config:
@@ -14,9 +23,9 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: deepseek-official
-    model: deepseek-flash
-    reasoningEffort: 'off'
+    provider: codex
+    model: gpt-6.2-sol
+    reasoningEffort: max
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
   config:
