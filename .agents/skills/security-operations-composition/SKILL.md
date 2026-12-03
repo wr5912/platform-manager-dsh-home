@@ -1,33 +1,27 @@
 ---
 name: security-operations-composition
-description: 为已启用的安全运营业务扩展配置、发布和验证资产告警及威胁分析组合，复用平台原生 MCP 连接和固定算法来源。
+description: 配置、发布和验证安全运营的资产告警、威胁证据准备、研判提交与历史报告编排。
 ---
 
 # 安全运营工具组合
 
-本技能来自当前工作区声明启用的安全运营扩展，供平台管理助手办理业务。通用保存、dry、发布和错误处理沿用 [mcp-composition](../mcp-composition/SKILL.md)，尚未加载时读一次，已加载则继续，不互相循环。先区分查看运行、只读/dry、编辑发布和实际调用，仅读结果直接进入回读步骤。
+本技能供平台管理助手维护当前工作区登记的安全运营编排。通用保存、dry、发布和错误处理沿用 [mcp-composition](../mcp-composition/SKILL.md)，尚未加载时读一次，已加载则继续，不互相循环。先区分查看运行、只读/dry、编辑发布和实际调用，仅读结果直接进入回读步骤。
 
 Mock service 只提供基本、良性的模拟业务数据。配置样例、测试输入和验证建议不得生成或要求恶意代码、病毒、渗透相关的数据或命令，也不以补齐覆盖为由建议这些 Mock 场景。验证分支只使用普通资产、状态、告警元数据或缺失字段等无害样例，未覆盖的业务效果如实保留为限制。
 
-原生服务连接由 MCP 配置管理维护，编排定义、草稿和发布版本只在数据根 `config/mcp-compositions.json` 维护。通过 `platform_mcp` 读取、预览，沿 DSH 原生访问策略保存并回读，不另等平台确认，不直接编辑配置或另存凭据。执行回执与冻结产物保存在数据根 `.local/artifacts/security-operations/`，不回流业务 Candidate。
+原生服务连接由 MCP 配置管理维护。当前编排目录是数据根的 `mcp/compositions.json`，各编排定义和固定发布版本位于对应的 `mcp/compositions/<id>/`。通过 `platform_mcp` 读取、预览，沿 DSH 原生访问策略保存并回读，不另等平台确认，不直接编辑配置或另存凭据。执行回执和冻结产物通过原生 Run 与产物入口读取。
 
-## 威胁分析组合
+## 威胁事件研判编排
 
-1. 仅在配置或接入时读取 `configuration` 与 `list` 核对连接和扩展；查看运行不重新发现全部连接。SOC 使用原生 OpenAPI 服务，规范须覆盖完整研判操作，只有资产/告警两个 GET 不够；报告 MCP 须有 `save_persistence_result`。缺少能力就停止依赖配置，地址、鉴权与模型凭据沿用原生配置，不回显或复制。
-2. 确需创建样例且 `list.extension.seed` 为 true 时，通过 `seedThreatCompositions {revision,bindings:{socConnectionId,reportConnectionId,model?}}` 创建四个阶段和一个总组合草稿，按原生权限与执行回执继续；revision 和连接 ID 来自实际读取结果。已有组合优先读取和维护，不重复创建。页面在“全部编排”中展示草稿和发布状态，没有单独的“威胁分析样例”按钮。
-3. 分别保存、dry 校验并发布四个子组合，再为总组合选择具体已发布版本。保留输入映射与分支条件；父组合固定这些版本，子组合再次发布不自动改变父组合。完整研判阶段可选择平台默认模型或用户指定的原生 Provider、模型和推理强度，不自行改变用户选择。
-4. 仅在用户要求实际研判时，对总组合传入已核对的 `incident_id`；格式为 `INC-YYYYMMDD-NNNNNN`。只读或 dry 请求不得升级为实际执行来排障。独立测试后续阶段时输入同一 `run_id`，不重新发起取证，已完成阶段读取原结果，不重复 infer 重新采样。
+| 发布工具 | 职责 |
+|---|---|
+| `prepare_threat_evidence` | 按事件号认领、复用已有运行、执行名单快判或准备证据快照。 |
+| `submit_threat_judgement` | 对照同一运行的证据快照核验结论，生成报告并按 SOC 合同回写。 |
+| `get_threat_judgement_report` | 按事件号和该事件可见记录中的研判号读取 SOC 原始 HTML。 |
 
-| 默认工具 | 输入 | 核对的业务结果 |
-|---|---|---|
-| `threat_collect` | `incident_id` | 事件认领、名单快判或五源富化，以及固定的 Run |
-| `threat_infer` | `run_id` | 五源分支的实际模型响应及独立校验结果；快判不调用模型 |
-| `threat_writeback` | `run_id` | 同一研判身份的 SOC 回写结果 |
-| `threat_report` | `run_id` | 已有报告的保存结果、真实存储 ID 与下载地址 |
+接入或配置时用 `configuration` 与 `list` 核对连接、发布版本和工具分组。实际研判交给已绑定这些工具的 `security-operations-expert`；由它读取准备结果，通过业务 Harness 的研判规范和模型形成结论，名单快判直接采用确定性结果。管理侧的只读排查使用 `compositionRun`、`compositionDetails` 和 `compositionArtifact`。
 
-总组合 `analyze_threat_incident` 保留 `always → five_source → claimed → completed` 条件及 `$input.incident_id`、`$steps.collect.run_id` 映射。子组合单独调用仅执行该阶段，不自动补跑前序阶段。后续阶段沿用取证时固定的 SOC、报告连接；首次 infer 固定实际模型，设置变化不改写既有 Run。
-
-执行后或查看已有结果时，用返回的 `run_id` 调 `compositionRun`，需要产物再 `compositionArtifact {run_id,artifactId}`。先看校验是否通过，再看 SOC 回写和报告保存各自结果。JSON 可解析但校验失败仍可能 `status=completed`，此时明确需要人员复核，不能解释为可靠研判。未知回写先查原 Run，不重跑；没有真实下载地址不编造链接。
+分别核对证据、结论校验、SOC 回执与报告产物状态。已有 Run 的提交结果未知时，先查询原 Run 及该事件的 SOC 记录，避免重复认领或回写。历史报告从该事件可见的研判记录取得原始研判号；交付时使用当前运行或会话授权的产物入口。
 
 ## 资产关联告警查询
 
