@@ -21,48 +21,36 @@ description: 开发和优化 MCP 工具组合编排，维护原生流程资产�
 
 | 当前目标 | 先读取 | 下一步及完成条件 |
 |---|---|---|
+| 查看状态或版本 | `compositionGet {compositionId}` 或 `{toolName}` | 直接使用目标状态、发布版本和 revision；仅在盘点时按所需分区调用 `list` |
 | 查看编排代码 | 所选已保存版本 | `compositionSource` 读取同一执行资产包的流程、节点组件及业务依赖；历史版本只读固定包，缺失时报告错误，不用当前源码替代 |
 | 查看已有运行 | `compositionRun {run_id}` | 必要时 `compositionArtifact {run_id,artifactId}`；报告实际阶段、业务校验、保存状态，不重新发现连接 |
-| 仅做 dry | `list` 的 revision、组合定义和 ID | `dryRunComposition {revision,compositionId,version,input}`；version 取 draft 或 published，检查不产生上游请求 |
-| 编辑组合 | `list`，确需接入新工具再读 `configuration` 和资源结构 | `saveCompositionDraft {revision,compositionId?,newId?,draft}`，保存成功后回读、再 dry |
+| 仅做 dry | `compositionGet` 的 revision 和 ID | `dryRunComposition {revision,compositionId,version,input}`；version 取 draft 或 published，检查不产生上游请求 |
+| 编辑组合 | 已有组合用 `compositionDefinition` 取目标版本配置和 revision；新建用 `compositionRevision` | 用 `saveCompositionDraft` 保存，按回执 ID 回读修改的字段，再 dry |
 | 发布 | 所选草稿、当前 revision 与 dry 结果 | `publishComposition` 使用同一选择且 version 为 draft；执行成功后回读固定发布版本 |
 | 实际调用 | 已发布工具与实际输入 | `callPublishedComposition {toolName,input}` 执行所选固定发布版本；执行后回读每步和业务结果 |
 | 未发布草稿的智能体验收 | 实际联调实例、当前 revision 与草稿 dry 结果 | `bindCompositionDrafts {revision,instanceName,compositionIds}` 冻结草稿并绑定该实例实际来源；通过专用分组让该实例发现并调用。普通分组与发布状态不变；源码、连接或实例来源变化后重新核对并绑定，空数组解除绑定 |
 
-draft 直接复用 list.compositions 中的实际 draft 或 published 扁平字段，再修改所需部分。不要加 config/graph 包装；graphs 是只读视图，不是可保存草稿。参数以当前动作的 describe 合同为准，草稿、图和源码查询的版本选择方式不能混用。不创造执行器不支持的步骤。
+draft 从 `compositionDefinition` 回执的 `config` 取扁平字段，再修改所需部分。查看流程结构用 `compositionGraph`。发现对象先按 ID 前缀或分区缩小范围，查齐本次所需对象即可停止翻页。参数以当前动作的 `describe` 合同为准。
 
 ## 连接与依赖
 
-- 仅确需发现或测试连接时，使用 `configuration` 返回的真实服务 `id` 作为请求的 `serverId`；`sources/list` 同样需要 `serverId`。它不是组合 ID 或工具名。
+- 已知服务用 `connectionGet {serverId}` 核对登记。需真实发现时用 `test {serverId,toolName}` 取得目标工具合同；只有盘点才省略工具名。改配置用 `configuration {serverId}` 或 `{groupId}`，用回执中的实际索引与 revision。需要从配置选择 ID 时，按 `section=servers/groups` 分页。
 - Harness 保存服务 ID、分组和工具选择。托管实例动态使用平台当前 URL、端口、前缀和凭据；宿主回环服务通过平台 MCP 出口可达，不写死 IP、不手工改托管实例配置。托管 OpenAPI 资源通过服务 ID 和资源路径选择，读取已发现的分组资源时解析当前目录。独立实例沿同一 DSH 原生 MCP 机制装配目标环境本地参数，工具发现、调用、资源和重连均以实际回执验证。
 - `server not found` 先核对 serverId。`specLoaded:false`、`toolCallSucceeded:false` 只说明尚未观测到成功，不直接证明服务不可用。HTTP、资源发现和业务调用分别判断。
 - 父组合引用子组合的具体已发布版本。先发布子组合再选择父依赖；子组合重新发布不自动升级父组合。
 - 已发布工具出现在派生的“工具组合编排”服务，调用方保存分组后重新发现；草稿不对外暴露。本平台 v2 分组的公开工具保留原工具名；连接使用完整稳定分组 ID，由 DSH 添加一次命名空间，不在公开工具名或选择列表预加 `mcp__`。实际调用名称从发现结果取得，不自行拼接或重复加命名空间。直连或 v1 按各自实际合同核对。界面统一在“全部编排”展示状态，不另找样例按钮。
 
-## 画布与执行一致
+## 修改与验收方法
 
-采用可执行的控制流程步骤作为统一粒度，遵循平台[组合执行与画布合同](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/platform-design/02_系统架构与部署设计.md)。原生编排以本包 `flow.json` 为唯一可编辑流程定义，复用官方 Langflow/LFX 执行；画布直接读取同一份节点、边、端口、组件代码和位置，不从业务代码反推节点，也不另建展示 DSL。保留条件、并行与汇合；批量步骤的内部流程同样使用原生定义，子编排使用固定发布版本进入查看。发布冻结该定义及其代码、依赖，修改草稿不改变旧版。不得用一个不透明执行节点隐藏全部控制流程，也不把普通辅助函数机械拆成节点。分支、局部汇合和独立终态遵循[开发方法](references/development.md#已验证的经验与陷阱)，保留严格唯一性校验，不另维护简化版连线规则。
-
-## 衔接代码的执行质量
-
-生成或优化组合时，以结果正确、完整为前提，同时减少端到端耗时和可预见的失败；不能只凭代码结构声称“最优”。先核对真实接口、数据量与依赖关系，再决定衔接方式：
-
-- 固定流程由代码连续执行，模型只承担必要的语义判断；复用已解析的范围、已冻结输入和有效结果，避免重复发现、查询、转换与模型调用。
-- 有依赖的步骤按顺序执行；独立步骤优先采用有界并发，共享同一次运行的并发额度，保留稳定的结果顺序，不用无界并发挤压上游。遵循真实接口提供的批量与分页能力，不能以截断数据换取提速。
-- 校验接口输入和返回结构，设置适当超时与取消边界；仅对确认可安全重试的临时故障作有限重试。写入结果未知时先查原结果，不自动重放；单项失败应保留已完成结果并继续不依赖它的检查，明确失败、未知和未覆盖范围。
-- 使用相同输入核对优化前后的结果、请求及模型调用次数、端到端耗时和失败恢复；按实际风险覆盖空结果、分页、超时与部分失败。记录真实测试条件及未验证项，不为追求速度省略结果核对，不为此新增通用调度或治理平台。
-
-具体并发数、超时值、字段映射与实现入口以组合定义、源码和实际工具 Schema 为准，不在技能中重复维护。
+修改流程或性能时，按[画布合同](references/development.md#画布与执行一致)和[执行质量要求](references/development.md#衔接代码的执行质量)核对，保留同输入的实际结果和计时。
 
 ## 失败与结果
 
-配置保存的 revision 冲突重新 list，合并所需变化后重做预览，不覆盖他人修改。执行摘要冲突先核对失败阶段及是否显式固定研究来源，按[组合执行合同](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/platform-design/02_系统架构与部署设计.md)处理；不把平台或连接更新当作重新发布业务组合的理由，也不擅自更换固定研究来源。dry 失败只修检查参数或说明缺口，不改为 executeComposition、callPublishedComposition、callTool、保存或发布来排障。dry 和发布都不证明上游业务成功。
+revision 冲突按目标重新读取并核对差异，合并后再提交。执行摘要冲突先核对失败阶段及固定研究来源，按[组合执行合同](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/platform-design/02_系统架构与部署设计.md)处理；不把平台或连接更新当作重新发布业务组合的理由，也不擅自更换固定研究来源。dry 失败只修检查参数或说明缺口，不改为实际执行或写入来排障。实际业务成功以独立的调用回执为准。
 
 排查业务输入前读取该实例来源的当前设定与对应 Case，不能把已约定的默认值判为缺参。外部 MCP 发现或调用失败只说明对应依赖的缺口，继续办理其他可用能力；保留服务、动作及错误，不把外部故障归为智能体整体无法启动。
 
-### 依赖失败回执核对
-
-涉及组合依赖错误时，必须按当前 `mcp/compositions/*/composition.json` 的全部组合核对实际共享入口和直接依赖。发现失败的回执至少保留连接或 `serverId`、`阶段=discovery`、操作或 `operationId`、可用的 MCP 调度状态以及经过安全投影的上游原因或回执；不得再用“无法发现依赖工具”“操作失败”或“未知错误”替代真实阶段和原因。调用、响应解析和组合执行失败同样要说明准确阶段、连接、操作、状态或错误码与安全的上游原因；执行状态未知时保持未知，不能改写成成功或失败。管理界面和 MCP 调试必须透传后端错误，传输异常也要保留运行时详情；有副作用的调用不得因错误展示而自动重试。共享入口变更后，须覆盖全部当前组合的静态和运行路径回归；没有外部依赖的组合也要纳入回归，以证明没有引入无关回退。
+依赖失败先查当次 Run 和受影响编排。回执保留连接、操作、阶段、状态和脱敏上游原因。涉及共享入口时，按[依赖失败与共享入口回归](references/development.md#依赖失败与共享入口回归)确定完整验证范围。
 
 实际执行中断或回执未知时查已有 Run/操作 ID，不重发可能产生副作用的步骤；已完成阶段读取原结果，不重复采样。completed 不代表业务校验或外部保存通过。远端保存回执不证明本机有副本，也不证明下载已核实；只给真实返回的入口，不搜索文件系统替代产物。
 
