@@ -17,7 +17,7 @@ description: 为业务 Harness 设计有区分力的比较，通过真实评测�
 
 ## 读证据与判断
 
-先用 `runs/show`、`runs/report`，定位需要时再读 `runs/trace`，或经 `runs/files` 列出后 `runs/read-file`。先看未选、未执行、失败和不可判定范围，再看通过项。completed 不是所有 Case passed；自动评审与归因只是证据之一，检查直接支持、反例、替代解释和下一次可证伪检查。
+先用 `runs/show {run_id}` 看冻结范围和判定计数，只有首批索引不足时才把 `next_case_cursor` 作为 `case_cursor` 续页。已知用例直接用 `runs/show {run_id,case_id}` 核对冻结口径与原证据。整轮复盘时按需读 `runs/report`；需要轨迹时用 `runs/trace` 分段读，其他文件按确切路径取。先看未选、未执行、失败和不可判定范围，再看通过项。completed 不是所有 Case passed；自动评审与归因只是证据之一，检查直接支持、反例、替代解释和下一次可证伪检查。
 
 有真实基线时用 `runs/compare {left,right}` 检查共同 Case、冻结来源、模型、模式与外部条件。条件不同只支持描述性观察，不将差值归因为 Harness；缺少费用、资源或轨迹保持未知。条数减少不能换算耗时收益，核心集重选后不能直接比较总体通过率。
 
