@@ -22,7 +22,7 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 固定本次业务 Agent 与来源，取得足以说明特性的资产和证据，不遍历全部文件或历史 Run。
 
 1. **读来源。** `business/detail {source}` 取得实际文件清单，再用 `business/read {source,path}` 读取必要内容；固定 Git tag/commit 使用同一选择器，只读比较，不用当前文件补历史来源。
-2. **核对证据。** 用 `runs/index {agent_id}` 选择有关记录，再用 `runs/show`、`runs/report` 读取。当前资产、配置或差异支持“已实现”；匹配来源的 Run 才支持装载、效果与回归结论。保留有效已有特性；计划不能写成已实现，缺证据写明尚未验证。
+2. **核对证据。** 用 `runs/index {agent_id}` 选择有关记录，再用 `runs/show {run_id}` 看范围；已知用例直接传 `case_id`。需要整轮结论时再读 `runs/report`。当前资产、配置或差异支持“已实现”；匹配来源的 Run 才支持装载、效果与回归结论。保留有效已有特性；计划不能写成已实现，缺证据写明尚未验证。
 3. **按需保存说明。** 用户要求保存时，维护该业务目录已有的需求或用途说明；按 `edit/read`、`edit/preview`、`edit/apply` 提交完整正文和当前摘要，引用实际文件与 Run，不另建能力台账。只有查询或总结请求时直接报告。
 4. **回读。** 核对实际保存位置、内容和引用。保存成功、实现、装载及业务验证分别说明；摘要冲突先重读，不能修改业务行为迎合说明。
 
@@ -37,7 +37,7 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 | 操作 | 读取与执行 | 完成条件 |
 |---|---|---|
 | 新建智能体 | ID 为小写 kebab-case；在授权业务仓用原生文件工具创建 `agents/<id>/harness.yaml`、`evaluation.md` 和 `dsh/workspace`、`dsh/presets`、`dsh/managed`，同步根 `manifest.yaml` 的真实登记，不覆盖同名 Agent | 在实际业务仓通过 `tools/with-env.sh python3 tools/check_agents.py` 核对，再用 `business/detail` 回读来源、角色和用例；创建不包含实例启动或业务验收 |
-| 查看实例 | `platform_instances` 的 `list`、`detail`；排障再按需 `logs`、`url` | 核对实际状态、来源、真实入口及 `asset_status`；`pending_reload` 表示资产变化，`unknown` 表示缺少当前运行代次的加载证据，不能当作已生效；不通过 shell 操作 Docker |
+| 查看实例 | 已知实例名时用 `platform_instances detail`；盘点才用 `list`。排障用 `logs` 先看最近 40 行，查入口用 `url` | 核对实际状态、来源、真实入口及 `asset_status`；`pending_reload` 表示资产变化，`unknown` 表示缺少当前运行代次的加载证据，不能当作已生效；不通过 shell 操作 Docker |
 | 实例变更 | 直接调用 `run {name,operation,source?,port?}`，批量用 `batch`；`operation:"reload"` 用于使当前来源资产生效，平台内部预览并核对来源、模型、资产摘要及运行代次，按原生访问策略执行。用户仅要求查看影响时使用 `preview` 或 `batch-preview`，到此结束 | 回读每项状态、来源及实际加载回执；保留 HOME、Session、端口、模型和网关入口。停止或外部实例按回执跳过；部分失败逐项说明，结果未知先查状态，不自动重放。重新执行业务验收须属于用户明确要求 |
 | 删除托管实例 | 调用 `platform_instances` 的 `run {name,operation:"delete"}`，平台按当前登记的实例代次执行 | 核对实例登记、专属 HOME、会话及目录已删除。删除未完成时按回执重试同一实例。共享 Harness 与评测 Run 继续从原入口读取 |
 | 编辑资产 | 对授权当前工作树，`edit/read {experiment_id:"business:<id>",path}` 得到正文和摘要，按同一目标 `edit/preview` 后 `edit/apply`，每项为 `{path,content,expected_sha256}`；行为变化按 `harness-evolution` 核对回归，固定 tag/commit 只读 | 提交完整文本并回读；新文件先确认不存在再用 null 摘要；移动使用 move_to，删除使用 content:null，引用同批更新 |
