@@ -1,6 +1,6 @@
 # 管理助手工作区
 
-管理助手的 DSH home 是本仓库。`AGENTS.md`、`.agents/skills/`、`docs/`、原生 Profile 和业务知识均以文件维护，复用 DSH 的规则、Skill、Cordis 和会话机制。Harness 不写入数据库。
+管理助手的 DSH home 是本仓库。`AGENTS.md`、`skills/`、`docs/`、原生 Profile 和业务知识均以文件维护，复用 DSH 的规则、Skill、Cordis 和会话机制。Harness 不写入数据库。
 
 ## 默认业务工作区
 
@@ -16,7 +16,7 @@
 | 数据仓库 `agents/`、`evolution/` | 来源登记、当前 evolution/runs 与历史记录 |
 | 数据仓库 `config/`、`mcp/` | 部署、来源、MCP 组合与分组定义，MCP 切换前的文件登记 |
 | 业务仓库 `agents/<id>/` | 可复用 Harness；DSH 的 workspace、presets、managed 配置和业务 MCP 声明 |
-| 本仓库 `.agents/skills/`、`docs/` | 管理助手身份、方法、业务 MCP 配置和组合开发能力 |
+| 本仓库 `skills/`、`docs/` | 管理助手身份、方法、业务 MCP 配置和组合开发能力 |
 
 业务 Harness 入口为业务仓的 `agents/<id>/harness.yaml`。当前来源为 business:<id>，固定 Git tag/commit 使用 @ 引用且只读；未提交修改允许使用，dirty 只作提示。必要构建后，通过指定实例重载并核对实际装载及新 Session 的业务效果，历史 Run 保持自身冻结事实。
 
@@ -35,9 +35,9 @@
 
 ## 方法入口
 
-任务从 `.agents/skills/workspace-management/` 进入，按任务读取构建维护、评测改进、Harness 演进、MCP 组合、跨框架迁移或 KEV 技能。方法索引见 [研究方法](harness-research/README.md)。
+任务从 `skills/workspace-management/` 进入，按任务读取构建维护、评测改进、Harness 演进、MCP 组合、跨框架迁移或 KEV 技能。方法索引见 [研究方法](harness-research/README.md)。
 
-业务 Harness 保存原生 MCP 服务 ID、分组和工具选择。托管连接参数和凭据从平台当前登记读取，宿主回环服务通过统一 MCP 出口访问。独立实例从现场本地配置取参数。MCP 切换前由数据仓 `mcp/manager.json` 保存服务、授权和分组。启用 PostgreSQL MCP 权威后，服务及授权由 PostgreSQL 保存，分组与组合继续由数据仓维护，托管实例读取生成的运行目录。现场对账用 `hep data reconcile mcp --json`。开发组合时按需读取 [MCP 组合方法](../.agents/skills/mcp-composition/SKILL.md) 和 [安全运营组合](mcp-security-operations.md)。
+业务 Harness 保存原生 MCP 服务 ID、分组和工具选择。托管连接参数和凭据从平台当前登记读取，宿主回环服务通过统一 MCP 出口访问。独立实例从现场本地配置取参数。MCP 切换前由数据仓 `mcp/manager.json` 保存服务、授权和分组。启用 PostgreSQL MCP 权威后，服务及授权由 PostgreSQL 保存，分组与组合继续由数据仓维护，托管实例读取生成的运行目录。现场对账用 `hep data reconcile mcp --json`。开发组合时按需读取 [MCP 组合方法](../skills/mcp-composition/SKILL.md) 和 [安全运营组合](mcp-security-operations.md)。
 
 原生执行工具需要调用公开脚本时，先通过五仓 tools/with-env.sh、业务仓同名入口或程序 platform/tool-env.sh 生效统一环境，不逐条 export 解释器和数据路径；Python 测试使用 pytest。模型、插件或 Profile 变更后，以 DSH 原生装载回执和真实会话确认生效。安装 DSH-Think-zh、Codex Connect 等插件时，把 `DSH_HOME` 指向本仓库，并使用 `harness-platform` Profile；授权文件只保存在忽略的本地目录。远端部署遵循已授权的目标与范围。
 

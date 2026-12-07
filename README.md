@@ -12,6 +12,8 @@
 
 原生 bundle 从匹配的 DSH 安装解析；平台插件及路径 Overlay 由 `prepare` 构建，生成文件不绑定源仓。用户自行创建的 `web`、`web-source` Profile 可共存，平台不依赖它们。
 
+管理 Skill 和随包资源统一保存在原生 `$DSH_HOME/skills/`。v4.1 候选配套更新后，重新执行平台 `prepare` 以生成指向该目录的 Profile。仍运行旧程序的固定安装包按其提交读取原 `.agents/skills/`；回滚时使用同批的程序和 HOME。
+
 `harness-platform` 默认启用 `dsh-plugin-subscriptions`，由 DSH 原生 Profile 装载。Profile 锁定 npm 发布版本，离线安装包携带打包时已安装的依赖。安装时订阅依赖不可取得，或 DSH 启动时跳过订阅 bundle，管理助手继续使用部署环境配置的默认模型，本仓 Profile 的默认值为 `deepseek-official/deepseek-flash`，推理强度为 `off`。 [DSH 插件打包与发布规范](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
 
 可在 DSH 设置中授权 Codex，随后在模型选择器中选用其订阅模型。订阅查询和请求失败由订阅入口或相应会话显示，已选用 Codex 的会话可以手动切换模型。新安装的订阅授权由现场配置，部署更新保留目标 HOME 中已有的授权状态。
@@ -21,5 +23,5 @@
 当前 Profile 要求 DSH `0.2.2-rc.2`，版本以平台程序 `runtime/adapters/dsh-container/source.lock.json` 为准。
 
 - [管理助手原则](AGENTS.md)
-- [管理技能](.agents/skills/)
+- [管理技能](skills/)
 - [管理与研究方法](docs/README.md)

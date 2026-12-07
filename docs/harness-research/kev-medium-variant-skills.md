@@ -18,11 +18,11 @@ KEV 套件保留 5 个顶层入口；与已有 compute-variant-research、decisi
 
 | 原调用入口 | 当前入口与方法 |
 |---|---|
-| kev-decision-discovery | kev-trace-pipeline → [发现](../../.agents/skills/kev-trace-pipeline/references/stages/discovery.md) |
-| kev-sample-extraction | kev-trace-pipeline → [抽取](../../.agents/skills/kev-trace-pipeline/references/stages/extraction.md) |
-| kev-sample-labeling | kev-trace-pipeline → [标注与裁决](../../.agents/skills/kev-trace-pipeline/references/stages/labeling.md) |
-| kev-dataset-build | kev-trace-pipeline → [编译与切分](../../.agents/skills/kev-trace-pipeline/references/stages/build.md) |
-| kev-finetune | kev-training → [官方 Modal 工作负载路径](../../.agents/skills/kev-training/references/modal-workload.md) |
+| kev-decision-discovery | kev-trace-pipeline → [发现](../../skills/kev-trace-pipeline/references/stages/discovery.md) |
+| kev-sample-extraction | kev-trace-pipeline → [抽取](../../skills/kev-trace-pipeline/references/stages/extraction.md) |
+| kev-sample-labeling | kev-trace-pipeline → [标注与裁决](../../skills/kev-trace-pipeline/references/stages/labeling.md) |
+| kev-dataset-build | kev-trace-pipeline → [编译与切分](../../skills/kev-trace-pipeline/references/stages/build.md) |
+| kev-finetune | kev-training → [官方 Modal 工作负载路径](../../skills/kev-training/references/modal-workload.md) |
 
 旧名称不再注册为 Skill，也没有新增运行时别名。官方两包固定在 [jaredpalmer/kev@2074cc4](https://github.com/jaredpalmer/kev/tree/2074cc44256200bb37540103fa4572901faa10f3/skills)，完整存于 `kev-training/references/.upstream/kev-finetune/` 和 `kev-deploy/references/.upstream/kev-deploy/`。16 个上游文件、许可和本地 UPSTREAM.json/UPSTREAM.md 原样保留；嵌套 SKILL.md 只作参考。包外相对链接按固定上游仓库解析，不声称报告已包含在本地。适配层单独维护。
 
@@ -42,7 +42,7 @@ KEV 套件保留 5 个顶层入口；与已有 compute-variant-research、decisi
 
 转换按 group_id/source_group_id/group_history、Run、Session 和等价输入形成关联闭包。派生原生 _meta.group_id 使用闭包，供实际 KEV 校准分折读取；原平台组保留在审计字段。未来信息、历史动作、标签理由不得混入决策前模型输入。未执行的候选不自动成为负例。
 
-具体格式与用途见[数据格式规范](../../.agents/skills/kev-trace-pipeline/references/dataset-formats.md)，入口见 [.agents/skills/kev-trace-pipeline/SKILL.md](../../.agents/skills/kev-trace-pipeline/SKILL.md)。
+具体格式与用途见[数据格式规范](../../skills/kev-trace-pipeline/references/dataset-formats.md)，入口见 [skills/kev-trace-pipeline/SKILL.md](../../skills/kev-trace-pipeline/SKILL.md)。
 
 ## 结果先让人看懂
 
@@ -60,7 +60,7 @@ KEV 套件保留 5 个顶层入口；与已有 compute-variant-research、decisi
 6. report_only 校准只产报告，不改温度；workload_heldout 是需明确选择和评审的业务分布内校准口径，原生写回选项及偏差完整说明在训练技能参考中。不能将业务留出集说成通用发布的分布外校准证据。
 7. 获授权后将真实推理服务接入变体草稿，工具参数和回退由代码承担。资产通过核验后自动登记，再按固定来源验证实例装载与两侧新 Run 的效果和资源。
 
-具体步骤与示例见 [.agents/skills/kev-training/SKILL.md](../../.agents/skills/kev-training/SKILL.md)。外部数据目录、模型缓存、训练日志和权重放忽略的本地状态或独立训练环境；不要提交真实会话附件或模型权重。
+具体步骤与示例见 [skills/kev-training/SKILL.md](../../skills/kev-training/SKILL.md)。外部数据目录、模型缓存、训练日志和权重放忽略的本地状态或独立训练环境；不要提交真实会话附件或模型权重。
 
 上述是原生数据配方。只有业务问题、Jev/TypeSafe 调用或标注表时，可从 kev-training 的官方 Modal 工作负载路径扫描、转换、规划或生成数据，再按所选环境继续；不强制先满足原生四分区准备器。已有 checkpoint 只需部署或停服时直接使用 kev-deploy，不重新训练。两条配方的数据语义、候选增强和执行副作用分别核对。
 

@@ -40,7 +40,7 @@ def public_contracts():
 
 def test_current_method_action_examples_match_actual_public_contracts(public_contracts):
     methods = [HOME / "AGENTS.md", HOME / "README.md"]
-    for path in (HOME / ".agents/skills").rglob("*.md"):
+    for path in (HOME / "skills").rglob("*.md"):
         if ".upstream" not in path.parts and "runs" not in path.parts:
             methods.append(path)
     methods.extend((HOME / "docs/harness-research").glob("*.md"))

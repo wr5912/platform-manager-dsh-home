@@ -1,6 +1,6 @@
 # 从 DSH 轨迹构建决策样本
 
-样本以一次决策前的可见材料为共享输入，围绕真实业务任务记录一个或多个命名问题、实际观察、监督目标与可追溯来源。`choice`、`noul`、`score` 分别表达离散选择、布尔判断和有序等级；使用哪一种、提出几题由当前任务与材料决定，不要求每条五题或齐备全部题型。具体可执行版本以平台 `datasets/source` 返回的 `extraction_contract` 为准，调用步骤由[抽取 Skill](../../.agents/skills/decision-sample-extraction/SKILL.md)维护，不在这里重复接口 schema。
+样本以一次决策前的可见材料为共享输入，围绕真实业务任务记录一个或多个命名问题、实际观察、监督目标与可追溯来源。`choice`、`noul`、`score` 分别表达离散选择、布尔判断和有序等级；使用哪一种、提出几题由当前任务与材料决定，不要求每条五题或齐备全部题型。具体可执行版本以平台 `datasets/source` 返回的 `extraction_contract` 为准，调用步骤由[抽取 Skill](../../skills/decision-sample-extraction/SKILL.md)维护，不在这里重复接口 schema。
 
 ## 决策时点与证据
 
@@ -45,7 +45,7 @@
 
 ## KEV 原生训练交接
 
-离线决策点发现需结合固定版本的目标 Skill 规范与执行轨迹，并分别记录真实观测、合成和未覆盖分支；方法集中在[决策合同与覆盖](../../.agents/skills/kev-trace-pipeline/references/stages/discovery.md)。平台固定 Run 抽样只使用服务器给定的决策时材料，保留已加载 Skill 的内容与来源，不据此宣称完整流程覆盖。抽取方法的版本和目标 Skill 的版本分别核对。
+离线决策点发现需结合固定版本的目标 Skill 规范与执行轨迹，并分别记录真实观测、合成和未覆盖分支；方法集中在[决策合同与覆盖](../../skills/kev-trace-pipeline/references/stages/discovery.md)。平台固定 Run 抽样只使用服务器给定的决策时材料，保留已加载 Skill 的内容与来源，不据此宣称完整流程覆盖。抽取方法的版本和目标 Skill 的版本分别核对。
 
 人员复核并明确用途后保存平台实际导出回执；程序仓库 `runtime/research/kev-data/platform_export.py` 支持 choice/noul/score 的 v2 到原生格式转换，保持标签、软分布、来源和用途。转换与原始轨迹 IR 是两条输入路径，不能把 IR verified 当作平台人员复核。真实回执缺失、未分组、同源跨用途或来源核验不通过时阻断；不靠新组名或重写摘要修补。
 

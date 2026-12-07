@@ -27,11 +27,11 @@
 
 ## 使用入口
 
-- 数据格式、各层字段与四种用途：[格式规范](../../.agents/skills/kev-trace-pipeline/references/dataset-formats.md)。
-- 既有原生 KEV JSONL：[旧数据处理](../../.agents/skills/kev-trace-pipeline/references/legacy-native.md)。
-- 从 DSH 抽取八类路由：[业务路由合同](../../.agents/skills/kev-trace-pipeline/references/security-routing.md)。
-- 所有管理技能的表达：[user-facing-output](../../.agents/skills/user-facing-output/SKILL.md)。
-- 训练准备与编码：[kev-training](../../.agents/skills/kev-training/SKILL.md)。
+- 数据格式、各层字段与四种用途：[格式规范](../../skills/kev-trace-pipeline/references/dataset-formats.md)。
+- 既有原生 KEV JSONL：[旧数据处理](../../skills/kev-trace-pipeline/references/legacy-native.md)。
+- 从 DSH 抽取八类路由：[业务路由合同](../../skills/kev-trace-pipeline/references/security-routing.md)。
+- 所有管理技能的表达：[user-facing-output](../../skills/user-facing-output/SKILL.md)。
+- 训练准备与编码：[kev-training](../../skills/kev-training/SKILL.md)。
 
 ## 验证方法
 
@@ -52,7 +52,7 @@
 | DSH 示例抽取 | 42 条记录、5 个模型时点；初始路由得到 1 条未标注候选，跳过 4 个后续处理时点；原文件未改 |
 | 人读与流程试用 | 两次独立试用；核对未复核解释、独立来源要求和准备/编码顺序，并据此消除交接说明的顺序歧义 |
 
-机器验证摘要见 `.agents/skills/kev-trace-pipeline/assets/validation-summary.json`。模型行为夹具现有 17 个场景，供实际目标模型测试时使用；本次没有生成 GPT-5.5 或其他指定模型的成绩。
+机器验证摘要见 `skills/kev-trace-pipeline/assets/validation-summary.json`。模型行为夹具现有 17 个场景，供实际目标模型测试时使用；本次没有生成 GPT-5.5 或其他指定模型的成绩。
 
 ## 现有使用方式如何迁移
 
