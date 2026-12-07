@@ -47,7 +47,7 @@ description: "准备或继续 KEV 微调、编码检查、校准、评估与模�
 
 ## 4. 逐阶段执行与核对
 
-执行前读取 `references/training-run.md`；需要校准时读 `references/calibration.md`。将计划当前 command card 原样交给执行器，检查 requires，不自行拼 SSH 命令或未支持参数。计划器不启动作业。输入摘要与成功回执一致时复用已有结果；下载、训练或构建成功后不因换入口重做。依赖已满足的固定命令在同一个原生后台 Job 中按成功顺序执行，不为每个成功步骤再次请求模型判断；校准策略、冻结和最终测试的实际前提仍须核对。
+执行前读取 `references/training-run.md`；需要校准时读 `references/calibration.md`。已授权的远端 KEV 训练按[原生执行交接](references/native-execution.md#kev-训练提供方)使用训练提供方的 prepare、submit、status、cancel、readArtifact 和 restore。提供方沿用固定的原生配方及命令卡。计划器不启动作业。输入摘要与成功回执一致时复用已有结果；下载、训练或构建成功后不因换入口重做。依赖已满足的固定命令在同一个原生后台 Job 中按成功顺序执行，不为每个成功步骤再次请求模型判断；校准策略、冻结和最终测试的实际前提仍须核对。
 
 - **训练**：只用 train.jsonl；四项候选增删增强显式为 0，保留选项洗牌。记录实际作业或进程身份、退出状态、日志、checkpoint 文件与摘要。连接、命令生成或上传成功都不是训练完成。
 - **开发与校准**：development 用于迭代，calibration 用于拟合；报告与写入 checkpoint 温度是不同动作。检查实际拒收数、有效题数和来源组。未成功前不进入依赖步骤。

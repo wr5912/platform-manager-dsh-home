@@ -28,6 +28,21 @@ cancel核对命令身份、PID出生时间、进程组和runner路径，再发�
 
 完整命令输出保留在回执remote目录的 `output.log`；Job输出是有界观察，不能代替日志工件。建议把receipt放在本次任务的本地忽略目录，阶段完成后将不含凭据的来源、命令摘要、实际退出、日志和工件摘要回流对应Experiment的交付资料。后台模型服务还须独立核对真实服务PID、`/v1/models`、模型来源与可用端点；启动命令结束不代表模型已就绪。
 
+## KEV 训练提供方
+
+正式的 KEV LoRA 训练使用程序仓 `runtime/research/kev-training-provider.mts`。从平台 context 取实际工具路径和数据根，沿用原请求编号。提供方调用本技能已公开的 `training_plan.py commands`，核对编码报告、真实服务器、代码、分区、模型缓存、CUDA、空闲显存及输出目录。准备与提交分别检查服务器状态。按已确认的训练预算填写显存下限和运行秒数上限。
+
+```text
+node PROVIDER prepare --asset-root ROOT --request-id REQUEST --server-id SERVER --plan PLAN --encoding-report REPORT --min-vram-mib MIB --max-seconds SECONDS
+node PROVIDER submit --asset-root ROOT --request-id REQUEST
+node PROVIDER status --asset-root ROOT --request-id REQUEST
+node PROVIDER restore --asset-root ROOT --request-id REQUEST
+node PROVIDER cancel --asset-root ROOT --request-id REQUEST
+node PROVIDER readArtifact --asset-root ROOT --request-id REQUEST --name adapter_model.safetensors
+```
+
+提交后保存原请求与远端作业编号。新会话使用相同数据根和请求编号恢复。断连时保留原编号并报告连接原因。需要取消时检查原进程组的最终状态。训练完成后对所需的 checkpoint 文件分别读取实际字节数、SHA-256、格式与模型依赖；已观察产物发生变化时保留冲突。整个 checkpoint 的完整性、服务装载和业务比较分别验收。
+
 ## 工件与下一阶段
 
 逐个已知普通文件上传或回收，不复制Runtime HOME、缓存目录或凭据：

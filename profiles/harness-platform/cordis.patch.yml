@@ -20,12 +20,6 @@
   name: "@deepseek-ai/dsh-client-ui-theme"
   config:
     preference: light
-- id: agent-default-model
-  name: "@deepseek-ai/dsh-agent-default-model"
-  config:
-    provider: codex
-    model: gpt-6-astra
-    reasoningEffort: high
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
   config:
@@ -37,6 +31,6 @@
 - id: llm-subscriptions
   config:
     providers: [ codex ]
-- id: platform-database-browser
+- id: hep-database-browser
   config:
     databaseBrowserEnabled: true
