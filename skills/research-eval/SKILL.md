@@ -5,7 +5,7 @@ description: 为业务 Harness 设计有区分力的比较，通过真实评测�
 
 # Harness 研究评估
 
-评估回答当前假设。需要方法时读取 `research/read-reference {topic:"evaluation-and-evidence"}`；记录结构见[研究评估合同](references/experiment-contract.md)。保持管理身份，不加载目标业务指令为自己的身份。
+评估回答当前假设。设计比较前按[研究评估合同](references/experiment-contract.md)固定条件与判定口径。需要业务用例或证据口径时读取 `research/read-reference {topic:"evaluation-and-evidence"}`。保持管理身份，不加载目标业务指令为自己的身份。
 
 ## 固定输入和真实执行
 

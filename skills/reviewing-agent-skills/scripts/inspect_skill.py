@@ -24,12 +24,13 @@ except ImportError:
 
 SPEC = "https://github.com/agentskills/agentskills/blob/69ef37e9424c0a7ea9dd2293b559e43ec8176379/docs/specification.mdx"
 REFERENCE = "https://github.com/agentskills/agentskills/tree/69ef37e9424c0a7ea9dd2293b559e43ec8176379/skills-ref"
-DSH = "https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/skill/skill-filesystem/src/index.ts"
+DSH = "https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/skill/skill-filesystem/src/index.ts"
 LOCAL = "references/format-and-structure.md"
 FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 DSH_FIELDS = {"whenToUse", "disable-model-invocation", "user-invocable"}
 LEGACY_DSH_FIELDS = {"disableModelInvocation", "modelInvocable", "userInvocable"}
 DSH_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DSH_DELIMITER = re.compile(r"^---\r?(?:\n|$)", re.MULTILINE)
 RESOURCE_RE = re.compile(r"(?<![\w/.-])(?:references|scripts|assets)/[^\s`<>\[\](){}\"']+\.(?:md|txt|jsonl?|ya?ml|py|sh|[cm]?js|tsx?|jsx|csv|tsv|html|css|sql|xml|toml|png|jpe?g|svg|pdf|docx|xlsx|pptx|zip)(?=$|[\s`\],;:#])", re.IGNORECASE)
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(\s*(<[^>\n]+>|[^\s)]+)(?:\s+[^)\n]+)?\)")
 LINK_DEF_RE = re.compile(r"(?m)^ {0,3}\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)")
@@ -49,8 +50,14 @@ def finding(fid: str, level: str, file: str, line: int, message: str,
             "source_url": source_url, "category": category}
 
 
-def frontmatter(text: str) -> Tuple[Optional[str], str]:
+def frontmatter(text: str, profile: str, findings: List[Dict[str, object]]) -> Tuple[Optional[str], str]:
     """Delimit whole lines; a scalar containing '---' is not a delimiter."""
+    if profile == "dsh":
+        fm, body = dsh_frontmatter(text, findings)
+        if fm is not None:
+            return fm, body
+        # 原生边界不成立时仍可用通用入口检查其余内容。
+        text = text.removeprefix("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
     rows = text.splitlines(keepends=True)
     if not rows or not re.fullmatch(r"---[ \t]*(?:\r?\n)?", rows[0]):
         return None, text
@@ -87,29 +94,24 @@ def implicit_type_candidate(value: str) -> bool:
             or re.fullmatch(r"[+-]?(?:\d[\d_a-fA-FxXoOeE.+-]*|\.\d[\d_eE.+-]*)", value) is not None)
 
 
-def validate_dsh_delimiters(text: str, findings: List[Dict[str, object]]) -> None:
-    # Match the pinned implementation: split LF, remove only a terminal CR.
-    rows = [row[:-1] if row.endswith("\r") else row for row in text.split("\n")]
-    if not rows or rows[0] != "---":
+def dsh_frontmatter(text: str, findings: List[Dict[str, object]]) -> Tuple[Optional[str], str]:
+    first, newline, remainder = text.partition("\n")
+    if not newline or first.removesuffix("\r") != "---":
         findings.append(finding("DSH-005", "ERROR", "SKILL.md", 1,
             "该 DSH 版本要求首行严格为 ---，不会去除 BOM 或分隔符尾空白。",
             "使首行仅包含 ---；LF 与 CRLF 均可。", "certain",
             basis="target-runtime", source_url=DSH, category="metadata"))
-    closing_seen = False
-    for index, row in enumerate(rows[1:], 2):
-        if re.fullmatch(r"---[ \t]*", row):
-            closing_seen = True
-            if row != "---":
-                findings.append(finding("DSH-005", "ERROR", "SKILL.md", index,
-                    "该 DSH 版本的结束分隔符必须严格为 ---，不能含尾空白。",
-                    "删除分隔符后的空格或制表符；LF 与 CRLF 均可。", "certain",
-                    basis="target-runtime", source_url=DSH, category="metadata"))
-            break
-    if not closing_seen:
-        findings.append(finding("DSH-005", "ERROR", "SKILL.md", 1,
-            "未找到该 DSH 版本要求的独立 --- 结束分隔符。",
-            "使用纯 --- 行及 LF 或 CRLF 换行。", "certain",
-            basis="target-runtime", source_url=DSH, category="metadata"))
+        return None, text
+
+    closing = DSH_DELIMITER.search(remainder)
+    if closing:
+        return remainder[:closing.start()], remainder[closing.end():]
+
+    findings.append(finding("DSH-005", "ERROR", "SKILL.md", 1,
+        "未找到该 DSH 版本要求的独立 --- 结束分隔符。",
+        "使用纯 --- 行及 LF 或 CRLF 换行。", "certain",
+        basis="target-runtime", source_url=DSH, category="metadata"))
+    return None, text
 
 
 def validate_optional_metadata(data: dict, error: Callable[..., None]) -> None:
@@ -506,12 +508,7 @@ def inspect(root: Path, include_references: bool = False, profile: str = "agent-
             "certain", category="metadata"))
         return report()
     scanned += 1
-    if profile == "dsh":
-        validate_dsh_delimiters(text, findings)
-    # The generic reference-compatible checks remain separate from raw DSH
-    # delimiter checks; removing a BOM here cannot erase the runtime finding.
-    reference_text = text.removeprefix("\ufeff").replace("\r\n", "\n").replace("\r", "\n") if profile == "dsh" else text
-    fm, body = frontmatter(reference_text)
+    fm, body = frontmatter(text, profile, findings)
     if fm is None:
         findings.append(finding("META-001", "ERROR", "SKILL.md", 1,
             "缺少由独立 --- 行分隔的 YAML frontmatter。", "添加标准 frontmatter。", "certain",

@@ -249,6 +249,17 @@ class TestInspector:
         self.skill(extra="user-invocable: sometimes\n")
         assert ("DSH-004") in ([item["id"] for item in inspector.inspect(self.root, profile="dsh")["findings"]])
 
+    @pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["lf", "crlf"])
+    def test_dsh_scans_metadata_until_exact_closing_delimiter(self, newline):
+        entry = ("---\n--- \nname: sample-skill\ndescription: Review the input and report evidence.\n"
+                 "user-invocable: false\n---\nRead `references/missing.md`.\n")
+        (self.root / "SKILL.md").write_bytes(entry.replace("\n", newline).encode("utf-8"))
+        report = inspector.inspect(self.root, profile="dsh")
+        assert report["coverage"]["metadata"] == "PASS"
+        assert report["runtime_extensions"] == ["user-invocable"]
+        assert report["coverage"]["runtime"] == "NOT_RUN"
+        assert [item["line"] for item in report["findings"] if item["id"] == "RES-002"] == [7]
+
     @pytest.mark.parametrize('case_index_1', range(3))
     def test_dsh_strict_delimiters_preserve_bom_and_trailing_space_evidence(self, case_index_1):
         change = tuple((lambda s: '\ufeff' + s, lambda s: s.replace('---\n', '--- \n', 1), lambda s: s.replace('---\nRead', '---\t\nRead')))[case_index_1]

@@ -44,7 +44,7 @@ metadata:
 python3 scripts/inspect_skill.py /path/to/target-skill --format json --fail-on-error
 ```
 
-检查器的 `--profile dsh` 适配 DSH `0.2.1-rc.2` 目录包；目标运行时的实际版本先从平台锁定和安装结果确认，其他版本核对源码后使用，扁平 Markdown 等非目录包形态单独按目标合同审查。依赖见 [requirements](scripts/requirements.txt)，入口见 [检查器](scripts/inspect_skill.py)。
+DSH 目录包使用 `--profile dsh`。先核对目标的 [DSH 版本与装载合同](references/sources.md#dsh-官方目标合同)，不同版本及扁平 Markdown 按目标实现取证。依赖见 [requirements](scripts/requirements.txt)，入口见 [检查器](scripts/inspect_skill.py)。
 
 运行 MCP 命名专项时加 `--check-mcp`。检查覆盖目标 Skill 所属的业务 Harness 智能体及其变体。独立部署时可用 `--business-checkout <可信业务仓根>`。专项 `coverage.business_mcp` 为 `FAIL` 或 `BLOCKED` 时退出非零。外置审查副本按上面的业务仓检查流程取证。
 

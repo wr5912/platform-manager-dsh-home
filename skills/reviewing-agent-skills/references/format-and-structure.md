@@ -25,10 +25,10 @@
 
 ## 2. 目标运行时单独核对
 
-DSH `0.2.1-rc.2` 的固定来源为 `687f282e8625c6b8d11ff58211a90524be2e4317`：
+适用版本见 [DSH 官方目标合同](sources.md#dsh-官方目标合同)。
 
 - 名称采用 ASCII kebab-case，比通用参考的 Unicode 名称范围窄；格式符合通用标准不等于 DSH 可加载。
-- frontmatter 的开始、结束行须在去除 CR 后准确为 `---`；该版本不接受分隔符尾空白或文件首 BOM。通用解析器接受这些写法不能证明该 DSH 版本可识别。
+- frontmatter 的起止行在去除行末 CR 后必须正好是 `---`。两行之间的内容按原生 YAML 合同解析。
 - 支持 `whenToUse`、`metadata`、`disable-model-invocation` 和 `user-invocable`。调用开关支持布尔值以及该版本明确接受的 `true/false`、`yes/no`、`on/off`、`1/0` 表示；原生解析与实际调用面仍单独验证。
 - `disableModelInvocation`、`modelInvocable`、`userInvocable` 是该版本拒绝的旧字段。不能把旧字段无效解释成当前规范没有调用控制能力。
 - 目录包、扫描根的扁平 Markdown、嵌套上游参考包是不同形态。本包静态命令只检查显式传入的目录包，不用其目录假设判定其他原生形态违规。

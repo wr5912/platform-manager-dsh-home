@@ -40,7 +40,7 @@
 
 hep-lab 工作区的完整 Python 回归统一使用 `tools/hep-lab workspace test python`，入口会先装载运行环境。
 
-- 默认 `agent-skills` 检查通用目录包。`dsh` 额外核对固定 `0.2.1-rc.2` 的已知字段与名称合同，列出扩展和可移植性差异；不证明实际原生加载。
+- 默认 `agent-skills` 检查通用目录包。`dsh` 按 [指定版本的 DSH 合同](references/sources.md#dsh-官方目标合同) 检查目录包并报告可移植性差异。原生加载须独立验证。
 - 输出保留 `findings`，并增加 `basis`、`source_url`、`coverage`、`runtime_extensions` 与 `overall_status`。
 - 加 `--check-mcp` 才调用受信业务仓的命名检查器。独立部署用 `--business-checkout` 指定受信业务仓根。专项分组越界或检查不可用时退出非零，工具 ID 警告保留在报告里。普通业务 Harness 审查在 `coverage.business_mcp` 记录 `NOT_RUN`。
 - 总状态为 `FAIL`、`BLOCKED` 或 `REVIEW_REQUIRED`；静态检查不会自行宣布全部审查通过。`--fail-on-error` 在错误或阻塞时非零退出，零退出仍需完成内容/工整性与目标验证。
