@@ -48,14 +48,14 @@ legacy-native 的准备器重新读取 source.jsonl 和 reviews.jsonl，重放�
 
 ## 执行顺序
 
-1. `training_plan.py prepare` 核对完整官方文件哈希、分区、来源组、标签、checkpoint 元数据和参数，生成训练计划。
-2. `check_encoding.py` 在同一固定 checkout 运行实际原生加载/物化/编码。默认不联网；输出 token 数、拒收和洗牌检查。只有 ready 才继续。
-3. `training_plan.py commands` 重新核对计划、编码报告和数据摘要，仅返回训练 command card，不执行。真实执行器按 argv 参数数组调用；不要把不可信输入拼成 shell。
+1. `training-plan.mts prepare` 核对完整官方文件哈希、分区、来源组、标签、checkpoint 元数据和参数，生成训练计划。
+2. `node <kev_data>/check-encoding.ts` 按同一固定 checkout 使用实际 Kev 原生加载、物化和编码。默认只读本地分词器缓存。公开入口在测量前后复核计划和输入字节，并核对标签和洗牌，保存 token 数与拒收记录。只有 ready 才继续。
+3. `training-plan.mts commands` 重新核对计划、编码报告和数据摘要，仅返回训练 command card，不执行。真实执行器按 argv 参数数组调用；不要把不可信输入拼成 shell。
 4. 执行器保存命令、环境、开始/结束时间、真实 job_id 或进程身份、日志与退出状态。没有作业 API 时由操作者在已授权训练环境执行；管理助手不伪造平台接口。
 5. 成功 checkpoint 至少核对 head.pt、LoRA 权重、adapter_config.json、training_config.json、training_metrics.json 与 tokenizer 文件；记录内容摘要。原生 trainer 不自动生成 train.log，执行器要捕获 stdout/stderr。
 6. 用独立 development 和 calibration 阶段核对；最终 test 单独冻结后使用。完成训练不自动生成或装载 Harness 变体。
 
-默认 prepare 输出中文摘要和 report.md；check_encoding 保存 JSON 结果及同名 .md 说明；commands 用中文说明仍未执行并显示准确命令。机器消费 stdout 时使用 --json。人工报告不改动命令参数，也不改写数据行。
+默认 `prepare` 输出中文摘要和 `report.md`。`check-encoding.mts` 保存 JSON 结果及同名 Markdown 说明。`commands` 用中文说明仍未执行并显示准确命令。机器消费 stdout 时使用 `--json`。人工报告保留命令参数与原数据行。
 
 `commands.*.env` 是本次设置，`unset_env` 是需清除的继承值。特别固定 `KEV_LORA_SCALE=1` 和 torch 后端，避免意外关闭 LoRA 后还声称在评估训练工件。最终测试不继承 KEV_TEMPERATURE 覆盖。
 
@@ -63,7 +63,7 @@ legacy-native 的准备器重新读取 source.jsonl 和 reviews.jsonl，重放�
 
 ## SSH 命令卡执行器
 
-程序根的 `runtime/research/training-ssh.mts` 提供现有命令卡的 SSH 执行与回收。先用 `node --experimental-strip-types <program_root>/runtime/research/training-ssh.mts --help` 核对当前参数。每次调用都指定 `--asset-root <asset_root>` 和数据根 `.local/` 内的绝对 `--receipt FILE`；服务器 ID 与凭据引用来自当前训练连接登记，不在命令、日志或证据中展开凭据。
+程序根的 `packages/host/hep-compute-variants/contracts/training-ssh.ts` 提供现有命令卡的 SSH 执行与回收。先用 `node <program_root>/packages/host/hep-compute-variants/contracts/training-ssh.ts --help` 核对当前参数。每次调用都指定 `--asset-root <asset_root>` 和数据根 `.local/` 内的绝对 `--receipt FILE`；服务器 ID 与凭据引用来自当前训练连接登记，不在命令、日志或证据中展开凭据。
 
 | 动作 | 额外参数与结果 |
 |---|---|

@@ -13,7 +13,7 @@
       "bundles": [
         "@deepseek-ai/dsh-base",
         "@deepseek-ai/dsh-web-app",
-        "@harness-engineering-platform/harness-platform",
+        "@harness-engineering-platform/hep-management-host",
         "dsh-think-zh",
         "dsh-plugin-subscriptions"
       ],

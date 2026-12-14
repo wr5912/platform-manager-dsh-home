@@ -33,17 +33,17 @@ description: "准备或继续 KEV 微调、编码检查、校准、评估与模�
 
 ## 3. 准备 → 编码 → 取训练命令
 
-从 Skill 实际位置解析脚本绝对路径；下面的 FILE/DIR 均替换为已核对路径。当前环境没有执行权限时只交接，不执行。
+从平台 context 的 program_root 定位 `packages/host/hep-compute-variants/contracts`，记为 `<kev_data>`。编码使用所选 Kev 运行环境中的原生依赖。FILE/DIR 均替换为已核对路径。当前环境没有执行权限时只交接，不执行。
 
 | 步骤 | 命令 | 必须看到的结果 |
 |---|---|---|
-| 准备 | `python3 <skill_dir>/scripts/training_plan.py prepare --request FILE --out NEW_DIR` | training-plan.json.status=prepared；training=not_run |
-| 编码 | `python3 <skill_dir>/scripts/check_encoding.py --plan FILE --kev-root DIR --out NEW_REPORT.json` | encoding-report.status=ready，绑定同一计划、代码提交、数据摘要与基座版本 |
-| 取训练命令 | `python3 <skill_dir>/scripts/training_plan.py commands --plan FILE --encoding-report FILE` | encoding_ready_execution_not_started；仍需真实执行授权、硬件和预算检查 |
+| 准备 | `node <kev_data>/training-plan.ts prepare --request FILE --out NEW_DIR` | training-plan.json.status=prepared；training=not_run |
+| 编码 | `node <kev_data>/check-encoding.ts --plan FILE --kev-root DIR --out NEW_REPORT.json` | encoding-report.status=ready，绑定同一计划、代码提交、数据摘要与基座版本 |
+| 取训练命令 | `node <kev_data>/training-plan.ts commands --plan FILE --encoding-report FILE` | encoding_ready_execution_not_started；仍需真实执行授权、硬件和预算检查 |
 
 编码默认只读本地 tokenizer 缓存；只有当前环境已获准下载时才使用 `--allow-tokenizer-download`。依赖或缓存缺失会留下 blocked 报告。不得用字符数、模拟 tokenizer 或上一次不同数据的报告替代。
 
-命令默认给出中文说明；prepare 保存 report.md，编码检查保存与 JSON 同名的 Markdown 报告。机器计划、编码结果和命令参数原样保留，程序接收 stdout 时显式加 `--json`。用户先看当前结果、待处理问题和下一步，不先看完整 JSON。命令卡的 cwd/argv/env/unset_env 仍必须精确使用。
+命令默认给出中文说明；prepare 保存 report.md，编码检查保存与 JSON 同名的 Markdown 报告。共同使用程序根下的 `packages/host/hep-compute-variants/contracts/human-report.ts`，通过工作区生效的 Node 生成报告。机器计划、编码结果和命令参数原样保留，程序接收 stdout 时显式加 `--json`。用户先看当前结果、待处理问题和下一步，不先看完整 JSON。命令卡的 cwd/argv/env/unset_env 仍必须精确使用。
 
 ## 4. 逐阶段执行与核对
 
@@ -73,4 +73,4 @@ description: "准备或继续 KEV 微调、编码检查、校准、评估与模�
 
 ## 公开研究工具依赖
 
-离线方案和编码回执使用 [kev-data 公开合同](https://github.com/wr5912/harness-engineering-platform/blob/main/runtime/research/kev-data/README.md) 的数据复核、原生输入身份与中文报告函数。HARNESS_PROGRAM_ROOT 必须来自平台 context 的 program_root；数据和训练技能均不导入彼此私有脚本。缺失工具时停止准备，不跳过数据复核。部署由 kev-deploy 的公开入口独立负责，训练准备不再要求安装该技能的私有上游包。
+离线方案和编码回执使用 [kev-data 公开合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md) 的数据复核、原生输入身份与中文报告函数。HARNESS_PROGRAM_ROOT 必须来自平台 context 的 program_root；数据和训练技能均不导入彼此私有脚本。缺失工具时停止准备，不跳过数据复核。部署由 kev-deploy 的公开入口独立负责，训练准备不再要求安装该技能的私有上游包。

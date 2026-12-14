@@ -12,15 +12,15 @@
 
 ## 阶段和命令
 
-使用 `<kev_data>/legacy_native.py`，标准库即可运行。不安装依赖，不联网，不加载 tokenizer，不训练。命令默认输出简短中文摘要，并写 `report.md`；需要完整机器输出时加 `--json`。所有输出目录必须是新目录，不能覆盖既有产物。实际执行时将以下占位路径替换为真实绝对路径，每次执行一条并阅读报告。
+使用工作区 Node 执行 `node <kev_data>/legacy-native.ts`。不安装依赖，不联网，不加载 tokenizer，不训练。命令默认输出简短中文摘要，并写 `report.md`；需要完整机器输出时加 `--json`。所有输出目录必须是新目录，不能覆盖既有产物。实际执行时将以下占位路径替换为真实绝对路径，每次执行一条并阅读报告。
 
 ```bash
-python3 /absolute/program/runtime/research/kev-data/legacy_native.py inspect --input /absolute/data/native.jsonl --out /absolute/work/01-native-inspect
+node /absolute/program/packages/host/hep-compute-variants/contracts/legacy-native.ts inspect --input /absolute/data/native.jsonl --out /absolute/work/01-native-inspect
 ```
 
-检查复用固定版本 `<kev_data>/upstream/split_data.py::check_record`，另外拒绝重复 JSON 键、NaN、Infinity、数值溢出为 infinity、bool 概率权重及不合法 soft 总量。它不调用官方 `split()`。检查会生成 `reviews.todo.jsonl`；**所有题均为 `unreviewed`，`label` 和 `target` 均为空**。`original_label`、`original_target` 只是复核时的原始声明。旧 certainty、review_agent 字段和模型建议不会自动升级标签。
+TypeScript 原生格式检查按固定 Kev 的 `split_data.py::check_record` 对照复核，并拒绝重复 JSON 键、NaN、Infinity、数值溢出为 infinity、bool 概率权重及不合法 soft 总量。固定原件位于 `program_root` 下的 `packages/host/hep-compute-variants/assets/kev-data/upstream/`。检查会生成 `reviews.todo.jsonl`；**所有题均为 `unreviewed`，`label` 和 `target` 均为空**。`original_label`、`original_target` 只是复核时的原始声明。旧 certainty、review_agent 字段和模型建议不会自动升级标签。
 
-另外直接复用 `dataset.py::_input_leaks` 的现有根字段检查：模型可见状态顶层出现 `gold_label`、`future_tool_result` 等保留监督/后续信息字段时，保留原文并隔离，不静默清洗。原生格式合法与训练输入合格分别报告。检查不匹配文本词语，不一概拒绝合法嵌套业务 `status`、`result` 等字段；其他语义泄漏仍须合同复核。
+另外直接复用 `dataset-audit-records.mts 的模型可见状态` 的现有根字段检查：模型可见状态顶层出现 `gold_label`、`future_tool_result` 等保留监督/后续信息字段时，保留原文并隔离，不静默清洗。原生格式合法与训练输入合格分别报告。检查不匹配文本词语，不一概拒绝合法嵌套业务 `status`、`result` 等字段；其他语义泄漏仍须合同复核。
 
 `report.md` 用“原生格式检查通过，标签尚未复核”等直接中文结论，汇总原有低/中确定性和未定标记。优先复核数包含 `difficulty=uncertain`，与低确定性等线索按记录去重；低难度本身不解释为低确定性。`review-queue.md` 优先展示最多 30 条带上述标记或格式/输入边界问题的记录，随后补充普通未复核记录。每条以原文件行号定位，展示题目、输入状态、原标签摘录和优先理由，不展示冗长接入引用；完整绑定仍在复核模板。这里只安排复核顺序，不估计错标率、不预测新标签、不按确定性设权重。超过预览长度会明确标注，原文件和完整 JSONL 模板均不截断；stdout 给出报告和队列的实际路径。
 
@@ -29,13 +29,13 @@ python3 /absolute/program/runtime/research/kev-data/legacy_native.py inspect --i
 由实际人员或有可核查独立判据的规则完成复核，保存为新文件 `reviewed.jsonl`。完成后执行：
 
 ```bash
-python3 /absolute/program/runtime/research/kev-data/legacy_native.py build --input /absolute/data/native.jsonl --reviews /absolute/work/reviewed.jsonl --out /absolute/work/02-native-build --seed 0 --fractions 0.7,0.1,0.1,0.1
+node /absolute/program/packages/host/hep-compute-variants/contracts/legacy-native.ts build --input /absolute/data/native.jsonl --reviews /absolute/work/reviewed.jsonl --out /absolute/work/02-native-build --seed 0 --fractions 0.7,0.1,0.1,0.1
 ```
 
 比例顺序固定为 **train,development,calibration,test**，四个值必须有限、正数、总和为 1。只导出每道题都为合法 `verified` 的完整记录。任何题未定，整行进入 `quarantine.jsonl`；不删掉未定题再把同一行包装成可训练记录。构建阻塞时仍保存源/复核快照及报告，但不写四分区文件。
 
 ```bash
-python3 /absolute/program/runtime/research/kev-data/legacy_native.py audit --dataset-dir /absolute/work/02-native-build --out /absolute/work/03-native-audit
+node /absolute/program/packages/host/hep-compute-variants/contracts/legacy-native.ts audit --dataset-dir /absolute/work/02-native-build --out /absolute/work/03-native-audit
 ```
 
 `audit --out` 可省略；它不修改数据目录。审计失败不能继续训练交接。检查命令在原生检查有错误时返回 1；`needs_review` 的正常检查返回 0，这不表示标签已通过。构建/审计只有通过时返回 0。
@@ -83,7 +83,7 @@ soft 使用官方非负权重语义，额外要求所有值和总量有限、非
 - 复核中有依据的 `grouping.family_id` / `grouping.session_id`。
 - 官方 `state_key` 的规范化相同状态，保守地将大小写/空白变体合组，包括同状态不同题和多题包装。
 - 相同 canonical 状态及逐题 `type`、`instructions`、`criteria`；忽略 qid、label、target、src，避免改题 ID 或部分重叠题目绕开连接。
-- 共享 `native_input.py` 按固定原生渲染规则得到的状态和逐题身份：对象与等价渲染字符串也连接；例如 `{"request":"same"}` 与 `"request: same"`。题目说明和选项说明同样经过原生渲染，选项名字与标签映射仍保留。此检查不加载分词器。
+- 共享 `native-input.mts` 按固定原生渲染规则得到的状态和逐题身份：对象与等价渲染字符串也连接；例如 `{"request":"same"}` 与 `"request: same"`。题目说明和选项说明同样经过原生渲染，选项名字与标签映射仍保留。此检查不加载分词器。
 
 原始组不被随机拆开。连通后生成 `legacy-group-…` 作为导出 `_meta.group_id`；它只标识机械闭包，不宣称有不存在的原始 session。原 `group_id` 完整保存在 `_meta.legacy.original_meta`。没有真实 group/family/session 声明的记录，需要补真实映射及依据；逐行生成接入 ID 不证明这些行彼此独立。
 

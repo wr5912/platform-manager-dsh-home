@@ -22,13 +22,13 @@ description: 开发和优化 MCP 工具组合编排，维护原生流程资产�
 | 当前目标 | 先读取 | 下一步及完成条件 |
 |---|---|---|
 | 查看状态或版本 | `compositionGet {compositionId}` 或 `{toolName}` | 直接使用目标状态、发布版本和 revision；仅在盘点时按所需分区调用 `list` |
-| 查看编排代码 | 所选已保存版本 | `compositionSource` 读取同一执行资产包的流程、节点组件及业务依赖；历史版本只读固定包，缺失时报告错误，不用当前源码替代 |
+| 查看编排代码 | 当前发布或已保存草稿 | `compositionSource` 读取所选流程、节点组件及业务依赖。用发布 ID 核对当前发布 |
 | 查看已有运行 | `compositionRun {run_id}` | 必要时 `compositionArtifact {run_id,artifactId}`；报告实际阶段、业务校验、保存状态，不重新发现连接 |
 | 仅做 dry | `compositionGet` 的 revision 和 ID | `dryRunComposition {revision,compositionId,version,input}`；version 取 draft 或 published，检查不产生上游请求 |
 | 编辑组合 | 已有组合用 `compositionDefinition` 取目标版本配置和 revision；新建用 `compositionRevision` | 用 `saveCompositionDraft` 保存，按回执 ID 回读修改的字段，再 dry |
-| 发布 | 所选草稿、当前 revision 与 dry 结果 | `publishComposition` 使用同一选择且 version 为 draft；执行成功后回读固定发布版本 |
-| 实际调用 | 已发布工具与实际输入 | `callPublishedComposition {toolName,input}` 执行所选固定发布版本；执行后回读每步和业务结果 |
-| 未发布草稿的智能体验收 | 实际联调实例、当前 revision 与草稿 dry 结果 | `bindCompositionDrafts {revision,instanceName,compositionIds}` 冻结草稿并绑定该实例实际来源；通过专用分组让该实例发现并调用。普通分组与发布状态不变；源码、连接或实例来源变化后重新核对并绑定，空数组解除绑定 |
+| 发布 | 所选草稿、当前 revision 与 dry 结果 | `publishComposition` 使用同一选择且 version 为 draft。发布完成后回读当前版本 |
+| 实际调用 | 已发布工具与实际输入 | `callPublishedComposition {toolName,input}` 执行当前发布。执行后按 Run ID 回读步骤与业务结果 |
+| 未发布草稿的智能体验收 | 实际联调实例、当前 revision 与草稿 dry 结果 | `bindCompositionDrafts {revision,instanceName,compositionIds}` 登记当前草稿摘要和实例来源。该实例通过专用分组发现并调用当前草稿。源码、连接或实例来源变化后重新绑定。空数组解除绑定 |
 
 draft 从 `compositionDefinition` 回执的 `config` 取扁平字段，再修改所需部分。查看流程结构用 `compositionGraph`。发现对象先按 ID 前缀或分区缩小范围，查齐本次所需对象即可停止翻页。参数以当前动作的 `describe` 合同为准。
 
@@ -37,7 +37,7 @@ draft 从 `compositionDefinition` 回执的 `config` 取扁平字段，再修改
 - 已知服务用 `connectionGet {serverId}` 核对登记。需真实发现时用 `test {serverId,toolName}` 取得目标工具合同；只有盘点才省略工具名。改配置用 `configuration {serverId}` 或 `{groupId}`，用回执中的实际索引与 revision。需要从配置选择 ID 时，按 `section=servers/groups` 分页。
 - Harness 保存服务 ID、分组和工具选择。托管实例动态使用平台当前 URL、端口、前缀和凭据；宿主回环服务通过平台 MCP 出口可达，不写死 IP、不手工改托管实例配置。托管 OpenAPI 资源通过服务 ID 和资源路径选择，读取已发现的分组资源时解析当前目录。独立实例沿同一 DSH 原生 MCP 机制装配目标环境本地参数，工具发现、调用、资源和重连均以实际回执验证。
 - `server not found` 先核对 serverId。`specLoaded:false`、`toolCallSucceeded:false` 只说明尚未观测到成功，不直接证明服务不可用。HTTP、资源发现和业务调用分别判断。
-- 父组合引用子组合的具体已发布版本。先发布子组合再选择父依赖；子组合重新发布不自动升级父组合。
+- 父组合固定子组合的当前发布 ID。更新已被引用的子组合时，在候选数据根按子到父顺序准备所有受影响组合，并按一份目录修订激活。
 - 已发布工具出现在派生的“工具组合编排”服务，调用方保存分组后重新发现；草稿不对外暴露。本平台 v2 分组的公开工具保留原工具名；连接使用完整稳定分组 ID，由 DSH 添加一次命名空间，不在公开工具名或选择列表预加 `mcp__`。实际调用名称从发现结果取得，不自行拼接或重复加命名空间。直连或 v1 按各自实际合同核对。界面统一在“全部编排”展示状态，不另找样例按钮。
 
 ## 修改与验收方法

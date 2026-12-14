@@ -1,6 +1,6 @@
 # 网络安全八类业务意图路由：有界参考合同
 
-`cybersecurity-routing-v1` 将已满足边界条件的 DSH 决策前缀投影为一题 `agent_route`。静态定义位于 [公开工具的安全路由合同](https://github.com/wr5912/harness-engineering-platform/blob/main/runtime/research/kev-data/README.md#安全路由合同)，合同版本为 `cybersecurity-routing-contract/v1`；输入构造器版本为 `security-routing-input/v1`。原始数据题型中的八个中文候选键和通用职责得以保留，未复制真实输入、原始记录或标签。
+`cybersecurity-routing-v1` 将已满足边界条件的 DSH 决策前缀投影为一题 `agent_route`。静态定义位于 [公开工具的安全路由合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md#安全路由合同)，合同版本为 `cybersecurity-routing-contract/v1`；输入构造器版本为 `security-routing-input/v1`。原始数据题型中的八个中文候选键和通用职责得以保留，未复制真实输入、原始记录或标签。
 
 这是离线业务意图分类任务的参考投影。八个名称表示候选职责，不证明平台上存在八个对应 Agent。抽取结果的 `candidate_bindings` 始终为 `{}`；`deployment_ready=false`。本合同没有覆盖全部安全业务，也没有完成在线执行接管。
 
@@ -74,22 +74,18 @@
 
 ## 4. 构造器与逐步交接
 
-`<kev_data>/trace_adapter.py:build_sample(snap, profile="cybersecurity-routing-v1")` 进入本投影，`extract(audit, profile)` 沿用原有抽取流程。业务实现位于 `<kev_data>/security_routing.py`。
+`node <kev_data>/trace-samples.ts extract TRACE --profile cybersecurity-routing-v1 --out NEW_DIR` 使用本投影。版本化构造器由算力变体包的 `./trace-routing-profile` 公开出口提供。
 
-纯函数入口：
+```typescript
+import { buildRoutingInput } from '@harness-engineering-platform/hep-compute-variants/trace-routing-profile'
 
-```python
-from security_routing import build_routing_input
-
-projection, reason = build_routing_input(
-    snap["surface"],
-    snap["request_header"],
-    decision_seq=snap["decision_seq"],
-    prefix_context=snap["prefix_context"],
-)
+const [projection, reason] = buildRoutingInput(snap.surface, snap.request_header, {
+  decisionSeq: snap.decision_seq,
+  prefixContext: snap.prefix_context,
+})
 ```
 
-成功时 `projection.state` 与 `projection.question` 就是离线与线上应共用的输入；`state_evidence_refs`、`candidate_evidence_refs` 及 `review` 属于旁路元数据。失败时返回 `(None, reason)`。该函数不接受当前输出、后续结果或人工标签，不修改入参，不执行日志中的任何动作。
+成功时 `projection.state` 与 `projection.question` 是当前离线抽取使用的输入，`state_evidence_refs`、`candidate_evidence_refs` 及 `review` 记录可复核依据。拒收返回 `[null, reason]`。函数仅消费决策前的证据，运行绑定仍由独立的业务合同核验。
 
 低能力管理模型应按回执逐步推进：
 

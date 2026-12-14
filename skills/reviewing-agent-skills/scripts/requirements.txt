@@ -1,3 +1,0 @@
-strictyaml==1.7.3
-# 仅业务 Harness 的 MCP 命名检查需要，与业务仓的固定版本一致。
-PyYAML==6.0.3

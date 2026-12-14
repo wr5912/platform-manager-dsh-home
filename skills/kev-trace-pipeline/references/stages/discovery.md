@@ -1,6 +1,6 @@
 # 决策点发现
 
-先核对目标 Skill 的固定版本、渐进加载证据与轨迹审计，对照规范分支和实际执行发现职责；从已有轨迹审计和边界索引继续；只在需要生成清单时使用 `<kev_data>/kev_trace.py discover`。`<kev_data>` 按入口公开工具依赖解析。执行与恢复边界沿用入口 Skill，不因进入本阶段而重跑已完成步骤。
+先核对目标 Skill 的固定版本、渐进加载证据与轨迹审计，对照规范分支和实际执行发现职责；从已有轨迹审计和边界索引继续；只在需要生成清单时使用 `node <kev_data>/trace-samples.ts discover`。`<kev_data>` 按入口公开工具依赖解析。执行与恢复边界沿用入口 Skill，不因进入本阶段而重跑已完成步骤。
 
 1. 先描述职责，再描述调用位置：路由、选择候选、继续/停止、重试/转交、结果判定。一次模型响应可承载多项职责，但来源组仍相同。
 2. 为每个 site 使用[决策合同草案](../../assets/decision-contract.example.json)，明确 runtime_trigger、state_builder、candidate_builder、parameter_binding、target_rule、fallback、implementation、拟替换调用和 expected_savings。在 source_refs 固定目标 Skill 及加载证据，在 evaluation_slices 区分真实观测、合成反事实和未覆盖分支。填写模板不等于已实现投影；CLI 没有 `--contract` 参数。

@@ -4,7 +4,7 @@
 
 ## 入口与凭据
 
-从系统工作区上下文取 `program_root`、`asset_root`。先核对当前程序版本是否提供 CLI 及其 `--help`；以下入口仅在实际可用且获授权时使用，不可用则停止依赖步骤。SSH CLI 位于程序根的 `runtime/research/training-ssh.mts`，可用 Node 24 的 `--experimental-strip-types` 直接运行。用原生 `bash` 调用它；长期命令设置 `run_in_background:true`，保存真实 `jobId`，用 `job_output/job_list` 收集状态和输出。
+从系统工作区上下文取 `program_root`、`asset_root`。先核对当前程序版本是否提供 CLI 及其 `--help`；以下入口仅在实际可用且获授权时使用，不可用则停止依赖步骤。SSH CLI 位于程序根的 `packages/host/hep-compute-variants/contracts/training-ssh.ts`，可用 Node 24 直接运行。用原生 `bash` 调用它；长期命令设置 `run_in_background:true`，保存真实 `jobId`，用 `job_output/job_list` 收集状态和输出。
 
 连接读取数据根 `config/compute-training-servers.json` 中已登记的真实 `server_id`；没有连接先完成实际登记，不从示例拼ID。密码引用 `ref:training-server/<slug>` 对应数据根 `.local/credentials/training-servers/<slug>.json`。专用文件由授权的凭据配置过程准备，模型不读取或输出正文。密码文件合同为 `{schema_version:1,kind:"ssh_password",password:真实值}`；SSH key使用 `{schema_version:1,kind:"ssh_key",identity_file:实际绝对路径}`，也可在没有引用时沿用原生SSH agent。CLI内部用 `SSH_ASKPASS` 交付密码，不将密码放入argv、环境值或日志。
 
@@ -12,7 +12,7 @@ CLI不创建服务器、生成密钥或猜测其他 `ref:` 的位置。首次连
 
 ## 命令卡与生命周期
 
-命令卡来自本技能已有 `training_plan.py prepare/commands` 的当前实际输出，保留 `{cwd,argv,env,unset_env,requires?}`。先满足 `requires`，不改写计划器参数来跳过编码或数据核对。显式提供 `UV_PROJECT_ENVIRONMENT` 时，全部阶段的命令卡使用该目录的 `bin/uv`，执行前在此任务 venv 中安装并验证 uv；未指定时沿用原生 `uv` 解析。SSH工作目录、卡中cwd与远端文件均须在所选服务器的workDir内。
+命令卡来自程序仓 `training-plan.mts prepare/commands` 的当前实际输出，保留 `{cwd,argv,env,unset_env,requires?}`。先满足 `requires`，不改写计划器参数来跳过编码或数据核对。显式提供 `UV_PROJECT_ENVIRONMENT` 时，全部阶段的命令卡使用该目录的 `bin/uv`，执行前在此任务 venv 中安装并验证 uv；未指定时沿用原生 `uv` 解析。SSH工作目录、卡中cwd与远端文件均须在所选服务器的workDir内。
 
 以下 `CLI`、`ROOT`、`SERVER`、`CARD`、`RECEIPT` 均替换为实际绝对路径或已登记ID，不能原样执行占位符：
 
@@ -30,7 +30,7 @@ cancel核对命令身份、PID出生时间、进程组和runner路径，再发�
 
 ## KEV 训练提供方
 
-正式的 KEV LoRA 训练使用程序仓 `runtime/research/kev-training-provider.mts`。从平台 context 取实际工具路径和数据根，沿用原请求编号。提供方调用本技能已公开的 `training_plan.py commands`，核对编码报告、真实服务器、代码、分区、模型缓存、CUDA、空闲显存及输出目录。准备与提交分别检查服务器状态。按已确认的训练预算填写显存下限和运行秒数上限。
+正式的 KEV LoRA 训练使用程序仓 `packages/host/hep-compute-variants/contracts/training-provider.ts`。从平台 context 取实际工具路径和数据根，沿用原请求编号。提供方调用程序仓的 `training-plan.mts commands`，核对编码报告、真实服务器、代码、分区、模型缓存、CUDA、空闲显存及输出目录。准备与提交分别检查服务器状态。按已确认的训练预算填写显存下限和运行秒数上限。
 
 ```text
 node PROVIDER prepare --asset-root ROOT --request-id REQUEST --server-id SERVER --plan PLAN --encoding-report REPORT --min-vram-mib MIB --max-seconds SECONDS
@@ -68,11 +68,11 @@ node --experimental-strip-types CLI forward --asset-root ROOT --server-id SERVER
 
 训练前先在当前 `local_state_root` 的任务目录保存共用的 NLU、state、questions 与 replay 源码，再运行采集与回放。目录和文件身份写入该任务已有的 `handoff.json`，清单记录逐文件字节数、SHA-256、三个 constructor 摘要及 `replay_source_sha256`。已冻结的阶段交付设为只读；后续任务从该数据路径恢复，最终将同一版本的运行源码按当前资产合同写回所属业务 Harness，业务仓作为唯一可编辑来源。源码或构造口径改变时保存新版本，并重新执行受影响的回放、编码和训练。
 
-普通管理会话可用程序根 `runtime/research/platform-replay-input.mts` 批量保存实际平台HTTP回执，不手工复制工具输出。`URL` 必须匹配当前数据根登记的平台基址，`CONFIG` 是已核对模型和构造器身份的回放配置文件，`OUT` 为新目录：
+普通管理会话可用程序根 `packages/host/hep-evaluation/contracts/platform-replay-input.ts` 批量保存实际平台 HTTP 回执，不手工复制工具输出。`URL` 必须匹配当前数据根登记的平台基址，`CONFIG` 是已核对模型和构造器身份的回放配置文件，`OUT` 为新目录：
 
 ```text
-node --experimental-strip-types PROGRAM_ROOT/runtime/research/platform-replay-input.mts collect --url URL --asset-root ROOT --dataset-id DATASET_ID --record-id RECORD_ID --replay-config CONFIG --out OUT
-node --experimental-strip-types PROGRAM_ROOT/runtime/research/platform-replay-input.mts batch --url URL --asset-root ROOT --run-id RUN_ID --replay-config CONFIG --out OUT
+node --experimental-strip-types PROGRAM_ROOT/packages/host/hep-evaluation/contracts/platform-replay-input.ts collect --url URL --asset-root ROOT --dataset-id DATASET_ID --record-id RECORD_ID --replay-config CONFIG --out OUT
+node --experimental-strip-types PROGRAM_ROOT/packages/host/hep-evaluation/contracts/platform-replay-input.ts batch --url URL --asset-root ROOT --run-id RUN_ID --replay-config CONFIG --out OUT
 ```
 
 采集器内部从专用admin文件登录，Cookie只保留在内存；不把账号或Cookie放入命令参数和证据。它顺序调用只读 `datasets/read`、`datasets/source`、`runs/trace`，批量时先用 `datasets/list(include_eligibility:false)` 取得真实ID，保留完整决策分片摘要、来源身份与原生行号/seq。输出单条 `input.json` 或批量 `inputs/NNNNNN/input.json`，可交付当前变体实际实现的回放入口；采集本身不生成模型回执、标签或训练结果，先前已发生业务调用的输入仍由prepare如实跳过。
@@ -83,22 +83,22 @@ node --experimental-strip-types PROGRAM_ROOT/runtime/research/platform-replay-in
 
 ## IR 功能复核与来源最终化
 
-唯一工具为程序根 `runtime/research/ir-review.mts`。先固定原始未标注 IR 文件及 SHA、通过实际编码的 sample_id 数组文件及 SHA。普通管理会话调用 `platform_agents.context`，随后用下列单命令逐片读取；不能先读取带历史动作和旧标签的整行 IR 来代替材料。完整题目在工具上限内一次返回；较长材料直接使用返回的 next_read_command 续读至 complete，不自行重建参数。上限以程序常量为准；完整内容及摘要由 finalize 核验，模型不手算或填写摘要。
+入口是程序根 `packages/host/hep-evaluation/contracts/ir-review.ts`。先固定原始未标注 IR 文件及 SHA、通过实际编码的 sample_id 数组文件及 SHA。普通管理会话调用 `platform_agents.context`，随后用下列命令逐片读取，审读材料由入口按原文件派生。完整题目在工具上限内一次返回。较长材料直接使用返回的 `next_read_command` 续读至 `complete`。完整内容及摘要由 `finalize` 核验。
 
 ```text
-node --experimental-strip-types PROGRAM_ROOT/runtime/research/ir-review.mts material IR_FILE IR_SHA SAMPLE_ID CURSOR
-node --experimental-strip-types PROGRAM_ROOT/runtime/research/ir-review.mts readback ANSWERS_FILE
+node --experimental-strip-types PROGRAM_ROOT/packages/host/hep-evaluation/contracts/ir-review.ts material IR_FILE IR_SHA SAMPLE_ID CURSOR
+node --experimental-strip-types PROGRAM_ROOT/packages/host/hep-evaluation/contracts/ir-review.ts readback ANSWERS_FILE
 ```
 
 模型看到全部材料后，在下一模型步骤用原生 `write` 一次保存答案 JSONL，每行仅 `{sample_id,status,value,basis}`；status 可为 verified、weak、ambiguous、invalid 或 unlabeled。核对当前题型和候选，证据不足保留不确定状态。随后调用 readback 核对同一文件与 SHA；Session、model、event seq、概率及来源元数据均不由模型填写。
 
-用实际管理 Session 和文件摘要调用最终化；IRCLI、各文件、URL 与 ROOT 均替换为已核对的绝对路径或真实值：
+用实际管理 Session 和文件摘要调用最终化。同次 Session 的分片读取、回读和最终化使用同一个实际程序入口。复核历史回执时使用当时固定的程序根。`IRCLI` 是该入口的绝对路径，各文件、`URL` 与 `ROOT` 使用已核对的实际值。
 
 ```text
 node --experimental-strip-types IRCLI finalize --url URL --asset-root ROOT --session-id SESSION_ID --helper-path IRCLI --ir-file IR_FILE --expected-ir-sha256 IR_SHA --sample-ids-file IDS_FILE --expected-ids-sha256 IDS_SHA --answers-file ANSWERS_FILE --expected-answers-sha256 ANSWERS_SHA --out NEW_DIR
 ```
 
-finalize 只读公开原生 Session 的完整 follow/page 记录，核对模型已收到完整新输入、成功写入与同 SHA 回读，再派生 `annotations.jsonl` 和 `receipt.json`。主体、模型及读取和写回位置由原生事实产生；原 IR 和答案保留，既有输出目录不覆盖。blocked 时按 reason 核实际状态再继续，不盲目重放写入。原生日志只在内存处理，回执仅保存必要身份、摘要与位置。生成的 `{sample_id,label}` 可直接交 annotate；verified 是 AI 功能复核主张，不表示人工真值或变体 end。
+finalize 只读公开原生 Session 的完整 follow/page 记录，核对模型已收到完整新输入、成功写入与同 SHA 回读，再派生 `annotations.jsonl` 和 `receipt.json`。主体、模型及读取和写回位置由原生事实产生；原 IR 和答案保留，既有输出目录不覆盖。blocked 时按 reason 核实际状态再继续，不盲目重放写入。原生日志只在内存处理，回执仅保存必要身份、摘要与位置。生成的 `{sample_id,label}` 可直接交 `node <kev_data>/dataset-compile.ts annotate`；verified 是 AI 功能复核主张，不表示人工真值或变体 end。
 
 ## 业务源码导入
 

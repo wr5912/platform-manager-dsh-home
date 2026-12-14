@@ -36,7 +36,7 @@ KEV 套件保留 5 个顶层入口；与已有 compute-variant-research、decisi
 
 **原始 DSH trace**：audit → discover → 已支持投影 extract → annotate → compile → 来源分组 split → audit-dataset。当前 profile 包含 next-operation、inspection-v1 和 cybersecurity-routing-v1。八类路由只覆盖真实初始请求的首次决策，背景只取真实用户原文；系统/开发/框架内容留在审计侧，不能事后借用来补标签。其他新业务仍需实现真实投影；新合同草案不会自动生效，没有 --contract 参数。
 
-**平台已复核 v2 导出**：保存真实 datasets/read 身份与 datasets/export 回执 → platform_export.py → 四份原生 JSONL、split-manifest、bridge-report。支持 choice/noul/score，保持硬标签、软分布、原 ID、人工状态及模型建议来源。不重新切分，不把 suggested 或 unassigned 升级为合格数据。
+**平台已复核 v2 导出**。保存实际 `datasets/read` 身份与 `datasets/export` 回执后，运行 `node platform-export.mts`，生成四份原生 JSONL、分区清单和转换报告。choice、noul 和 score 均保留硬标签、软分布、原 ID、复核记录和模型建议来源。平台已确认的用途直接保留，待建议或待分配的数据须先按平台流程处理。
 
 **既有原生 KEV JSONL**：legacy_native.py inspect → 独立复核 → build → audit。保留旧文件来源、标签和组信息，先连接全量来源再筛选，生成四分区与可重放源/复核快照。低确定性只用于安排复核，不自动成为软概率；原生格式通过不能代替真实标签复核。训练入口 dataset.kind=legacy-native，无真实来源 Run 时保持 source_run_ids 为空。
 

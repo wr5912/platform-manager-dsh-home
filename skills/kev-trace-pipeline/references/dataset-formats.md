@@ -6,9 +6,9 @@
 
 | 当前材料 | 处理入口 | 不应混淆的地方 |
 |---|---|---|
-| 原始 DSH v4 轨迹 | `kev_trace.py`：audit → discover → extract → annotate → compile → split → audit-dataset | IR 是可追溯的抽取记录，尚未复核的标签不能直接训练。 |
-| 平台已复核、已分用途的 v2 导出回执 | `platform_export.py` | 保存真实回执；不能用候选下载或自己拼的 v2 对象冒充合格导出。 |
-| 既有 `state/questions/_meta` JSONL，例如旧路由数据 | `legacy_native.py`：inspect → 复核 → build → audit | 保留原来源，不补造 DSH Session、决策序号或平台回执。 |
+| 原始 DSH v4 轨迹 | 先用 `node audit-trace.mts` 审计，再执行 `node trace-samples.mts` 的 discover 和 extract，再执行 `node dataset-compile.mts` 的 annotate 和 compile。使用 `node split-dataset.mts` 切分，使用 `node audit-dataset.mts` 审计实际分区。 | IR 是可追溯的抽取记录，尚未复核的标签不能直接训练。 |
+| 平台已复核、已分用途的 v2 导出回执 | `node platform-export.mts` | 保存平台实际返回的合格导出回执。 |
+| 既有 `state/questions/_meta` JSONL，例如旧路由数据 | `legacy-native.mts`：inspect → 复核 → build → audit | 保留原来源，不补造 DSH Session、决策序号或平台回执。 |
 
 数据集名称里的 v2.1 是数据版本；平台 `schema_version=2` 是接口版本；`kev-decision-ir/v1` 是离线抽取协议。三者没有自动升级关系。不要把同一数据另存文件或改版本名，称为已经整改。
 
@@ -30,7 +30,7 @@
 
 ## DSH 抽取 IR：先形成可复核的决策记录
 
-完整字段与规则以 `data-contract.md` 和 `<kev_data>/dataset.py` 为准。下列字段是编译器检查的核心：
+完整编译字段以 `data-contract.md` 及 `node <kev_data>/dataset-compile.ts` 的校验行为为准。下列字段由编译器检查。
 
 | 字段组 | 必要内容 |
 |---|---|
@@ -62,7 +62,7 @@
 - `probabilities` 若提供，必须覆盖全部候选/等级、有限且在 0–1 之间、总和与 1 的误差不超过 1e-5，hard label 在最大概率集合中。没有概率时不自动补 one-hot。
 - 桥接后 label/概率进入原生问题的 `label/target`；basis、来源和复核状态保留在 `_meta.platform`。完整条件见 `platform-export.md`。
 
-不要照抄一个空 `export` 或示例 SHA 当作回执。可运行的合成回执构造见测试 `test_platform_export.py`，真实任务必须使用平台实际返回值。
+程序仓 `packages/host/hep-compute-variants/tests/kev-data/test_platform_export.mts` 提供合成回执和验证示例。实际任务使用平台返回的完整回执和文件摘要。
 
 ## 独立数据文件与复核材料
 

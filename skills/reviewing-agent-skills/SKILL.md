@@ -4,7 +4,7 @@ description: >-
   审查管理助手及业务 Harness 的运行 Skill，核对规范、内容、任务覆盖、路由、
   主与子智能体分工及工具调用流程。用于已有运行技能的审查、精简、合并或拆分；
   不用于平台程序研发技能或工作区共享投影治理，不默认修改被审查资产。
-compatibility: The optional offline inspector needs Python 3.10+ and StrictYAML 1.7.3. The opt-in business Harness MCP naming audit also needs PyYAML 6.0.3.
+compatibility: The optional offline inspector uses Node.js 24.9+ and the package's locked YAML dependency. The opt-in business Harness MCP naming audit uses the trusted business repository's Node.js checker.
 metadata:
   version: "1.2.1"
 ---
@@ -32,7 +32,7 @@ metadata:
    业务技能涉及用户交互时，按[用例场景覆盖检查](../evaluation-review/SKILL.md#先审整套再写单条)核对关联 evaluation.md：是否遗漏用户尚不知道对象、先咨询发现再继续任务的入口及跨域承接。该问题适用于各业务域；输入完整时保留直接办理路径，不强制补走咨询流程。
 
 5. **审查架构与组合。** 对执行主体与 Skill 配置、集合数量与路由、流程复杂性与合并/拆分三项分别判断适用性；涉及任一项时执行 [架构专项](references/architecture-review.md)。核对主/子智能体实际可见的 Skill 与工具，区分资产数、可见入口和实际加载量；将资料引用、Skill 加载、工具执行与子智能体委派分开取证。检查任务覆盖、交接与汇总责任、状态所有权、失败恢复和停止条件。根据证据选择保留、简化、合并、拆参考、拆 Skill、委派或下沉；缺集合/配置/轨迹时保留未验证项。
-6. **核对 MCP / 工具合同。** 按 [MCP 边界](references/mcp-boundaries.md) 核对本次任务涉及的命名、目录与 schema。明确纳入业务 Harness 的 MCP 命名、接线耦合或解耦验收时，使用 `--check-mcp`，或在受信业务仓根对同一目标执行 `python3 tools/check_harness_mcp.py --agent <agent-id>`。记录待审来源、范围与退出状态，分组名越界时阻断，逐条记录正文、引用和示例中的工具 ID 警告。普通业务 Harness 审查的命名专项记为 `NOT_RUN`。
+6. **核对 MCP / 工具合同。** 按 [MCP 边界](references/mcp-boundaries.md) 核对本次任务涉及的命名、目录与 schema。明确纳入业务 Harness 的 MCP 命名、接线耦合或解耦验收时，使用 `--check-mcp`，或在受信业务仓根对同一目标执行 `node tools/check-harness-mcp.mts --agent <agent-id>`。记录待审来源、范围与退出状态，分组名越界时阻断，分别记录服务登记 ID、工具命名空间和工具 ID 警告。普通业务 Harness 审查的命名专项记为 `NOT_RUN`。
 7. **验证代表性行为。** 从 [对抗案例](references/adversarial-cases.md) 选择能区分真缺陷与误报的案例；除相关格式/正文案例，架构变更须覆盖相关路由、委派、交接或恢复情形。遵循 [评估指南](references/evaluation-guide.md)，未执行的用例标为 `NOT_RUN`，检查器自测不计作目标 Skill 的执行验收。
 8. **交付完整覆盖记录。** 使用 [报告模板](assets/review-report-template.md)。每个目标分别记录官方格式、参考实现、运行时、内容、工整性与行为验证状态，另记录三项架构专项的适用性、证据与裁决。可突出最重要的 3–5 个问题，但所有发现的硬性不符合项和未验证项必须保留，不以摘要数量限制省略。
 
@@ -41,10 +41,10 @@ metadata:
 先确认依赖已提供；本包不联网、不执行目标代码。通用目录包使用：
 
 ```bash
-python3 scripts/inspect_skill.py /path/to/target-skill --format json --fail-on-error
+node scripts/inspect-skill.mts /path/to/target-skill --format json --fail-on-error
 ```
 
-DSH 目录包使用 `--profile dsh`。先核对目标的 [DSH 版本与装载合同](references/sources.md#dsh-官方目标合同)，不同版本及扁平 Markdown 按目标实现取证。依赖见 [requirements](scripts/requirements.txt)，入口见 [检查器](scripts/inspect_skill.py)。
+DSH 目录包使用 `--profile dsh`。先核对目标的 [DSH 版本与装载合同](references/sources.md#dsh-官方目标合同)，不同版本及扁平 Markdown 按目标实现取证。依赖固定在[本包清单](scripts/package.json)及[锁文件](scripts/pnpm-lock.yaml)，准备方法见[使用说明](README.md#离线静态检查)。
 
 运行 MCP 命名专项时加 `--check-mcp`。检查覆盖目标 Skill 所属的业务 Harness 智能体及其变体。独立部署时可用 `--business-checkout <可信业务仓根>`。专项 `coverage.business_mcp` 为 `FAIL` 或 `BLOCKED` 时退出非零。外置审查副本按上面的业务仓检查流程取证。
 

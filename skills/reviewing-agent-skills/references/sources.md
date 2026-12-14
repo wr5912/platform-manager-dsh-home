@@ -12,23 +12,23 @@
 | [skills-ref validator](https://github.com/agentskills/agentskills/blob/69ef37e9424c0a7ea9dd2293b559e43ec8176379/skills-ref/src/skills_ref/validator.py) | 同一提交，包版本 `0.1.0` | 官方参考实现；接受 Unicode 名称，拒绝未列顶层字段，但没有覆盖全部可选字段和正文 |
 | [skills-ref parser](https://github.com/agentskills/agentskills/blob/69ef37e9424c0a7ea9dd2293b559e43ec8176379/skills-ref/src/skills_ref/parser.py) | 同一提交 | 使用 StrictYAML，标量按字符串处理；某些表示与分隔符处理有参考实现限制 |
 | [skills-ref tests](https://github.com/agentskills/agentskills/tree/69ef37e9424c0a7ea9dd2293b559e43ec8176379/skills-ref/tests) | 同一提交 | 官方用例接受未加引号的 `metadata.version: 1.0`；不能用另一解析器的隐式 float 类型误报 |
-| [skills-ref package](https://github.com/agentskills/agentskills/blob/69ef37e9424c0a7ea9dd2293b559e43ec8176379/skills-ref/pyproject.toml) | Python >=3.11；StrictYAML >=1.7.3、Click >=8.0 | 官方命令的依赖要求，与本包 Python 3.10+ 检查器分开 |
+| [skills-ref package](https://github.com/agentskills/agentskills/blob/69ef37e9424c0a7ea9dd2293b559e43ec8176379/skills-ref/pyproject.toml) | Python >=3.11；StrictYAML >=1.7.3、Click >=8.0 | 官方命令的依赖要求，适用于独立运行该命令时 |
 | [YAML 1.2.2 nodes](https://yaml.org/spec/1.2.2/#3211-nodes) | YAML 1.2.2 | 映射键唯一；不能静默忽略重复字段 |
 | [Anthropic authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | 在线文档，按核查日期 | 简洁、渐进披露、自由度、反馈与示例的官方建议；产品特有约束不自动扩展为所有运行时的通用格式 |
 
 ## DSH 官方目标合同
 
-`--profile dsh` 的目标版本为 `0.2.2-rc.2`，固定提交 `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c`。
+`--profile dsh` 的目标版本为 `0.3.0-rc.1`，固定提交 `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`。
 
-- [skill-filesystem README](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/skill/skill-filesystem/README.md) 说明资源形态、查找范围和调用开关。
-- [skill-filesystem 实现](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/skill/skill-filesystem/src/index.ts) 定义原生 frontmatter、`whenToUse`、`metadata` 和调用开关。
-- [skill registry 实现](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/skill/skill/src/index.ts) 定义 ASCII kebab-case 名称及注册合同。
+- [skill-filesystem README](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem/README.md) 说明资源形态、查找范围和调用开关。
+- [skill-filesystem 实现](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem/src/index.ts) 定义原生 frontmatter、`whenToUse`、`metadata` 和调用开关。
+- [skill registry 实现](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill/src/index.ts) 定义 ASCII kebab-case 名称及注册合同。
 
 DSH 扩展合法性、通用可移植性、原生装载和实际调用效果分别报告。官方参考拒绝扩展字段不自动等于 DSH 缺陷；DSH 宽松接收某字段也不自动满足通用规范。
 
 ## 实现复用与已知边界
 
-本检查器使用 StrictYAML `1.7.3` 的解析能力，不复制官方 `skills-ref` 源码。自行实现的补充检查注明来源，结果不标成官方命令回执；依赖缺失不静默降级。
+本检查器使用锁定的 `yaml@2.9.1`，由 failsafe schema 保留字符串标量，并拒绝别名、锚点、显式标签及行内集合。补充检查的结果记录各自来源与覆盖，缺少依赖时报告阻塞。
 
 `skills-ref 0.1.0` 的检查范围不能等同完整规范：它没有完整校验 `metadata`、`allowed-tools`、`license` 的形状，也未落实 `compatibility` 非空下限；不检查正文章节、任务方法或运行时效果。参考解析器对普通标量的字符串处理与 YAML 1.1/1.2 的隐式类型解析不同，遇到边界要保留原文及各解析器结果，按目标合同判断。
 

@@ -1,6 +1,6 @@
 ---
 name: remote-data-deployment
-description: 向远端已安装的 Harness 工程平台增量更新数据工作区、管理助手原则与技能、固定 business source 的业务资产，并核对实际生效；用户要求同步、部署、更新数据仓库到 232、52、170 等环境时优先使用。区分完整与最小数据安装、已提交快照与已固定 business source 快照，所有部署更新使用程序仓库维护的 platform/dsh-deploy。
+description: 向远端已安装的 Harness工程平台增量更新数据工作区、管理助手原则与技能、固定 business source 的业务资产，并核对实际生效；用户要求同步、部署、更新数据仓库到 232、52、170 等环境时优先使用。区分完整与最小数据安装、已提交快照与已固定 business source 快照，所有部署更新使用程序仓库维护的 platform/dsh-deploy。
 ---
 
 # 远端数据工作区更新

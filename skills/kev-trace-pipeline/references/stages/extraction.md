@@ -1,6 +1,6 @@
 # 决策样本抽取
 
-从已有审计边界和已确认职责继续。先按[数据格式](../dataset-formats.md)选择输入：轨迹使用 `<kev_data>/kev_trace.py extract`；既有原生 KEV 文件走 [legacy-native](../legacy-native.md)，平台回执走[平台桥接](../platform-export.md)。执行与恢复边界沿用入口 Skill。
+从已有审计边界和已确认职责继续。先按[数据格式](../dataset-formats.md)选择输入：轨迹使用 `node <kev_data>/trace-samples.ts extract`；既有原生 KEV 文件走 [legacy-native](../legacy-native.md)，平台回执走[平台桥接](../platform-export.md)。执行与恢复边界沿用入口 Skill。
 
 1. 轨迹选择已实现的 next-operation、inspection-v1 或 cybersecurity-routing-v1；八类初始路由的范围见[路由投影](../security-routing.md)。其他新领域先实现并验证专用投影，不把合同草案当成可执行配置。
 2. 只读取 decision_seq 之前真正进入 surface 的消息及最近 request/header。读取 event.data 的 user/message 时保留 source；其他消息按 data.message 处理。每个事实和候选必须能定位到当时可见事件或固定版本静态合同。按[决策点发现](discovery.md)区分 Skill 目录、正文、引用资料的可见时刻及版本，使用替换后的当前上下文，不以完整规范补齐先前输入。缺少必要约束或无法解释投影时隔离并说明原因。

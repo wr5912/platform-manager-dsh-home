@@ -1,6 +1,6 @@
 # 原生 CUDA 接入
 
-本路径用于已授权的普通管理会话，将本地 checkpoint 接入当前 Harness 的严格编码预算和证明合同。官方 serving 参考继续维护上游用法；当前扩展的唯一源码是系统 `program_root` 下的 `runtime/research/kev-serving.mts`，生成的 Python 只作官方 `serve.app` 的同进程装载制品，不另行编辑。远端执行、状态、传输与端口转发沿用[原生执行交接](../../kev-training/SKILL.md#原生执行与平台回放取证)。
+本路径用于已授权的普通管理会话，将本地 checkpoint 接入当前 Harness 的严格编码预算和证明合同。官方 serving 参考维护上游用法。当前扩展源码由 H16 持有，位于系统 `program_root` 下的 `packages/host/hep-compute-variants/contracts/kev-serving.ts`。生成的 Python 由官方 `serve.app` 同进程装载。远端执行、状态、传输与端口转发沿用[原生执行交接](../../kev-training/SKILL.md#原生执行与平台回放取证)。
 
 ## 生成与启动
 
@@ -9,7 +9,7 @@
 以下路径均替换为已核对的实际值，输出使用新文件：
 
 ```text
-node --experimental-strip-types PROGRAM_ROOT/runtime/research/kev-serving.mts emit --kev-root LOCAL_KEV --runtime-kev-root REMOTE_KEV --serving SERVING.json --out NEW_BOOTSTRAP.py --config-out NEW_CONFIG.json
+node --experimental-strip-types PROGRAM_ROOT/packages/host/hep-compute-variants/contracts/kev-serving.ts emit --kev-root LOCAL_KEV --runtime-kev-root REMOTE_KEV --serving SERVING.json --out NEW_BOOTSTRAP.py --config-out NEW_CONFIG.json
 ```
 
 保存 emit 回执中的 `bootstrap_sha256/admission_source_sha256/emitter_source_sha256`，将 `required_env` 原样用于服务命令卡；缓存和离线环境沿用实际配置。通过 SSH CLI 上传生成物并核对两侧摘要，以目标 venv Python 执行 bootstrap，传 `--harness-config`、与 serving.run 相同的 `--run`、`--device cuda` 和明确 `--host/--port`；`--fallback` 如提供也必须指向同一 checkpoint。原有服务按真实 PID、出生时间、来源及在途请求核对后定向操作，不因端口占用另起不明来源的副本。
@@ -21,7 +21,7 @@ node --experimental-strip-types PROGRAM_ROOT/runtime/research/kev-serving.mts em
 把训练/线上共用构造器产生的真实 `{state,questions,model?}` 保存为请求后生成 wire：
 
 ```text
-node --experimental-strip-types PROGRAM_ROOT/runtime/research/kev-serving.mts probe --request REQUEST.json --out NEW_WIRE.json
+node --experimental-strip-types PROGRAM_ROOT/packages/host/hep-compute-variants/contracts/kev-serving.ts probe --request REQUEST.json --out NEW_WIRE.json
 ```
 
 将输出 `request_wire_body` 的 UTF-8 原字节发送给 `/v1/harness/encoding`，不要用会重新序列化的 `json=` 发送。检查实际 `harness_encoding` 的 state/questions 摘要与本次 wire 一致、`admitted:true`、三项实测 token 数均在 helper 的固定预算内。该端点只编码，`model_invocation:false` 不表示已经完成模型推理；422 拒收必须保留原因，不截断或增加预算。

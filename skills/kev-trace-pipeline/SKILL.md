@@ -14,7 +14,7 @@ description: "从本地 DSH 轨迹、平台已复核 v2 导出或既有 KEV JSON
 | 平台固定 Run 的“抽取决策样本” | 使用已有 `decision-sample-extraction` 的单题合同；不自造来源或人工复核 |
 | 原始本地 trace，且当前任务允许离线文件处理 | 从下表首个未完成阶段开始 |
 | 平台已复核、已分用途的四类 v2 导出回执 | 读取 `references/platform-export.md`，执行桥接；保持既有分组，不重新随机切分 |
-| 既有 KEV JSONL，例如旧八类路由数据 | 读取 `references/legacy-native.md`；用 legacy_native.py inspect 检查，真实复核后 build/audit；不伪造 DSH 来源 |
+| 既有 KEV JSONL，例如旧八类路由数据 | 读取 `references/legacy-native.md`；用 legacy-native.mts inspect 检查，真实复核后 build/audit；不伪造 DSH 来源 |
 | 已完成的数据集，要训练 | 交接 `kev-training`；格式通过不代表编码或效果通过 |
 
 当前没有实际执行工具时保留计划与缺口，不借 shell、子智能体或会话切换扩大范围。详见 `references/platform-runtime.md`。
@@ -23,17 +23,17 @@ description: "从本地 DSH 轨迹、平台已复核 v2 导出或既有 KEV JSON
 
 ## 2. 一次只做当前阶段
 
-从平台 context 的 program_root 解析公开工具目录 `<kev_data>`；下表命令使用 `<kev_data>/kev_trace.py` 的绝对路径。输入、输出也用已核对的绝对路径，不根据旧 cwd 猜位置。已有审计、样本、标签或编译产物时直接进入相应阶段，先核对其状态和来源，不为补齐流程重跑已完成步骤。只读取当前阶段的参考。
+从平台 context 的 program_root 解析公开工具目录 `<kev_data>`；下表命令通过各自列出的入口执行。输入、输出也用已核对的绝对路径，不根据旧 cwd 猜位置。已有审计、样本、标签或编译产物时直接进入相应阶段，先核对其状态和来源，不为补齐流程重跑已完成步骤。只读取当前阶段的参考。
 
 | 当前阶段 | 按需读取或独立入口 | 命令 | 继续依据 |
 |---|---|---|---|
-| 轨迹审计 | `dsh-trace-audit` | `audit TRACE --out NEW_DIR` | `stage-status.json.status=completed` |
-| 决策点发现 | [发现方法](references/stages/discovery.md) | `discover TRACE --profile PROFILE --out NEW_DIR` | 清单是建议；先复核决策职责与可用投影 |
-| 抽取 | [抽取方法](references/stages/extraction.md) | `extract TRACE --profile PROFILE --out NEW_DIR` | 有可用样本；标签仍待复核 |
-| 标注 | [标注与裁决](references/stages/labeling.md) | `annotate --samples FILE --annotations FILE --out NEW_DIR` | 标签证据可追查；不能只复制历史动作 |
-| 编译 | [编译与切分](references/stages/build.md) | `compile --input FILE --out NEW_DIR` | 有 accepted，隔离记录保留 |
-| 分组切分 | [编译与切分](references/stages/build.md) | `split --input FILE --out NEW_DIR` | `split-manifest.status=ready` 且 `audit.ok=true` |
-| 数据审计 | `kev-dataset-audit` | `audit-dataset --dataset-dir DIR --out NEW_DIR` | `dataset-audit.ok=true`；交接 kev-training，先 prepare 生成方案，再做实际编码检查 |
+| 轨迹审计 | `dsh-trace-audit` | `node <kev_data>/audit-trace.ts TRACE --out NEW_DIR` | `stage-status.json.status=completed` |
+| 决策点发现 | [发现方法](references/stages/discovery.md) | `node <kev_data>/trace-samples.ts discover TRACE --profile PROFILE --out NEW_DIR` | 清单是建议；先复核决策职责与可用投影 |
+| 抽取 | [抽取方法](references/stages/extraction.md) | `node <kev_data>/trace-samples.ts extract TRACE --profile PROFILE --out NEW_DIR` | 有可用样本；标签仍待复核 |
+| 标注 | [标注与裁决](references/stages/labeling.md) | `node <kev_data>/dataset-compile.ts annotate --samples FILE --annotations FILE --out NEW_DIR` | 标签证据可追查；不能只复制历史动作 |
+| 编译 | [编译与切分](references/stages/build.md) | `node <kev_data>/dataset-compile.ts compile --input FILE --out NEW_DIR` | 有 accepted，隔离记录保留 |
+| 分组切分 | [编译与切分](references/stages/build.md) | `node <kev_data>/split-dataset.ts --input FILE --out NEW_DIR` | `split-manifest.status=ready` 且 `audit.ok=true` |
+| 数据审计 | `kev-dataset-audit` | `node <kev_data>/audit-dataset.ts --dataset-dir DIR --out NEW_DIR` | `dataset-audit.ok=true`；交接 kev-training，先 prepare 生成方案，再做实际编码检查 |
 
 先读当前输出的 `stage-status.json`。`blocked` 时停止依赖阶段，报告 `reason_codes`；`requires_review` 时完成该项复核。`next_allowed_stage` 是阶段名，`contract-review`、`encoding-review` 不是 CLI 子命令。退出 0 也可能要求复核；退出 2 表示报告已确认阻断，退出 1 表示输入或 I/O 异常。
 
@@ -68,7 +68,7 @@ description: "从本地 DSH 轨迹、平台已复核 v2 导出或既有 KEV JSON
 
 ## 公开研究工具依赖
 
-数据转换与检查复用程序根的 [kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/runtime/research/kev-data/README.md)。通过平台 context 返回的 program_root 设置 HARNESS_PROGRAM_ROOT，`<kev_data>` 指该根下 runtime/research/kev-data；工具源码只在程序仓库维护。技能自带的方法、输入合同、模板与阶段说明保留在本包。工具缺失时停止执行并说明依赖，不读取兄弟技能私有脚本兜底。
+数据转换与检查复用程序根的 [kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md)。通过平台 context 返回的 program_root 设置 HARNESS_PROGRAM_ROOT，`<kev_data>` 指该根下 packages/host/hep-compute-variants/contracts；工具源码只在程序仓库维护。技能自带的方法、输入合同、模板与阶段说明保留在本包。工具缺失时停止执行并说明依赖，不读取兄弟技能私有脚本兜底。
 
 ## 数据准备与审计交接
 

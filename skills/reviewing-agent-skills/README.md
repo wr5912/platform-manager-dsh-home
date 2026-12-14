@@ -1,4 +1,4 @@
-# reviewing-agent-skills v1.2.0
+# reviewing-agent-skills v1.2.1
 
 面向已有 Agent Skills 及技能集合，严格审查官方格式、正文质量、任务覆盖、主/子智能体分工与调用流程。给出有证据的保留、合并、拆分、委派或下沉建议；默认只审查，用户授权后修改指定目标。
 
@@ -30,15 +30,14 @@
 
 ## 离线静态检查
 
-审查范围明确纳入业务 Harness 的 MCP 命名专项时，按 [审查流程](SKILL.md#必须执行的审查流程) 取得检查结果。离线检查器使用 Python 3.10+ 和 **StrictYAML 1.7.3**。命名专项另需 **PyYAML 6.0.3**，版本与业务仓一致。有环境准备授权时可按 [requirements.txt](scripts/requirements.txt) 安装。本包检查器不联网、不自动安装依赖、不执行目标脚本。
+审查范围明确纳入业务 Harness 的 MCP 命名专项时，按[审查流程](SKILL.md#必须执行的审查流程)取得检查结果。离线检查器使用 Node.js 24.9+ 和本包锁定的 `yaml@2.9.1`。命名专项使用受信业务仓的 `tools/check-harness-mcp.mts`。检查器只读目标，依赖须由工作区或打包机从已有 pnpm 缓存准备。
 
 ```bash
-<workspace>/tools/with-env.sh python3 <skill_dir>/scripts/inspect_skill.py /path/to/target-skill --format json --fail-on-error
-<workspace>/tools/with-env.sh python3 <skill_dir>/scripts/inspect_skill.py /path/to/target-skill --profile dsh --format json --fail-on-error
-<workspace>/tools/with-env.sh python3 -m pytest -q <skill_dir>/tests
+<workspace>/tools/with-env.sh pnpm --dir <skill_dir>/scripts install --offline --frozen-lockfile --prod --ignore-scripts
+<workspace>/tools/with-env.sh node <skill_dir>/scripts/inspect-skill.mts /path/to/target-skill --format json --fail-on-error
+<workspace>/tools/with-env.sh node <skill_dir>/scripts/inspect-skill.mts /path/to/target-skill --profile dsh --format json --fail-on-error
+<workspace>/tools/with-env.sh node --test <skill_dir>/tests/inspect-skill.test.mjs
 ```
-
-hep-lab 工作区的完整 Python 回归统一使用 `tools/hep-lab workspace test python`，入口会先装载运行环境。
 
 - 默认 `agent-skills` 检查通用目录包。`dsh` 按 [指定版本的 DSH 合同](references/sources.md#dsh-官方目标合同) 检查目录包并报告可移植性差异。原生加载须独立验证。
 - 输出保留 `findings`，并增加 `basis`、`source_url`、`coverage`、`runtime_extensions` 与 `overall_status`。
@@ -48,8 +47,8 @@ hep-lab 工作区的完整 Python 回归统一使用 `tools/hep-lab workspace te
 - 深读递归核对整个包的 Markdown 本地引用与符号链接，报告缺失文件、兄弟私有资源和越界链接；达到读取上限时标记受阻。脚本的动态导入、执行依赖和自然语言中的隐式路径仍需人工核对。
 - 检查器不分析集合数量、任务路由、主/子智能体分工或调用控制流；这些由审查者按架构专项取证，不用静态零命中代替。
 - 工整性、MCP 名称或危险命令的 `REVIEW` 是线索，要结合上下文判断；工具动作如 `assets/read-fixed` 不等于包内文件。
-- 缺依赖或解析器不支持当前表示时显式报告，不回退到正则后声称已验证。StrictYAML 的表示限制与 DSH 原生解析结果分开记录。
-- DSH profile 额外检查精确分隔符和 BOM 合同；涉及必需字符串、`whenToUse` 或数字调用开关的原生隐式类型时保守报告受阻，等待匹配解析器核验，不用 StrictYAML 字符串结果断言原生支持或失败。
+- 缺依赖或遇到检查器不支持的 YAML 表示时，报告会留下明确状态。参考格式检查与 DSH 原生解析分别取证。
+- DSH profile 额外检查精确分隔符和 BOM 合同。必需字符串、`whenToUse` 或调用开关的原生类型存在歧义时，状态记为受阻，交由匹配解析器核验。
 
 ## 官方参考与验证边界
 
@@ -57,6 +56,6 @@ hep-lab 工作区的完整 Python 回归统一使用 `tools/hep-lab workspace te
 
 官方参考当前不完整检查可选字段或正文内容，DSH 合法扩展也可能被其拒绝；两种工具的结果不能互相冒充。合法而未被参考解析器支持的 YAML 表示应交给目标解析器，不仅凭参考错误判定 DSH 必然失败。
 
-[检查器测试](tests/test_inspect_skill.py) 验证工具本身；[触发样例](tests/trigger-cases.json) 和 [架构行为案例](tests/architecture-cases.json) 是任务输入及预期检查点，不是会自动启动目标运行时的测试框架。它们不代替每个目标的格式、正文、原生装载与业务验收。评估方法见 [evaluation-guide.md](references/evaluation-guide.md)。
+[检查器测试](tests/inspect-skill.test.mjs) 验证工具本身；[触发样例](tests/trigger-cases.json) 和 [架构行为案例](tests/architecture-cases.json) 是任务输入及预期检查点，不是会自动启动目标运行时的测试框架。它们不代替每个目标的格式、正文、原生装载与业务验收。评估方法见 [evaluation-guide.md](references/evaluation-guide.md)。
 
-本包是独立实现的审查规则与补充检查器，复用 StrictYAML 依赖并参考官方规范/参考实现行为；未复制官方验证器源码。官方格式没有规定统一正文章节、强制脚本目录或一律删除 README。
+本包使用锁定的 YAML 解析库实现补充检查，参考官方实现的字符串标量规则。官方格式没有规定统一正文章节、强制脚本目录或一律删除 README。

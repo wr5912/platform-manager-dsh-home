@@ -47,5 +47,5 @@
     "official_commit": "2074cc44256200bb37540103fa4572901faa10f3",
     "scope": "data-repository skills and offline utilities; no platform training executor"
   },
-  "public_tool": "runtime/research/kev-data/README.md"
+  "public_tool": "packages/host/hep-compute-variants/docs/kev-data.md"
 }

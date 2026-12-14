@@ -14,7 +14,7 @@ description: "对 Kev 数据和训练交接做对抗审查，核对输入泄漏�
 ## 本阶段操作
 
 
-1. 先选正确格式：IR 产物执行 `<kev_data>/kev_trace.py audit-dataset`；旧数据导入产物执行 `<kev_data>/legacy_native.py audit`；平台桥接核对完整回执和桥接报告。检查实际四份非空文件的 ID、来源组、会话和相同输入交集。审查隔离记录，不默默丢弃；三种入口均保留原生题型，但来源合同不能互相套用。
+1. 先选正确格式。IR 产物执行 `node <kev_data>/audit-dataset.ts --dataset-dir DIR --out NEW_DIR`。旧数据导入产物执行 `node <kev_data>/legacy-native.ts audit`。平台桥接核对完整回执和桥接报告。检查实际四份非空文件的 ID、来源组、会话和相同输入交集，保留供复核的隔离记录。三种入口均保留原生题型，各自采用相应的来源合同。
 2. 检查输入保留字段、未来证据、历史动作与答案是否混入 state。合法的上一步业务 result/status 不是自动泄漏；按时间与合同判断。
 3. 对照合同中固定 Skill 的规范分支和实际覆盖，核查渐进可见性、替换、版本冲突及未覆盖分支。抽查高置信与分歧样本、少数类、短句、阶段变化、动态候选、多任务、失败恢复及域外/缺证据边界。分歧只作为检索线索；合成覆盖和轨迹数量不能充当真实分支通过率。
 4. 核验固定 Kev 提交、基座 tokenizer、原生 renderer、长度过滤、候选洗牌映射和实际 loss。该脚本不加载 tokenizer；未完成时明确 token_budget=not_checked。
@@ -25,6 +25,6 @@ description: "对 Kev 数据和训练交接做对抗审查，核对输入泄漏�
 
 读取本技能 `references/audit.md`。交付明确状态：结构检查通过、编码待验、训练未运行、任务效果未验证等；不要给一个没有覆盖依据的“可上线”结论。
 
-公开依赖：[kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/runtime/research/kev-data/README.md)。`<kev_data>` 为 program_root 下 runtime/research/kev-data。输入未准备好时，通过 [数据准备公开入口](https://github.com/wr5912/platform-manager-dsh-home/blob/main/skills/kev-trace-pipeline/SKILL.md#数据准备与审计交接) 交接原始材料、当前阶段与缺口，消费实际回执后继续，不读取兄弟技能私有资料。
+公开依赖：[kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md)。`<kev_data>` 为 program_root 下 packages/host/hep-compute-variants/contracts。输入未准备好时，通过 [数据准备公开入口](https://github.com/wr5912/platform-manager-dsh-home/blob/main/skills/kev-trace-pipeline/SKILL.md#数据准备与审计交接) 交接原始材料、当前阶段与缺口，消费实际回执后继续，不读取兄弟技能私有资料。
 
 若输入是外部既有 Kev JSONL，先用上述公开工具检查原生格式、分组和复核缺口；不要因缺少本套 IR 审计字段就称其不兼容 Kev。报告先写会影响使用的结论，再用“问题、依据、影响、处理方法”表格呈现需要修改的事项。区分确定错误与待复核疑点，完整字段、错误码和哈希留在必要的定位明细中。

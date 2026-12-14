@@ -1,6 +1,6 @@
 # 数据编译与分组切分
 
-已有复核或编译产物可直接继续本阶段，不重做发现、抽取和标注。执行与恢复边界沿用入口 Skill。唯一实现为 `<kev_data>/dataset.py`，通过 `<kev_data>/kev_trace.py` 调用，不复制分割器。
+已有复核或编译产物可直接继续本阶段，不重做发现、抽取和标注。执行与恢复边界沿用入口 Skill。编译使用 `node <kev_data>/dataset-compile.ts compile`，切分使用 `node <kev_data>/split-dataset.ts`。
 
 1. 按[数据格式](../dataset-formats.md)选入口：本套 IR 使用 compile/split；既有原生 KEV 文件按 [legacy-native](../legacy-native.md)复核并 build；已分用途的平台回执按[平台桥接](../platform-export.md)处理，不重新切分。以下 compile/split 仅适用于本套 IR。
 2. 默认只导出有来源和证据的 verified 标签；code 节点隔离，可作程序回归夹具。仅明确研究目标时使用 --allow-weak-train 或 --include-code；weak 及关联来源组只能进 train，当前默认训练准备配方不接收 weak。

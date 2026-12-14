@@ -12,7 +12,7 @@ description: 将已提供的 DSH、OpenCode、AgentScope、LangChain、LangGraph
 1. 用原生只读文件工具读取用户提供的目录、固定源码快照或材料，用 `engineering/inspect-migration {source}` 固定来源，保存回执中的 source_id、fingerprint 和文件清单。用 `engineering/read-migration {source_id,fingerprint,path}` 回读选定文件。保留真实位置、Git 提交或内容摘要、框架版本、入口、模型和依赖；未取得的远端文件保持缺失，不运行来源脚本、Hook 或原 Agent Runtime。
 2. 明确目标为新 Agent 或现有业务 Agent。已有目标先 `business/detail` 核对 `business:<id>` 当前资产与相关固定版本；Git tag/commit 只读。业务 ID 为小写 kebab-case，不覆盖已有同名 Agent 或无关并行修改。
 3. 新 Agent 在授权的 business-agents 内使用原生文件工具创建 `agents/<id>/harness.yaml`、`evaluation.md` 与原生 `dsh/workspace`、`dsh/presets`、`dsh/managed`，同步根 `manifest.yaml` 的真实登记。按当前 Harness 模板补齐装载声明与受控入口，不创建版本副本、Runtime HOME 或缓存。
-4. 通过业务仓 `tools/with-env.sh python3 tools/check_agents.py` 核对资产结构；命令从实际业务仓执行，由统一环境定位解释器，不临时拼接环境变量。直接迁入已清点的文本时，用 `engineering/prepare-migration {operation_id,target,donor,fingerprint,files}`，其中 donor 是 source_id，files 每项声明 donor_path 和目标 path。核对计划后用 `engineering/apply-migration {operation_id,expected_plan_sha256}`，中断后用 `engineering/status {operation_id}` 查原操作。需改写的部分经 `edit/read`、`edit/preview`、`edit/apply` 和当前摘要另行办理。
+4. 在实际业务仓通过 `tools/with-env.sh node tools/check-agents.mts` 核对资产结构，统一环境负责定位 Node。直接迁入已清点的文本时，用 `engineering/prepare-migration {operation_id,target,donor,fingerprint,files}`，其中 donor 是 source_id，files 每项声明 donor_path 和目标 path。核对计划后用 `engineering/apply-migration {operation_id,expected_plan_sha256}`，中断后用 `engineering/status {operation_id}` 查原操作。需改写的部分经 `edit/read`、`edit/preview`、`edit/apply` 和当前摘要另行办理。
 
 ## 逐项映射行为
 
