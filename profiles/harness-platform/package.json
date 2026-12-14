@@ -6,7 +6,7 @@
     "dsh-think-zh": "github:Len7183/DSH-Think-zh#2ba0a1e338410b44c07f221087907e210ad65b59"
   },
   "optionalDependencies": {
-    "dsh-plugin-subscriptions": "0.9.14"
+    "dsh-plugin-subscriptions": "0.11.1"
   },
   "dsh": {
     "profile": {
