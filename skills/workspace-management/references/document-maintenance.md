@@ -8,6 +8,6 @@
 4. 核对预览的范围、内容和引用。沿用已有授权与 DSH 原生权限，用返回的 `apply_input` 调用 `documents/apply`，不另设平台二次确认。摘要或引用冲突时重新读取并准备，不覆盖并行修改。
 5. 回读涉及的入口和结果。回执丢失或状态未知先用原 `operation_id` 调用 `documents/status`，不重放。需要撤回时用原 ID 与 `expected_plan_sha256` 调用 `documents/recover`；后续已被修改的文件不会被覆盖，报告冲突并保留现场。
 
-预览的原文和摘要只保存在本次工作区 `.local/document-operations/`，用于查询和恢复，不是新的知识来源。恢复仅覆盖该操作涉及的文件，不保证清除新建的空目录。普通整理不读取凭据或 HOME，不编辑 `evaluation.md`、Decision、Observations、Candidate、Run 与原始证据。
+预览的原文和摘要只保存在本次工作区 `.hep/state/document-operations/`，用于查询和恢复，不是新的知识来源。恢复仅覆盖该操作涉及的文件，不保证清除新建的空目录。普通整理不读取凭据或 HOME，不编辑 `evaluation.md`、Decision、Observations、Candidate、Run 与原始证据。
 
 结束时说明实际改变、入口及尚未核对的消费者。体检、预览、写入、回读与业务验证分别报告；动态消费者不能确认时暂停相关删除，继续可独立完成的项。

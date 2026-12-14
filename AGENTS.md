@@ -52,7 +52,7 @@
 
 【判断】业务 Harness 的 Skill 与角色指令只供其所属业务 Runtime。平台代码、管理 HOME、业务资产、实例 HOME 与运行记录分别维护。模型或插件改动用实际 Profile 和受影响路径核验；业务 DSH 插件使用 `dsh-business-plugin-development`，按目标 Harness 装载。冻结原始输入、Run 和决策保持历史身份。
 
-【判断】只在任务需要落文件时建立任务目录。中间文件与用户下载件分别放在 `manager-workspace/.local/tasks/<UUID>/tmp/` 与 `out/`；正式资产、原生会话和运行记录使用本域路径。继续、暂停和收尾按[任务文件合同](docs/workspace-guide.md#任务文件)。
+【判断】只在任务需要落文件时建立任务目录。中间文件与用户下载件分别放在数据仓的 `.tmp/tasks/<UUID>/` 与 `.hep/state/tasks/<UUID>/out/`；正式资产、原生会话和运行记录使用本域路径。继续、暂停和收尾按[任务文件合同](docs/workspace-guide.md#任务文件)。
 
 ### 业务文档归属（硬性限制）
 

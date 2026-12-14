@@ -29,7 +29,7 @@
 ./platform/hep platform start
 ```
 
-未显式指定管理助手 HOME 时，平台依次读取匹配当前数据根的部署定位、工作区外侧的 `platform-manager-dsh-home`，最后使用数据根下的 `.local/platform-home`。账号和模型密钥保存在数据仓库忽略的 `.local/credentials/`，不放入 Harness。
+未显式指定管理助手 HOME 时，平台依次读取匹配当前数据根的部署定位、管理 HOME 仓下的 `.hep/state/home`，最后使用数据根下的 `.hep/state/platform-home`。账号和模型密钥保存在数据仓库忽略的 `.hep/state/credentials/`，不放入 Harness。
 
 本仓库的 `profiles/` 保存 DSH 原生 Profile 声明。平台准备和启动时从实际装载的 `standard`、`ptc` 和 `cordis` 管理 Preset 生成原生覆盖，关闭其默认项目和用户 Skill 目录扫描，保留显式 Skill 根和既有工具。管理 Skill 由 HOME 提供，研发投影由各研发工作树使用。依赖、构建缓存、原生会话和设置遵循本地保留约定。
 
@@ -60,7 +60,7 @@
 
 `open` 返回 `task_id`、`tmp` 和 `out`。暂停或换会话继续时，沿用已有 `task_id`，用 `inspect` 取得当前结果，需要准备已有目录时执行 `open --task-id "$TASK_ID" --json`。子任务沿用父任务分配的 ID，在 `tmp` 下使用独立位置。
 
-- 抓取副本、转换中间文件和临时脚本放在 `tmp/`。用户需要下载的成品放在 `out/`，用 DSH 原生 Markdown 文件链接交付，例如 `[报告](<.local/tasks/实际任务ID/out/报告.md>)`。当前 cwd 不在管理工作区根时使用回执里的绝对路径。交付前回读文件，用户能否打开仍以 DSH 原生权限为准。
+- 抓取副本、转换中间文件和临时脚本使用回执中的 `tmp` 目录。下载件使用回执中的 `out` 目录，从管理工作区以 `[报告](<harness-engineering-platform-data/.hep/state/tasks/实际任务ID/out/报告.md>)` 交付。当前 cwd 不在管理工作区根时使用回执里的绝对路径。交付前回读文件，用户能否打开仍以 DSH 原生权限为准。
 - 用所属仓库的正式入口保存并回读需要长期维护的文件。会话附件、Run、日志、部署制品和凭据沿用各自原生路径。
 - 收尾调用 `close` 并报告实际交付件。`--state` 可用 `completed`、`paused`、`failed` 或 `unknown`，需要说明留存原因时给 `--retain-reason`。完成的任务目录保留 7 天，其余按最后活动保留 30 天。用 `inspect` 查询 `expires_at`，提醒用户在到期前领取一次性交付件。平台在空闲时清理到期且未被进程或挂载占用的目录。
 

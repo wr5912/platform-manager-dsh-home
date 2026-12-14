@@ -2,7 +2,7 @@
 
 ## 文件与版本
 
-未修改的千问、KEV 基座和原始 checkpoint 放在 `.local/` 等 Git 忽略目录，不提交模型权重；仓库保留下载来源、固定 Revision、摘要和复现所需的配置。本次微调生成的 LoRA、决策头与校准工件，以及生成的源码和构建产物，作为对应变体的交付物保存。交付清单分别标明基础依赖和本次生成工件，不能仅以正在运行的模型接口代替模型文件。
+未修改的千问、KEV 基座和原始 checkpoint 放在 `.hep/state/` 等 Git 忽略目录，不提交模型权重；仓库保留下载来源、固定 Revision、摘要和复现所需的配置。本次微调生成的 LoRA、决策头与校准工件，以及生成的源码和构建产物，作为对应变体的交付物保存。交付清单分别标明基础依赖和本次生成工件，不能仅以正在运行的模型接口代替模型文件。
 
 本套原生训练依据 Kev `2074cc44256200bb37540103fa4572901faa10f3`。执行环境需要该完整 Git checkout、其依赖、可用 CUDA GPU、固定的基座与 Kev checkpoint。训练精度默认 bf16；无原生 bf16 的硬件可选择 fp32，保留 fp32 checkpoint 权重，先核对实际前后向计算及显存。训练计划只生成命令，不安装依赖、下载权重、连接服务器或启动作业。
 
@@ -63,7 +63,7 @@ legacy-native 的准备器重新读取 source.jsonl 和 reviews.jsonl，重放�
 
 ## SSH 命令卡执行器
 
-程序根的 `packages/host/hep-compute-variants/contracts/training-ssh.ts` 提供现有命令卡的 SSH 执行与回收。先用 `node <program_root>/packages/host/hep-compute-variants/contracts/training-ssh.ts --help` 核对当前参数。每次调用都指定 `--asset-root <asset_root>` 和数据根 `.local/` 内的绝对 `--receipt FILE`；服务器 ID 与凭据引用来自当前训练连接登记，不在命令、日志或证据中展开凭据。
+程序根的 `packages/host/hep-compute-variants/contracts/training-ssh.ts` 提供现有命令卡的 SSH 执行与回收。先用 `node <program_root>/packages/host/hep-compute-variants/contracts/training-ssh.ts --help` 核对当前参数。每次调用都指定 `--asset-root <asset_root>` 和数据根 `.hep/state/` 内的绝对 `--receipt FILE`；服务器 ID 与凭据引用来自当前训练连接登记，不在命令、日志或证据中展开凭据。
 
 | 动作 | 额外参数与结果 |
 |---|---|
@@ -74,7 +74,7 @@ legacy-native 的准备器重新读取 source.jsonl 和 reviews.jsonl，重放�
 
 同一作业继续使用原回执。只有命令卡输入改变或已确认需要重新试验时才创建新作业；保存旧失败，不把文件存在或退出码 0 单独当作阶段完成。执行器校验命令结构与进程身份；命令卡 requires 中的编码、硬件、校准和冻结条件由当前配方核对，不能跳过语义前提。
 
-`.local` 中的执行器回执用于作业恢复；需要长期保留的实际数据、报告、模型工件与恢复依赖须按所属业务目标保存真实文件和摘要，并在研究说明中引用，不把本地索引当成文件归档。模型配置、tokenizer、训练参数、指标与状态构造器资源均核对相对加载关系，只有权重不足以证明可恢复。模型下载缓存、SSH 隧道、服务 PID、私有绑定和 Session 保留运行身份，不复制整个工作目录或声称平台会自动归档并冻结。
+`.hep/state` 中的执行器回执用于作业恢复；需要长期保留的实际数据、报告、模型工件与恢复依赖须按所属业务目标保存真实文件和摘要，并在研究说明中引用，不把本地索引当成文件归档。模型配置、tokenizer、训练参数、指标与状态构造器资源均核对相对加载关系，只有权重不足以证明可恢复。模型下载缓存、SSH 隧道、服务 PID、私有绑定和 Session 保留运行身份，不复制整个工作目录或声称平台会自动归档并冻结。
 
 ## 官方 Modal 路径的差别
 
