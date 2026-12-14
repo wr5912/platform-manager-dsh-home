@@ -20,6 +20,12 @@
 
 当前 Profile 要求 DSH `0.2.2-rc.2`，版本以平台程序 `runtime/adapters/dsh-container/source.lock.json` 为准。
 
+## 管理身份与原生 Preset
+
+锁定版本的 Web bundle 在 Profile 中声明 `standard`、`ptc`、`minimal`、`cordis` 四个原生 Preset。管理助手的身份由 HOME 的 `AGENTS.md` 提供，管理技能位于 `.agents/skills/`。这些配置随 Profile 与 HOME 装载，因此管理 HOME 无需 `.agent-presets/`。如需新增管理 Preset，在 `harness-platform` Profile 的版本化 Patch 中显式声明，并以运行中的 `agentPresets/list` 核对可用性。`--dump-config` 用于核对声明及其组合结果。
+
+普通原生新会话使用用户保存在 DSH 设置里的 `selectedDefault`，没有偏好时使用 `standard`。平台管理入口创建会话时显式使用 `standard`，初始工作目录为绑定的 `manager-workspace/`。已有会话使用各自已记录的 Preset。
+
 - [管理助手原则](AGENTS.md)
 - [管理技能](.agents/skills/)
 - [管理与研究方法](docs/README.md)
