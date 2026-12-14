@@ -18,7 +18,7 @@
 
 含数据的部署包保存现场配置和完整 HOME 状态；更新保留目标现场状态。会话、附件、反馈、身份及凭据需要随包备份和恢复，日志、缓存与依赖可重建。部署包含秘密，应作为私有运行制品保存。
 
-当前 Profile 要求 DSH `0.2.2-rc.2`，版本以平台程序 `runtime/adapters/dsh-container/source.lock.json` 为准。
+当前 Profile 要求 DSH `0.3.0-rc.1`，版本以平台程序 `runtime/adapters/dsh-container/source.lock.json` 为准。
 
 ## 管理身份与原生 Preset
 

@@ -11,10 +11,22 @@
             name: Qwen3.8-27B
             contextWindow: 256000
         apiKeyEnv: LOCAL_QWEN_API_KEY
+      qwen4b:
+        displayName: Qwen3.5-4B
+        apiKeyEnv: QWEN4B_API_KEY
+        api: openai-completions
+        baseURL: http://172.16.138.214:11299/v1
+        models:
+          - id: Qwen3.5-4B
+          - id: lr2e-4_ep3
+          - id: "2e-4"
 
 - id: agent-instructions
   config:
     projectRootMarkers: [ ".manager-workspace", ".git" ]
+
+- id: authentication-token
+  disabled: true
 
 - id: ui-theme
   name: "@deepseek-ai/dsh-client-ui-theme"
@@ -24,8 +36,8 @@
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
     provider: codex
-    model: gpt-6-astra
-    reasoningEffort: high
+    model: gpt-6.3-astra
+    reasoningEffort: medium
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
   config:
