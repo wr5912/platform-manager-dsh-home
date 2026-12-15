@@ -37,7 +37,7 @@
   config:
     provider: codex
     model: gpt-6.3-astra
-    reasoningEffort: medium
+    reasoningEffort: high
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
   config:
