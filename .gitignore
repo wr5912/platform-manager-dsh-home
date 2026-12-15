@@ -27,6 +27,14 @@ profiles/**/cordis.yml
 profiles/harness-platform/harness-platform.patch.yml
 profiles/harness-platform/harness-platform.sources.json
 .local/
+node_modules/
+/.tmp/
+/.hep/state/
+/.hep/cache/
+/.hep/toolchain/
+/.hep/operations/
+/.hep/evidence/
+/.hep/releases/
 backups/
 *.log
 profiles/web/
