@@ -1,6 +1,6 @@
 # Harness 研究方法
 
-本目录是数据工作区当前业务研究方法入口，与管理 Skill 共同维护。文档解释研究判断与经验，技能负责具体任务路由及工具步骤；平台代码、接口实现与研发规则由程序仓库维护。
+管理助手 HOME 在本目录维护业务研究方法，并由原生管理 Skill 按任务读取。文档解释研究判断与经验，技能负责具体任务路由及工具步骤；平台代码、接口实现与研发规则由程序仓库维护。
 
 | 主题 | 用途 | 平台读取 topic |
 |---|---|---|
@@ -14,11 +14,11 @@ KEV 全流程套件见 [KEV 中算力变体技能](kev-medium-variant-skills.md)
 
 数据格式、既有 KEV 数据接入、八类路由投影和面向人的报告要求见[数据格式与可读输出整改](kev-data-format-and-output-plan.md)。这些是对应技能的离线方法，不新增平台 research topic。
 
-管理助手通过 `platform_agents research/read-reference {topic}` 按需读取。文档不扩展会话工具权限；专用任务只可读取其允许主题。原有详细资料保留在 [资产合同](../../.agents/skills/harness-evolution/references/repository-invariants.md) 和 [评估合同](../../.agents/skills/research-eval/references/experiment-contract.md)，不将它们误当当前平台已有全部发布能力。
+管理助手通过 `platform_agents research/read-reference {topic}` 按需读取。文档不扩展会话工具权限；专用任务只可读取其允许主题。原有详细资料保留在 [资产合同](../../skills/harness-evolution/references/repository-invariants.md) 和 [评估合同](../../skills/research-eval/references/experiment-contract.md)，不将它们误当当前平台已有全部发布能力。
 
 ## 固定来源与处置
 
-以下内容从程序提交 `550ab412ab04de9fcb598dd371534e2270620499` 提炼迁入。链接始终指向该固定版本；摘要标识迁移输入，正文已按数据管理职责适配，不声称与原件逐字一致。历史观察不自动成为当前能力或默认流程，外部接口与许可采用时重新核对。
+以下内容从程序提交 `550ab412ab04de9fcb598dd371534e2270620499` 提炼迁入。链接始终指向该固定版本；摘要标识迁移输入，正文已按管理助手的业务研究职责适配，不声称与原件逐字一致。历史观察不自动成为当前能力或默认流程，外部接口与许可采用时重新核对。
 
 | 固定来源 | 输入 SHA-256 | 当前用途或目标 |
 |---|---|---|

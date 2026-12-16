@@ -49,6 +49,6 @@
 - id: llm-subscriptions
   config:
     providers: [ codex ]
-- id: platform-database-browser
+- id: hep-database-browser
   config:
     databaseBrowserEnabled: true

@@ -4,7 +4,7 @@
 
 ## 口径与输入
 
-Agent 的 `evaluation.md` 是当前业务 Case 的唯一维护位置，每个 Case 聚合名称、用户输入和可核对的预期；运行按研究问题显式选择。Run 保存选择及输入快照，属于历史执行事实，不是另一份可编辑用例库。具体格式见[研究评估合同](../../.agents/skills/research-eval/references/experiment-contract.md)。
+Agent 的 `evaluation.md` 是当前业务 Case 的唯一维护位置，每个 Case 聚合名称、用户输入和可核对的预期；运行按研究问题显式选择。Run 保存选择及输入快照，属于历史执行事实，不是另一份可编辑用例库。具体格式见[研究评估合同](../../skills/research-eval/references/experiment-contract.md)。
 
 同一 Agent 的版本和算力变体共用业务用例。预期描述用户任务的处理过程、可观察结果及必要的授权、失败和恢复边界，不规定调用或不调用 KEV、特定模型、编排框架或内部函数。实现装载、路由轨迹及资源收益在项目测试、Experiment 计划和 Run 中单独核对，不能写成所有实现必须遵循的业务路径；用户明确要求的业务能力和访问边界仍须保留。
 
