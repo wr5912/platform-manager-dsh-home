@@ -5,7 +5,7 @@ description: 向远端已安装的 Harness工程平台增量更新数据工作�
 
 # 远端数据工作区更新
 
-将用户指定的数据交付到指定安装，并取得保存与装载回执。复用程序根的 `platform/dsh-deploy`；命令合同先读 `<program_root>/docs/platform-design/23_离线一键打包与安装.md` 和工具 `--help`。本技能维护办理方法，参数与实现以该工具为准；命令示例见 [commands.md](references/commands.md)。
+将用户指定的数据交付到指定安装，并取得保存与装载回执。复用程序根的 `packages/tooling/hep-deploy/platform-support/dsh-deploy`；命令合同先读 `<program_root>/docs/platform-design/23_离线一键打包与安装.md` 和工具 `--help`。本技能维护办理方法，参数与实现以该工具为准；命令示例见 [commands.md](references/commands.md)。
 
 ## 先固定来源与目标
 

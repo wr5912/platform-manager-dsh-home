@@ -18,7 +18,7 @@
 
 以下是本次接入核对的实现定位，复核时以目标运行版本源码和实际目录为准，不把工作树规则冒充旧实例已加载的规则：
 
-- 程序根 `plugins/mcp-manager/openapi.ts` 的 `loadOpenApi`、`operationSchema`、`schemaOf` 是平台 MCP 管理的转换实现，`platform/plugin/build.mjs` 复用它；`platform/plugin/src/mcp/openapi.ts` 另有本地连接转换路径，需按实际调用链区分。
+- 程序根 `plugins/mcp-manager/openapi.ts` 的 `loadOpenApi`、`operationSchema`、`schemaOf` 是平台 MCP 管理的转换实现，`packages/tooling/hep-deploy/platform-support/plugin/build.mjs` 复用它；`packages/tooling/hep-deploy/platform-support/plugin/src/mcp/openapi.ts` 另有本地连接转换路径，需按实际调用链区分。
 - 当前工具、资源及模板的主要说明取 `operation.summary || operation.description || "METHOD /path"`；两者同时存在时不会自动拼接。`summary` 简短而 `description` 含关键前提或副作用时，必须核对这些信息是否在最终定义中缺失。不能只建议修改一个当前不会被消费的字段。
 - 名称优先取 `operationId`，缺失时从 method 和 path 派生，并清洗不支持的字符。对照原始 ID、HTTP method/path 和最终名称；清洗后的冲突与分组内重名不能靠再叠加成员前缀掩盖，应报告实际冲突与可用整改位置。
 - 主转换器将参数 `schema` 映射至 `inputSchema.properties`，参数自身的 `description` 优先于 schema 的说明；JSON 请求体映射到 `body`，字段说明来自对应 schema。`requestBody.description`、`responses` 说明不自动成为工具描述或 `outputSchema`。Schema 只转换当前支持的子集，不能将源规范中的约束或默认值一概视为运行时已校验或已应用。

@@ -19,7 +19,7 @@ description: 为指定业务智能体设计、开发、适配、修复或审查 
 
 ## 2. 读取对应的官方 Skill
 
-从受信任的 `program_root` 读取 `runtime/adapters/dsh-container/source.lock.json`，再核对目标实际运行来源。前者是平台运行时版本声明，后者说明执行环境；不把本技能的上游固定提交当成所有实例的当前版本。
+从受信任的 `program_root` 读取 `packages/runtime/hep-business-runtime/adapter/source.lock.json`，再核对目标实际运行来源。前者是平台运行时版本声明，后者说明执行环境；不把本技能的上游固定提交当成所有实例的当前版本。
 
 优先使用目标安装中已核实来源和版本的官方 Skill。不可直接加载时，读取下表中的完整原文；先比对 [UPSTREAM.json](references/.upstream/UPSTREAM.json) 的固定提交与目标版本。副本是离线参考，不自动提供同名工具或运行能力。版本不匹配时先取得匹配资料并核对差异；取不到就说明受影响步骤，不凭记忆编造 API 或修改官方要求来迁就环境。
 

@@ -104,7 +104,7 @@ finalize 只读公开原生 Session 的完整 follow/page 记录，核对模型�
 
 目标使用已授权的 business:<id> 当前工作树，固定 Git tag/commit 只读。先核对完整来源文件、原字节 SHA、目标路径及目标原摘要；新 Agent 按 agent-maintenance 原生文件流程初始化，已有 Harness 不直接写文件绕过资产编辑合同。
 
-通过 platform_agents 或程序统一入口 platform/hep agent 执行 edit/read → edit/preview → edit/apply → edit/read。输入文件的 experiment_id 承载实际 business 选择器，edits 每项包含 path、完整 content 与生成本次编辑时取得的 expected_sha256。新文件先读取确认不存在再用 null，移动提供 move_to 并同批更新引用。
+通过 platform_agents 或程序统一入口 packages/tooling/hep-deploy/platform-support/hep agent 执行 edit/read → edit/preview → edit/apply → edit/read。输入文件的 experiment_id 承载实际 business 选择器，edits 每项包含 path、完整 content 与生成本次编辑时取得的 expected_sha256。新文件先读取确认不存在再用 null，移动提供 move_to 并同批更新引用。
 
 大段文本应从已核验来源构造同一完整输入文件，不手工截断、重复抄写或读取到新 SHA 后覆盖原基线。目标摘要变化先核对并行修改，字节相同只回读不重复写；写回执未知先读实际文件，核到目标字节不冒称已收到成功回执。
 

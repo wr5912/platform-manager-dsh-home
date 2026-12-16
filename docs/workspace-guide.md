@@ -25,8 +25,8 @@
 在程序仓库运行：
 
 ```bash
-./platform/hep platform prepare
-./platform/hep platform start
+./packages/tooling/hep-deploy/platform-support/hep platform prepare
+./packages/tooling/hep-deploy/platform-support/hep platform start
 ```
 
 五仓预检通过后，由工作区根的 `platform-manager-dsh-home/` 提供唯一的管理助手 DSH HOME。账号和模型密钥保存在数据仓库忽略的 `.hep/state/credentials/`，不放入 Harness。
@@ -39,7 +39,7 @@
 
 业务 Harness 保存原生 MCP 服务 ID、分组和工具选择。托管连接参数和凭据从平台当前登记读取，宿主回环服务通过统一 MCP 出口访问。独立实例从现场本地配置取参数。MCP 切换前由数据仓 `mcp/manager.json` 保存服务、授权和分组。启用 PostgreSQL MCP 权威后，服务及授权由 PostgreSQL 保存，分组与组合继续由数据仓维护，托管实例读取生成的运行目录。现场对账用 `hep data reconcile mcp --json`。开发组合时按需读取 [MCP 组合方法](../skills/mcp-composition/SKILL.md) 和 [安全运营组合](mcp-security-operations.md)。
 
-原生执行工具需要调用公开脚本时，先通过五仓 tools/with-env.sh、业务仓同名入口或程序 platform/tool-env.sh 生效统一环境，不逐条 export 解释器和数据路径；Python 测试使用 pytest。模型、插件或 Profile 变更后，以 DSH 原生装载回执和真实会话确认生效。安装 DSH-Think-zh、Codex Connect 等插件时，把 `DSH_HOME` 指向本仓库，并使用 `harness-platform` Profile；授权文件只保存在忽略的本地目录。远端部署遵循已授权的目标与范围。
+原生执行工具需要调用公开脚本时，先通过五仓 tools/with-env.sh、业务仓同名入口或程序 packages/tooling/hep-deploy/platform-support/tool-env.sh 生效统一环境，不逐条 export 解释器和数据路径；Python 测试使用 pytest。模型、插件或 Profile 变更后，以 DSH 原生装载回执和真实会话确认生效。安装 DSH-Think-zh、Codex Connect 等插件时，把 `DSH_HOME` 指向本仓库，并使用 `harness-platform` Profile；授权文件只保存在忽略的本地目录。远端部署遵循已授权的目标与范围。
 
 验收区分文件保存、实际装载、工具执行和业务结果。外部服务未配置或不可达时记录实际限制，历史记录、模型目录和 Skill 文件不能替代本次执行证据。
 
@@ -53,9 +53,9 @@
 只在任务需要写临时文件或提供下载时开目录。先从 `context` 核对 `program_root` 和 `business_workspace.manager_workspace_root`，用原生 `bash` 执行公开 CLI。以下 `PROGRAM_ROOT` 和 `TASK_ID` 来自实际回执。
 
 ```bash
-"$PROGRAM_ROOT/platform/hep" data task-files open --json
-"$PROGRAM_ROOT/platform/hep" data task-files inspect --task-id "$TASK_ID" --json
-"$PROGRAM_ROOT/platform/hep" data task-files close --task-id "$TASK_ID" --state completed --json
+"$PROGRAM_ROOT/packages/tooling/hep-deploy/platform-support/hep" data task-files open --json
+"$PROGRAM_ROOT/packages/tooling/hep-deploy/platform-support/hep" data task-files inspect --task-id "$TASK_ID" --json
+"$PROGRAM_ROOT/packages/tooling/hep-deploy/platform-support/hep" data task-files close --task-id "$TASK_ID" --state completed --json
 ```
 
 `open` 返回 `task_id`、`tmp` 和 `out`。暂停或换会话继续时，先用 `inspect` 核对原任务目录，再调用 `open --task-id "$TASK_ID" --json` 刷新活动时间，然后读写文件。回执显示目录缺失或已过期时，新开任务并告知用户旧文件状态。子任务沿用父任务分配的 ID，在 `tmp` 下使用独立位置。

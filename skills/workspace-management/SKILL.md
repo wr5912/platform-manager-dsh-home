@@ -60,7 +60,7 @@ description: 定位平台管理任务的工作区、目标和当前状态，澄�
 
 知识整理在普通管理会话按需读取 `llm-wiki`，用原生文件工具维护数据根 `knowledge/`；不新增 `task_context.skill`。明确集成到业务智能体时，沿当前资产编辑合同写入该业务 Harness，固定来源只读，保持用户授权范围。
 
-远端数据更新在普通管理会话优先读取 `remote-data-deployment`，通过实际可用的原生 `bash` 及长任务工具调用公开 `platform/dsh-deploy`；不新增 `task_context.skill`。先定位现场安装与完整／最小模式，再区分整库已提交快照和指定实例的已保存资产，保持用户授权范围。
+远端数据更新在普通管理会话优先读取 `remote-data-deployment`，通过实际可用的原生 `bash` 及长任务工具调用公开 `packages/tooling/hep-deploy/platform-support/dsh-deploy`；不新增 `task_context.skill`。先定位现场安装与完整／最小模式，再区分整库已提交快照和指定实例的已保存资产，保持用户授权范围。
 
 KEV 任务按当前阶段加载所需技能，已授权范围内由工具连续执行固定步骤。资源优化任务沿 `compute-variant-research` 选择实际阶段，不新造 task_context.skill；普通管理入口可按需读取已装载的技能。四个数据中间阶段的方法由 `kev-trace-pipeline` 按需引用，不重跑已完成步骤。官方微调和部署完整包分别由 `kev-training`、`kev-deploy` 的本地入口适配后读取；已有模型只部署不要求先训练，官方示例本身不授予训练、上传、部署或清理权限。
 

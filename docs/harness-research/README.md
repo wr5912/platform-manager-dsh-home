@@ -39,7 +39,7 @@ KEV 全流程套件见 [KEV 中算力变体技能](kev-medium-variant-skills.md)
 | [docs/platform-design/16_完整闭环验收与恢复验证.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/docs/platform-design/16_完整闭环验收与恢复验证.md) | `7827becdd7b91f38539a93a9b4d91ceb7a6ec1a980ef976e032a7c37f4eb0ad9` | 恢复验证与真实证据范围 |
 | [docs/platform-design/17_任务型智能体交付与验收.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/docs/platform-design/17_任务型智能体交付与验收.md) | `895c9155cfd484a6d3c4f5e7db8a5f64895906fbd3d6b0376e52b15b64b04def` | 限额修复、交付探针、成本计量与恢复经验 |
 | [platform/prompts/user-facing-output.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/platform/prompts/user-facing-output.md) | `6522b0fa38d1080c341d26a929cb20917325a95f017b7c73ca05813899d89717` | user-facing-output Skill 的原始表达正文 |
-| [platform/plugin/src/assistant/index.ts](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/platform/plugin/src/assistant/index.ts) | `5c327c5e02669a51dd3efe4431b04de5956bba6a2f6f85c6d23dd39d3178cd63` | 管理身份、业务路由与确认回读规则 |
+| [packages/tooling/hep-deploy/platform-support/plugin/src/assistant/index.ts](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/platform/plugin/src/assistant/index.ts) | `5c327c5e02669a51dd3efe4431b04de5956bba6a2f6f85c6d23dd39d3178cd63` | 管理身份、业务路由与确认回读规则 |
 | [platform/skills/workspace-management/SKILL.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/platform/skills/workspace-management/SKILL.md) | `7c258a06b3cc72f1e3e36eb2d7e1788f073939b2e4c3275d6074cd98573ca4b7` | .agents/skills/workspace-management/SKILL.md |
 | [platform/skills/task-builder/SKILL.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/platform/skills/task-builder/SKILL.md) | `5d364934316f4e1a1eb1592940440f5e15382a296941950e47ac20d3c3825847` | .agents/skills/task-builder/SKILL.md |
 | [platform/skills/agent-maintenance/SKILL.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/platform/skills/agent-maintenance/SKILL.md) | `e27da689ea0adb8b7f9370213b3c5c1d2a703fd2e2faa96ef812a38b2b5abc06` | .agents/skills/agent-maintenance/SKILL.md |
@@ -54,7 +54,7 @@ KEV 全流程套件见 [KEV 中算力变体技能](kev-medium-variant-skills.md)
 | [.agents/skills/harness-evolution/references/repository-invariants.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/.agents/skills/harness-evolution/references/repository-invariants.md) | `6ef85cbd67c35bd25ad5ebce8b89af037acc536cab26f65772f67811014a5340` | .agents/skills/harness-evolution/references/repository-invariants.md（保留并适配数据职责） |
 | [.agents/skills/research-eval/references/experiment-contract.md](https://github.com/wr5912/harness-engineering-platform/blob/550ab412ab04de9fcb598dd371534e2270620499/.agents/skills/research-eval/references/experiment-contract.md) | `66ac5e6c7b4b2988cfa3faf77d0eee0849310ad2d09ffa844481d0a5787d6ab3` | .agents/skills/research-eval/references/experiment-contract.md（保留并适配数据职责） |
 
-仍保留的研究技能继续维护各自的 agents/openai.yaml；已合并入口的独有方法迁入实际消费入口，不重复注册。可执行检查脚本由程序侧 runtime/research 维护。当前业务规则以数据根 AGENTS.md、管理技能及本目录为准，不加载程序根研发规则作为管理身份。
+仍保留的研究技能继续维护各自的 agents/openai.yaml；已合并入口的独有方法迁入实际消费入口，不重复注册。可执行检查脚本由程序侧 packages/host/hep-compute-variants/tools 维护。当前业务规则以数据根 AGENTS.md、管理技能及本目录为准，不加载程序根研发规则作为管理身份。
 
 ## 历史研究来源索引
 
