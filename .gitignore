@@ -22,7 +22,7 @@ __pycache__/
 settings.yaml.imported
 
 # Generated profile links and platform overlays
-profiles/**/node_modules/
+node_modules/
 profiles/**/cordis.yml
 profiles/harness-platform/harness-platform.patch.yml
 profiles/harness-platform/harness-platform.sources.json
@@ -50,3 +50,12 @@ screenshots/
 
 # 工作区同步生成的研发 Skill。
 /.codex/skills/hep-code-review
+
+# 暂存与本机状态
+/.tmp/
+/.hep/state/
+/.hep/cache/
+/.hep/toolchain/
+/.hep/operations/
+/.hep/evidence/
+/.hep/releases/
