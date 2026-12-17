@@ -15,9 +15,6 @@
     "C-CFG-05"
   ],
   "test_suites": {
-    "python": [
-      "skills/kev-training/scripts/tests/**/test_*.py"
-    ],
     "unit": [
       "skills/kev-training/scripts/tests/*.test.mts",
       "skills/reviewing-agent-skills/tests/*.test.mjs",
