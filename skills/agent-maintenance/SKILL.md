@@ -52,7 +52,7 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 ## 业务源码检查
 
-确认当前授权目标后，用 `platform_agents` 的 `business/quality {agent_id}` 读取该智能体当前工作树的 `C-REV-01` 回执。先向开发者报告 `agent_total`、涉及规则和主要文件位置。需要某个文件的明细时传相对于 `agents/<id>/` 的 `path`。续读使用 `next_offset` 和 `source.worktree_sha256`，工作树变化时重新检查。检查器不可用时说明原因。
+确认当前授权目标后，用 `platform_agents` 的 `business/quality {agent_id}` 读取该智能体当前工作树的 `C-REV-01` 回执。先向开发者报告 `agent_total`、涉及规则和主要文件位置。需要某个文件的明细时传相对于 `agents/<id>/` 的 `path`。同一智能体内的重复代码可用任一端的路径查询。带有 `exempt_until` 的发现仍要报告，并说明到期日。续读使用 `next_offset` 和 `source.worktree_sha256`，工作树变化时重新检查。检查器不可用时说明原因。
 
 源码问题由该智能体的开发者在管理助手中按任务授权处理。修改后重查同一个智能体，说明仍存在的问题。静态检查的结果和实际装载、运行及发布分别取证。正式发布仍按对应版本的仓库合同检查。
 
