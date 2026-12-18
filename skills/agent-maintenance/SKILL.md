@@ -28,6 +28,8 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 ## 日常操作
 
+进入具体智能体的源码开发、修改或审查时，先按 [业务源码检查](#业务源码检查) 办理。纯查询、实例启停和用例文案维护沿对应入口办理。
+
 新增、修改、审查或精简 `evaluation.md` 用例时，完整读取 [evaluation-review](../evaluation-review/SKILL.md)，先核对整套的真实入口、独有覆盖、冗余、执行前置及成本，再办理单条；新建前比较所属场景，避免只换措辞或参数继续堆例；保存与回读仍使用下列用例操作，比较期间保持口径不变。所有当前用例操作（包括新增、修改及用户明确授权的非语义改号）必须严格遵循[用例编号与授权改号](../evaluation-review/SKILL.md#交付前反查与写入交接)，该公开入口引用唯一的编号详细规则；保存前后逐条核对完整标题，不能只核对主编号而遗漏名称中的第二套编号。
 
 按所需操作选择一条，不依次执行整张表。写入由 DSH 原生访问策略处理，待批准、取消或失败不视为已执行；成功后按实际返回 ID 回读，不另等平台提案确认。
@@ -36,7 +38,7 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 | 操作 | 读取与执行 | 完成条件 |
 |---|---|---|
-| 新建智能体 | ID 为小写 kebab-case，在授权业务仓用原生文件工具创建 `agents/<id>/harness.yaml`、`evaluation.md` 和 `dsh/workspace`、`dsh/presets`、`dsh/managed`，同步根 `manifest.yaml` 的真实登记，保护同名 Agent | 在实际业务仓通过 `tools/with-env.sh node tools/check-agents.mts` 核对，再用 `business/detail` 回读来源、角色和用例。实例启动和业务验收各有独立入口 |
+| 新建智能体 | ID 为小写 kebab-case，在授权业务仓用原生文件工具创建 `agents/<id>/harness.yaml`、`evaluation.md` 和原生 `dsh-home/`，同步根 `manifest.yaml` 的真实登记，保护同名 Agent | 在实际业务仓通过 `python3 tools/check_agents.py` 核对，再用 `business/detail` 回读来源、角色和用例。新增源码按 [业务源码检查](#业务源码检查) 办理。实例启动和业务验收各有独立入口 |
 | 查看实例 | 已知实例名时用 `platform_instances detail`；盘点才用 `list`。排障用 `logs` 先看最近 40 行，查入口用 `url` | 核对实际状态、来源、真实入口及 `asset_status`；`pending_reload` 表示资产变化，`unknown` 表示缺少当前运行代次的加载证据，不能当作已生效；不通过 shell 操作 Docker |
 | 实例变更 | 直接调用 `run {name,operation,source?,port?}`，批量用 `batch`；`operation:"reload"` 用于使当前来源资产生效，平台内部预览并核对来源、模型、资产摘要及运行代次，按原生访问策略执行。用户仅要求查看影响时使用 `preview` 或 `batch-preview`，到此结束 | 回读每项状态、来源及实际加载回执；保留 HOME、Session、端口、模型和网关入口。停止或外部实例按回执跳过；部分失败逐项说明，结果未知先查状态，不自动重放。重新执行业务验收须属于用户明确要求 |
 | 删除托管实例 | 调用 `platform_instances` 的 `run {name,operation:"delete"}`，平台按当前登记的实例代次执行 | 核对实例登记、专属 HOME、会话及目录已删除。删除未完成时按回执重试同一实例。共享 Harness 与评测 Run 继续从原入口读取 |
@@ -47,6 +49,12 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 | 授权改号 | 按上述编号规则，`cases/renumber-preview` 核对映射后 `cases/renumber`，提交 `{experiment_id,expected_sha256,renames:[{from,to}]}`，不传整份文件 | 仅限用户明确授权的非语义改号；回读当前编号与直接引用，历史记录冻结 |
 
 用例和资产工具的 `experiment_id` 字段承载同一 business 选择器。目录、二进制或截断内容不能用空文件冒充；校验失败按原错误修正，已有 Harness 不转用原生写入绕过当前编辑合同。回执未知先查询，摘要冲突重读；不能完整处理时说明具体缺口。
+
+## 业务源码检查
+
+确认当前授权目标后，用 `platform_agents` 的 `business/quality {agent_id}` 读取该智能体当前工作树的 `C-REV-01` 回执。先向开发者报告 `agent_total`、涉及规则和主要文件位置。需要某个文件的明细时传相对于 `agents/<id>/` 的 `path`。续读使用 `next_offset` 和 `source.worktree_sha256`，工作树变化时重新检查。检查器不可用时说明原因。
+
+源码问题由该智能体的开发者在管理助手中按任务授权处理。修改后重查同一个智能体，说明仍存在的问题。静态检查的结果和实际装载、运行及发布分别取证。正式发布仍按对应版本的仓库合同检查。
 
 ## 页面与浏览器核验
 

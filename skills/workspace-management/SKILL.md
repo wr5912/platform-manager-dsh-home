@@ -33,7 +33,7 @@ description: 定位平台管理任务的工作区、目标和当前状态，澄�
 |---|---|
 | 体检或整理指定范围的数据工作区资料 | 本技能的[资料体检与整理方法](references/document-maintenance.md) |
 | 构建或改进任务型智能体，并交付实例与产物 | `task-builder` |
-| 创建角色与业务 Case，或在已有授权目标内整理特性、维护用例和实例 | `agent-maintenance` |
+| 创建角色与业务 Case，或在已有授权目标内整理特性、维护源码、用例和实例 | `agent-maintenance` |
 | 从既有版本改变 Harness 业务行为，并形成研究结论 | `harness-evolution` |
 | 融合同一智能体的多个固定来源 | `harness-experiment-fusion` |
 | 从评测反馈提炼验收用例，或设计、审查、精简 evaluation.md | `evaluation-review` |
@@ -57,6 +57,8 @@ description: 定位平台管理任务的工作区、目标和当前状态，澄�
 任务已指定具体业务技能时直接使用；当前指定的是 workspace-management 时，按上表选择对应业务技能，实例查看与启停先加载 agent-maintenance。同一技能已加载就继续执行，不因相互引用重复加载。只有进入另一个实际业务域才补读对应技能。任务上下文用于提供默认目标，不改变原生工具权限；用户明确指定新目标时核对真实对象与授权。
 
 业务插件开发在普通管理入口或现有构建、演进任务中按需读取 `dsh-business-plugin-development`，不新造 `task_context.skill` 或扩大专用任务范围。官方技能在其引用目录中按需读取；目录内的原文与模板不授权在当前管理 Profile 安装目标业务插件。
+
+指定业务智能体的源码开发或审查按 [业务源码检查](../agent-maintenance/SKILL.md#业务源码检查) 报告该智能体的问题，由负责开发的用户决定修复范围。
 
 知识整理在普通管理会话按需读取 `llm-wiki`，用原生文件工具维护数据根 `knowledge/`；不新增 `task_context.skill`。明确集成到业务智能体时，沿当前资产编辑合同写入该业务 Harness，固定来源只读，保持用户授权范围。
 
