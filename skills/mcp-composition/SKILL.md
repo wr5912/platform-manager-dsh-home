@@ -25,7 +25,7 @@ description: 开发和优化 MCP 工具组合编排，维护原生流程资产�
 | 查看编排代码 | 当前发布或已保存草稿 | `compositionSource` 读取所选流程、节点组件及业务依赖。用发布 ID 核对当前发布 |
 | 查看已有运行 | `compositionRun {run_id}` | 必要时 `compositionArtifact {run_id,artifactId}`；报告实际阶段、业务校验、保存状态，不重新发现连接 |
 | 仅做 dry | `compositionGet` 的 revision 和 ID | `dryRunComposition {revision,compositionId,version,input}`；version 取 draft 或 published，检查不产生上游请求 |
-| 编辑组合 | 已有组合用 `compositionDefinition` 取目标版本配置和 revision；新建用 `compositionRevision` | 用 `saveCompositionDraft` 保存，按回执 ID 回读修改的字段，再 dry |
+| 编辑组合 | 已有草稿用 `compositionDefinition` 取配置和 revision。修改当前发布前，核对已发布父编排和在途调用，按任务授权用 `withdrawComposition` 下架并转为草稿。新建用 `compositionRevision` | 用 `saveCompositionDraft` 保存当前草稿，按回执 ID 回读修改的字段，再 dry |
 | 发布 | 所选草稿、当前 revision 与 dry 结果 | `publishComposition` 使用同一选择且 version 为 draft。发布完成后回读当前版本 |
 | 实际调用 | 已发布工具与实际输入 | `callPublishedComposition {toolName,input}` 执行当前发布。执行后按 Run ID 回读步骤与业务结果 |
 | 未发布草稿的智能体验收 | 实际联调实例、当前 revision 与草稿 dry 结果 | `bindCompositionDrafts {revision,instanceName,compositionIds}` 登记当前草稿摘要和实例来源。该实例通过专用分组发现并调用当前草稿。源码、连接或实例来源变化后重新绑定。空数组解除绑定 |
