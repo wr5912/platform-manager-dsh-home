@@ -50,7 +50,7 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 用例和资产工具的 `experiment_id` 字段承载同一 business 选择器。目录、二进制或截断内容不能用空文件冒充；校验失败按原错误修正，已有 Harness 不转用原生写入绕过当前编辑合同。回执未知先查询，摘要冲突重读；不能完整处理时说明具体缺口。
 
-托管 Web 实例需要切换已保留的发布插件时，用 `platform_instances` 的 `preview` 查看 `{name,operation:"reload",plugin_release:"sha256:<安装回执摘要>"}`。获准执行时，用 `run` 提交同一实例和发布摘要，查看 `asset_status.plugin_profile` 是否确认新批次 `active`。回退使用原批次摘要，清除选装用 `none`。停止实例按待激活状态报告，普通重载沿用已登记批次。
+托管 Web 实例需要切换已保留的发布插件时，用 `platform_instances` 的 `preview` 查看 `{name,operation:"reload",plugin_release:"sha256:<安装回执摘要>"}`。获准执行时，用 `run` 提交同一实例和发布摘要，查看 `asset_status.plugin_profile` 是否确认新批次 `active`。候选启动失败并已恢复时，用 `detail` 核对原批次。恢复待确认时先读实例状态和日志。主动回退使用原批次摘要，清除选装用 `none`。停止实例按待激活状态报告，普通重载沿用已登记批次。
 
 ## 业务源码检查
 
