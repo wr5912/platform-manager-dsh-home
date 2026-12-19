@@ -50,6 +50,8 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 用例和资产工具的 `experiment_id` 字段承载同一 business 选择器。目录、二进制或截断内容不能用空文件冒充；校验失败按原错误修正，已有 Harness 不转用原生写入绕过当前编辑合同。回执未知先查询，摘要冲突重读；不能完整处理时说明具体缺口。
 
+托管 Web 实例需要切换已保留的发布插件时，用 `platform_instances` 的 `preview` 查看 `{name,operation:"reload",plugin_release:"sha256:<安装回执摘要>"}`。获准执行时，用 `run` 提交同一实例和发布摘要，查看 `asset_status.plugin_profile` 是否确认新批次 `active`。回退使用原批次摘要，清除选装用 `none`。停止实例按待激活状态报告，普通重载沿用已登记批次。
+
 ## 业务源码检查
 
 确认当前授权目标后，用 `platform_agents` 的 `business/quality {agent_id}` 读取该智能体当前工作树的 `C-REV-01` 回执。先向开发者报告 `agent_total`、涉及规则和主要文件位置。需要某个文件的明细时传相对于 `agents/<id>/` 的 `path`。同一智能体内的重复代码可用任一端的路径查询。带有 `exempt_until` 的发现仍要报告，并说明到期日。续读使用 `next_offset` 和 `source.worktree_sha256`，工作树变化时重新检查。检查器不可用时说明原因。
