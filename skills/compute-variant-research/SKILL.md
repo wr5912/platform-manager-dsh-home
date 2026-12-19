@@ -17,7 +17,7 @@ description: 在相同业务任务下研究 Harness 的质量与资源变化，�
 
 ## 2. 修改与装载
 
-变体独立存放在 business-agents 的 `agents/<agent_id>/variants/<variant_id>/`。每份变体的 `harness.yaml` 在自身资产根，与原生 `dsh/` 并列。父版保持只读，主线和其他变体分别维护。草稿来源是 `business:<agent_id>/variants/<variant_id>`，冻结来源追加 `@<40位Git提交>`，以平台返回的完整值为准。
+变体独立存放在 business-agents 的 `agents/<agent_id>/variants/<variant_id>/`。每份变体的 `harness.yaml` 在自身资产根，与原生 `dsh-home/` 并列。父版保持只读，主线和其他变体分别维护。草稿来源是 `business:<agent_id>/variants/<variant_id>`，冻结来源追加 `@<40位Git提交>`，以平台返回的完整值为准。
 
 1. 用户从智能体详情发起生成后，用 `compute-variants/status` 传原 `request_id`，核对 `parent_source_id`、`working_source_id` 和仓库相对 `source_path`。普通对话中尚未分配生成请求时，先定位和策划，再从智能体详情的「请 AI 策划算力变体」发起生成。结果未知先按原请求查状态。
 2. 只用回执中的 `working_source_id` 作资产选择器。按 `harness-evolution` 使用 `edit/read`、`edit/preview`、`edit/apply`，传变体内相对路径及原文件摘要。移动用 `edits[].move_to`，删除用 `content:null`。将变体需要的运行输入补齐到自身资产根。运行状态、模型权重、训练材料和日志沿现有存储，监督答案不进入业务可读上下文。
@@ -26,6 +26,8 @@ description: 在相同业务任务下研究 Harness 的质量与资源变化，�
 确定步骤与参数绑定优先交代码，模型只承担必要语义判断。保留纠错、关键复核和异常。插件开发按 `dsh-business-plugin-development` 使用公开 SDK 和实际工具合同。按本次授权安排实例、评测及交付，核对实际制品、Preset、插件和 MCP，再通过 `platform_instances` 验证目标实例与新 Session 的实际装载。
 
 低算力代码工作流绑定目标 Preset，新增工具沿现有角色策略登记。工作流提供本地标题时，在目标 Profile 停用 `session-title-llm`，保留原生 `session-title` 服务。用新会话核对工作流装载和实际工具回执。需要跨轮复用时，读取同一会话中同一工作流上次执行的成功回执。
+
+纯代码 Web 变体的 `model_bindings.main` 使用 `harness-code-only/workflow-v1`，`reasoningEffort` 为 `off`。在角色工具矩阵的 `runtime_capabilities.local_model_routes` 登记同一 provider 和 model。独立交付使用单一主路由，无额外角色投影。
 
 ## 3. 按需处理 KEV 数据、训练与服务
 

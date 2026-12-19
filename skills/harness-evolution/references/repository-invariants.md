@@ -5,7 +5,7 @@
 ## 身份与目录
 
 - Agent ID、Skill 名及普通目录使用小写 kebab-case。
-- 业务仓 agents/<id>/harness.yaml 声明唯一当前 Harness，evaluation.md 维护 Case；dsh/workspace、dsh/presets、dsh/managed 保存原生运行资产。
+- `agents/<id>/harness.yaml` 声明当前 Harness，`evaluation.md` 维护用例。原生 DSH HOME 位于 `dsh-home/`，启用的 Preset、Plugin 和 Patch 由 `profiles/<profile>/harness-bundle/` 装配。`project/` 只保存声明的任务种子。
 - 当前来源为 business:<id>，固定 Git tag/commit 使用 @ 引用且只读；已保存 dirty 工作树可以使用，实际内容由 Run 与实例回执记录，不能冒称已固定提交。
 - 数据仓保存来源登记、运行配置与 evolution/runs/run-<UUIDv4>/，不另建当前 Candidate、versions 或重复 Baseline 树。
 - 新 Agent 用原生文件工具在授权业务仓创建完整资产，登记 manifest.yaml；存在 release-manifest.yaml 时同步 active_agent_ids。已有 Harness 通过当前编辑、构建、评测和实例合同维护。

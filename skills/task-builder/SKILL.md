@@ -11,7 +11,7 @@ description: 根据用户任务复用能力，在业务仓装配原生 DSH Harne
 
 固定目标为 `business:<id>` 当前工作树或只读 Git tag/commit，reference_sources 只作复用来源，不改变写入目标。用 `business/detail`、`business/read` 核对实际文件、模型、工具与必要来源；需要发现其他业务能力时只读取相关 `business/list` 与 MCP 目录，不遍历全部历史。
 
-新 Agent 按 `agent-maintenance` 通过原生文件工具在授权业务仓创建 harness.yaml、evaluation.md 与 dsh 原生资产，并同步 manifest.yaml；先执行该仓统一环境下的 check_agents，再通过现有平台工具构建和验证。已有 Harness 使用 edit/read、edit/preview、edit/apply；固定来源只读，不能直接修改。改变业务行为按 harness-evolution 核对原能力与比较依据，不强制创建版本副本或 Git 提交。
+新 Agent 按 `agent-maintenance` 通过原生文件工具在授权业务仓创建 `harness.yaml`、`evaluation.md` 与 `dsh-home/` 原生资产，并同步 manifest.yaml；先执行该仓统一环境下的 check_agents，再通过现有平台工具构建和验证。已有 Harness 使用 edit/read、edit/preview、edit/apply；固定来源只读，不能直接修改。改变业务行为按 harness-evolution 核对原能力与比较依据，不强制创建版本副本或 Git 提交。
 
 插件开发按需读取 dsh-business-plugin-development；MCP 接入按 mcp-composition。用真实输入、必须调用的工具、完整业务范围与可核对产物定义成功，不用身份测试代替业务任务或靠缩小范围通过。
 
