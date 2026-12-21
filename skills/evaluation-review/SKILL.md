@@ -17,6 +17,8 @@ description: 从评测反馈提炼验收用例，或设计、改写、审查、�
 
 需要汇总已选 Run 或反馈的证据时，用 `platform_agents evidence/export` 导出授权范围。先用 `runs/files` 确定要分析的封存文件，再读取导出清单，按 Run、Case 和消息 ID 引用证据。通过原生脚本处理任务暂存中的脱敏副本，把可复算脚本和报告放入回执的 `output_directory`。
 
+跨页研究时，保持 `runs`、`feedback_ids` 和 `page.limit` 一致。从 `page.offset` 为 0 开始，使用上一页的 `next_offset` 和首页的 `snapshot_sha256` 续读。逐页核对文件摘要、快照摘要和条数，直到读完同一快照再汇总。遇到缺失原件或摘要变化时说明影响范围，重新导出后再继续。
+
 普通改写保留合规 ID、fast、真实输入及有效业务要求。用户明确授权精简或重选快速集时，可以合并、删除和调整档位，先核对独有要求及直接引用；历史 Run 保持冻结。改号另按[编号合同](references/platform-adapter.md#用例编号与授权改号)，不把删减后的空号回填或重新编号。
 
 ## 从评测反馈提炼用例
