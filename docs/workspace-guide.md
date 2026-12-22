@@ -4,13 +4,13 @@
 
 ## 默认业务工作区
 
-平台登记 `manager-workspace/` 作为唯一原生工作区，新建管理会话从该目录开始。开发者共用其中的 `business-agents/` 和获准接入的 `dsh-business-plugins/` 实体工作树及 Git 索引。提交按发起开发者设置本次操作的 Git 用户名。会话、凭据、任务临时文件和测试实例按各自归属授权。
+平台登记 `manager-workspace/` 作为唯一原生工作区，新建管理会话从该目录开始。获授权的开发者共用 `business-agents/` 和获准接入的 `dsh-business-plugins/` 实体工作树、Git 索引和工作区 `.tmp/` 中的文件。提交按发起开发者设置本次操作的 Git 用户名。原生会话和附件按会话归属授权，平台凭据和测试实例按各自归属授权。
 
 分离布局中的 `harness-engineering-platform-data/` 位于集成工作区根，由宿主维护。数据仓的 `config/assistant-workspace.json` 声明管理工作区及允许的业务范围，`config/repositories.json` 登记业务仓位置。使用平台授权入口查阅或维护数据及 MCP 登记。旧会话可按归属查阅，续作使用当前授权工作区和仓库。
 
 拉取 business-agents 时，真实业务网络地址属于 `172.16.x.x` 则优先使用 GitLab，其他环境优先使用 GitHub；首选源不可达再尝试另一端，仍按固定提交核对来源。传输地址不改变既有登记、研究记录或会话中的来源身份，也不以远端名称 `origin` 判断唯一来源。
 
-`harness-engineering-platform` 提供平台工具与运行时，`platform-manager-dsh-home` 提供管理身份、Skill 和 Profile。工作区绑定确定会话的初始目录和目标仓库。文件读取范围由 DSH 原生文件后端和宿主挂载决定。
+`harness-engineering-platform` 提供平台工具与运行时，`platform-manager-dsh-home` 提供管理身份、Skill 和 Profile。工作区绑定确定会话的初始目录和目标仓库。浏览器文件预览、终端和助手工具都使用同一个管理工作区访问范围。
 
 | 位置 | 内容 |
 | --- | --- |
@@ -53,7 +53,7 @@
 
 ## 任务文件
 
-只在任务需要写临时文件或提供下载时开目录。先从 `context` 核对 `program_root` 和 `business_workspace.manager_workspace_root`，用原生 `bash` 执行公开 CLI。以下 `PROGRAM_ROOT` 和 `TASK_ID` 来自实际回执。
+助手和终端从进程的 `TMPDIR` 取得本次分配的 `tmp/`，同级 `out/` 用于下载交付。运维在宿主打开、检查或结清任务目录时使用以下 CLI，`PROGRAM_ROOT` 和 `TASK_ID` 取自平台配置及实际回执。
 
 ```bash
 "$PROGRAM_ROOT/packages/tooling/hep-deploy/platform-support/hep" data task-files open --json
