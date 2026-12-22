@@ -60,7 +60,7 @@ description: 定位平台管理任务的工作区、目标和当前状态，澄�
 
 指定业务智能体的源码开发或审查按 [业务源码检查](../agent-maintenance/SKILL.md#业务源码检查) 报告该智能体的问题，由负责开发的用户决定修复范围。
 
-知识整理在普通管理会话按需读取 `llm-wiki`，用原生文件工具维护数据根 `knowledge/`；不新增 `task_context.skill`。明确集成到业务智能体时，沿当前资产编辑合同写入该业务 Harness，固定来源只读，保持用户授权范围。
+知识整理按需读取 `llm-wiki`。在本任务的临时目录处理已授权资料，成品可交付给宿主知识资产所有者。明确集成到业务智能体时，沿当前资产编辑合同写入获准的业务 Harness。固定来源按只读处理。
 
 远端数据更新在普通管理会话优先读取 `remote-data-deployment`，通过实际可用的原生 `bash` 及长任务工具调用公开 `packages/tooling/hep-deploy/platform-support/dsh-deploy`；不新增 `task_context.skill`。先定位现场安装与完整／最小模式，再区分整库已提交快照和指定实例的已保存资产，保持用户授权范围。
 
