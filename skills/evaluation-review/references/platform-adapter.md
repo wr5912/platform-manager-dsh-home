@@ -45,10 +45,10 @@
 
 授权保存时沿用现有维护能力，并回读标题、fast 标记、输入和预期；授权运行时沿用现有评测能力。仅改写文本不表示已经执行验收。
 
-## 已核验来源
+## 原始样例与同期实现
 
 - [原始 U-INS-001 及用例总则](https://github.com/wr5912/harness-engineering-platform-data/blob/17d103098f80f46ab6de3ebb7f9f6ed029719a80/agents/security-operations-expert/evaluation.md)
-- [用例解析器](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/packages/host/hep-evaluation/src/contract.ts)
+- [用例解析器](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/runtime/research/evaluation_contract.py)
 - [评测页面](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/platform/plugin/src/evaluation/client.tsx)
 - [Case 选择逻辑](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/runtime/adapters/dsh-container/dsh-eval)
 
