@@ -4,15 +4,13 @@
 
 ## 入口与凭据
 
-从系统工作区上下文取 `program_root`、`asset_root`。先核对当前程序版本是否提供 CLI 及其 `--help`；以下入口仅在实际可用且获授权时使用，不可用则停止依赖步骤。SSH CLI 位于程序根的 `packages/host/hep-compute-variants/contracts/training-ssh.ts`，可用 Node 24 直接运行。用原生 `bash` 调用它；长期命令设置 `run_in_background:true`，保存真实 `jobId`，用 `job_output/job_list` 收集状态和输出。
+通过授权上下文核对程序根。涉及宿主数据目录的命令仅交由具有相应访问权限的执行环境办理，助手不直接读写数据仓。先核对当前程序版本是否提供 CLI 及其 `--help`；以下入口仅在实际可用且获授权时使用，不可用则停止依赖步骤。SSH CLI 位于程序根的 `packages/host/hep-compute-variants/contracts/training-ssh.ts`，可用 Node 24 直接运行。用原生 `bash` 调用它；长期命令设置 `run_in_background:true`，保存真实 `jobId`，用 `job_output/job_list` 收集状态和输出。
 
-连接读取数据根 `config/compute-training-servers.json` 中已登记的真实 `server_id`；没有连接先完成实际登记，不从示例拼ID。密码引用 `ref:training-server/<slug>` 对应数据根 `.hep/state/credentials/training-servers/<slug>.json`。专用文件由授权的凭据配置过程准备，模型不读取或输出正文。密码文件合同为 `{schema_version:1,kind:"ssh_password",password:真实值}`；SSH key使用 `{schema_version:1,kind:"ssh_key",identity_file:实际绝对路径}`，也可在没有引用时沿用原生SSH agent。CLI内部用 `SSH_ASKPASS` 交付密码，不将密码放入argv、环境值或日志。
-
-CLI不创建服务器、生成密钥或猜测其他 `ref:` 的位置。首次连接按OpenSSH `accept-new` 保存本任务使用的known_hosts；认证失败与SSH banner可达是不同状态。
+通过平台授权入口取得已登记的 `server_id`，按工具合同交给宿主解析凭据引用。模型不读取或输出凭据正文，避免在命令行、环境和日志中写入密码。缺少登记或执行权限时报告具体限制。分别确认地址可达、身份验证和实际任务执行。
 
 ## 命令卡与生命周期
 
-命令卡来自程序仓 `training-plan.mts prepare/commands` 的当前实际输出，保留 `{cwd,argv,env,unset_env,requires?}`。先满足 `requires`，不改写计划器参数来跳过编码或数据核对。显式提供 `UV_PROJECT_ENVIRONMENT` 时，全部阶段的命令卡使用该目录的 `bin/uv`，执行前在此任务 venv 中安装并验证 uv；未指定时沿用原生 `uv` 解析。SSH工作目录、卡中cwd与远端文件均须在所选服务器的workDir内。
+命令卡来自程序仓 `training-plan.ts prepare/commands` 的当前实际输出，保留 `{cwd,argv,env,unset_env,requires?}`。先满足 `requires`，不改写计划器参数来跳过编码或数据核对。显式提供 `UV_PROJECT_ENVIRONMENT` 时，全部阶段的命令卡使用该目录的 `bin/uv`，执行前在此任务 venv 中安装并验证 uv；未指定时沿用原生 `uv` 解析。SSH工作目录、卡中cwd与远端文件均须在所选服务器的workDir内。
 
 以下 `CLI`、`ROOT`、`SERVER`、`CARD`、`RECEIPT` 均替换为实际绝对路径或已登记ID，不能原样执行占位符：
 
@@ -26,11 +24,11 @@ node --experimental-strip-types CLI cancel --asset-root ROOT --receipt RECEIPT
 
 cancel核对命令身份、PID出生时间、进程组和runner路径，再发送TERM并检查整个所属进程组。`stopping`表示仍有进程存活，不能说已经停完；`job_kill`只处理原生本地Job，不独自证明远端训练已停。CLI不自动重试未知执行，也不自动强杀未核清的进程。远端Linux需有OpenSSH、POSIX shell、setsid、ps、awk、base64与GNU dd。
 
-完整命令输出保留在回执remote目录的 `output.log`；Job输出是有界观察，不能代替日志工件。建议把receipt放在本次任务的本地忽略目录，阶段完成后将不含凭据的来源、命令摘要、实际退出、日志和工件摘要回流对应Experiment的交付资料。后台模型服务还须独立核对真实服务PID、`/v1/models`、模型来源与可用端点；启动命令结束不代表模型已就绪。
+完整命令输出保留在回执remote目录的 `output.log`；Job输出是有界观察，不能代替日志工件。作业回执由宿主按工具合同保存，交付时只引用脱敏来源、实际退出状态、日志和工件摘要。后台模型服务还须独立核对真实服务PID、`/v1/models`、模型来源与可用端点；启动命令结束不代表模型已就绪。
 
 ## KEV 训练提供方
 
-正式的 KEV LoRA 训练使用程序仓 `packages/host/hep-compute-variants/contracts/training-provider.ts`。从平台 context 取实际工具路径和数据根，沿用原请求编号。提供方调用程序仓的 `training-plan.mts commands`，核对编码报告、真实服务器、代码、分区、模型缓存、CUDA、空闲显存及输出目录。准备与提交分别检查服务器状态。按已确认的训练预算填写显存下限和运行秒数上限。
+正式的 KEV LoRA 训练使用程序仓 `packages/host/hep-compute-variants/contracts/training-provider.ts`。宿主按业务授权解析实际工具路径和数据根，沿用原请求编号。提供方调用程序仓的 `training-plan.ts commands`，核对编码报告、真实服务器、代码、分区、模型缓存、CUDA、空闲显存及输出目录。准备与提交分别检查服务器状态。按已确认的训练预算填写显存下限和运行秒数上限。
 
 ```text
 node PROVIDER prepare --asset-root ROOT --request-id REQUEST --server-id SERVER --plan PLAN --encoding-report REPORT --min-vram-mib MIB --max-seconds SECONDS
@@ -68,7 +66,7 @@ node --experimental-strip-types CLI forward --asset-root ROOT --server-id SERVER
 
 训练前先在当前 `local_state_root` 的任务目录保存共用的 NLU、state、questions 与 replay 源码，再运行采集与回放。目录和文件身份写入该任务已有的 `handoff.json`，清单记录逐文件字节数、SHA-256、三个 constructor 摘要及 `replay_source_sha256`。已冻结的阶段交付设为只读；后续任务从该数据路径恢复，最终将同一版本的运行源码按当前资产合同写回所属业务 Harness，业务仓作为唯一可编辑来源。源码或构造口径改变时保存新版本，并重新执行受影响的回放、编码和训练。
 
-普通管理会话可用程序根 `packages/host/hep-evaluation/contracts/platform-replay-input.ts` 批量保存实际平台 HTTP 回执，不手工复制工具输出。`URL` 必须匹配当前数据根登记的平台基址，`CONFIG` 是已核对模型和构造器身份的回放配置文件，`OUT` 为新目录：
+获授权的宿主执行环境可用程序根 `packages/host/hep-evaluation/contracts/platform-replay-input.ts` 批量保存实际平台 HTTP 回执，不手工复制工具输出。`URL` 必须匹配当前数据根登记的平台基址，`CONFIG` 是已核对模型和构造器身份的回放配置文件，`OUT` 为新目录：
 
 ```text
 node --experimental-strip-types PROGRAM_ROOT/packages/host/hep-evaluation/contracts/platform-replay-input.ts collect --url URL --asset-root ROOT --dataset-id DATASET_ID --record-id RECORD_ID --replay-config CONFIG --out OUT

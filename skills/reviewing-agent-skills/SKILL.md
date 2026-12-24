@@ -3,7 +3,7 @@ name: reviewing-agent-skills
 description: >-
   审查管理助手及业务 Harness 的运行 Skill，核对规范、内容、任务覆盖、路由、
   主与子智能体分工及工具调用流程。用于已有运行技能的审查、精简、合并或拆分；
-  不用于平台程序研发技能或工作区共享投影治理，不默认修改被审查资产。
+  不用于平台程序研发技能或工作区研发 Skill 治理，不默认修改被审查资产。
 compatibility: The optional offline inspector uses Node.js 24.9+ and the package's locked YAML dependency. The opt-in business Harness MCP naming audit uses the trusted business repository's Node.js checker.
 metadata:
   version: "1.2.1"
@@ -12,6 +12,8 @@ metadata:
 # Reviewing Agent Skills
 
 ## 目标与边界
+
+审查单个 Skill 时先核对其读者、触发、任务输入和不可缺少的方法。删掉能从工具 Schema 或测试直接取得的重复实现说明前，检查实际发现、引用和打包。涉及整个业务智能体时，按需通过 `platform_agents` 的 `research/read-reference {topic:"agent-review"}` 核对工程原则。
 
 本入口维护管理助手与业务运行 Skill 的审查方法；平台程序研发 Skill 使用工作区的 `hep-code-review`，共享开发投影治理使用工作区 `hep-skill-governance`。
 
@@ -32,7 +34,7 @@ metadata:
    业务技能涉及用户交互时，按[用例场景覆盖检查](../evaluation-review/SKILL.md#先审整套再写单条)核对关联 evaluation.md：是否遗漏用户尚不知道对象、先咨询发现再继续任务的入口及跨域承接。该问题适用于各业务域；输入完整时保留直接办理路径，不强制补走咨询流程。
 
 5. **审查架构与组合。** 对执行主体与 Skill 配置、集合数量与路由、流程复杂性与合并/拆分三项分别判断适用性；涉及任一项时执行 [架构专项](references/architecture-review.md)。核对主/子智能体实际可见的 Skill 与工具，区分资产数、可见入口和实际加载量；将资料引用、Skill 加载、工具执行与子智能体委派分开取证。检查任务覆盖、交接与汇总责任、状态所有权、失败恢复和停止条件。根据证据选择保留、简化、合并、拆参考、拆 Skill、委派或下沉；缺集合/配置/轨迹时保留未验证项。
-6. **核对 MCP / 工具合同。** 按 [MCP 边界](references/mcp-boundaries.md) 核对本次任务涉及的命名、目录与 schema。明确纳入业务 Harness 的 MCP 命名、接线耦合或解耦验收时，使用 `--check-mcp`，或在受信业务仓根对同一目标执行 `node tools/check-harness-mcp.mts --agent <agent-id>`。记录待审来源、范围与退出状态，分组名越界时阻断，分别记录服务登记 ID、工具命名空间和工具 ID 警告。普通业务 Harness 审查的命名专项记为 `NOT_RUN`。
+6. **核对 MCP / 工具合同。** 按 [MCP 边界](references/mcp-boundaries.md) 核对本次任务涉及的命名、目录与 schema。明确纳入业务 Harness 的 MCP 命名、接线耦合或解耦验收时，仅对提供配套检查器的受信业务仓使用 `--check-mcp`。缺少检查器时将专项记为 `BLOCKED`，另行核对实际目录与调用证据。记录待审来源、范围与退出状态，分组名越界时阻断，分别记录服务登记 ID、工具命名空间和工具 ID 警告。普通业务 Harness 审查的命名专项记为 `NOT_RUN`。
 7. **验证代表性行为。** 从 [对抗案例](references/adversarial-cases.md) 选择能区分真缺陷与误报的案例；除相关格式/正文案例，架构变更须覆盖相关路由、委派、交接或恢复情形。遵循 [评估指南](references/evaluation-guide.md)，未执行的用例标为 `NOT_RUN`，检查器自测不计作目标 Skill 的执行验收。
 8. **交付完整覆盖记录。** 使用 [报告模板](assets/review-report-template.md)。每个目标分别记录官方格式、参考实现、运行时、内容、工整性与行为验证状态，另记录三项架构专项的适用性、证据与裁决。可突出最重要的 3–5 个问题，但所有发现的硬性不符合项和未验证项必须保留，不以摘要数量限制省略。
 

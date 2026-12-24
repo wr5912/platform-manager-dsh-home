@@ -30,7 +30,7 @@
 
 ## 离线静态检查
 
-审查范围明确纳入业务 Harness 的 MCP 命名专项时，按[审查流程](SKILL.md#必须执行的审查流程)取得检查结果。离线检查器使用 Node.js 24.9+ 和本包锁定的 `yaml@2.9.1`。命名专项使用受信业务仓的 `tools/check-harness-mcp.mts`。检查器只读目标，依赖须由工作区或打包机从已有 pnpm 缓存准备。
+审查范围明确纳入业务 Harness 的 MCP 命名专项时，按[审查流程](SKILL.md#必须执行的审查流程)取得检查结果。离线检查器使用 Node.js 24.9+ 和本包锁定的 `yaml@2.9.1`。命名专项只适用于提供 `tools/check-harness-mcp.mts` 的受信业务仓，缺少时按 `BLOCKED` 报告。检查器只读目标，依赖须由工作区或打包机从已有 pnpm 缓存准备。
 
 ```bash
 <workspace>/tools/with-env.sh pnpm --dir <skill_dir>/scripts install --offline --frozen-lockfile --prod --ignore-scripts

@@ -1,6 +1,6 @@
 # Harness 用例格式
 
-格式由平台[评测解析器](https://github.com/wr5912/harness-engineering-platform/blob/main/runtime/research/evaluation_contract.py)读取；编号及改号操作按办理时核对的平台合同执行。
+格式由平台[评测解析器](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-evaluation/src/contract.ts)读取；编号及改号操作按办理时核对的平台合同执行。
 
 ## 四部分结构
 
@@ -48,7 +48,7 @@
 ## 已核验来源
 
 - [原始 U-INS-001 及用例总则](https://github.com/wr5912/harness-engineering-platform-data/blob/17d103098f80f46ab6de3ebb7f9f6ed029719a80/agents/security-operations-expert/evaluation.md)
-- [用例解析器](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/runtime/research/evaluation_contract.py)
+- [用例解析器](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/packages/host/hep-evaluation/src/contract.ts)
 - [评测页面](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/platform/plugin/src/evaluation/client.tsx)
 - [Case 选择逻辑](https://github.com/wr5912/harness-engineering-platform/blob/dd43b3d82250fddce2f89469df2e8ff1f349868b/runtime/adapters/dsh-container/dsh-eval)
 

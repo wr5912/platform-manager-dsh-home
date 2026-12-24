@@ -6,9 +6,9 @@
 
 | 当前材料 | 处理入口 | 不应混淆的地方 |
 |---|---|---|
-| 原始 DSH v4 轨迹 | 先用 `node audit-trace.mts` 审计，再执行 `node trace-samples.mts` 的 discover 和 extract，再执行 `node dataset-compile.mts` 的 annotate 和 compile。使用 `node split-dataset.mts` 切分，使用 `node audit-dataset.mts` 审计实际分区。 | IR 是可追溯的抽取记录，尚未复核的标签不能直接训练。 |
-| 平台已复核、已分用途的 v2 导出回执 | `node platform-export.mts` | 保存平台实际返回的合格导出回执。 |
-| 既有 `state/questions/_meta` JSONL，例如旧路由数据 | `legacy-native.mts`：inspect → 复核 → build → audit | 保留原来源，不补造 DSH Session、决策序号或平台回执。 |
+| 原始 DSH v4 轨迹 | 先用 `node audit-trace.ts` 审计，再执行 `node trace-samples.ts` 的 discover 和 extract，再执行 `node dataset-compile.ts` 的 annotate 和 compile。使用 `node split-dataset.ts` 切分，使用 `node audit-dataset.ts` 审计实际分区。 | IR 是可追溯的抽取记录，尚未复核的标签不能直接训练。 |
+| 平台已复核、已分用途的 v2 导出回执 | `node platform-export.ts` | 保存平台实际返回的合格导出回执。 |
+| 既有 `state/questions/_meta` JSONL，例如旧路由数据 | `legacy-native.ts`：inspect → 复核 → build → audit | 保留原来源，不补造 DSH Session、决策序号或平台回执。 |
 
 数据集名称里的 v2.1 是数据版本；平台 `schema_version=2` 是接口版本；`kev-decision-ir/v1` 是离线抽取协议。三者没有自动升级关系。不要把同一数据另存文件或改版本名，称为已经整改。
 

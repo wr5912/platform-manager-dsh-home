@@ -25,6 +25,6 @@ description: "对 Kev 数据和训练交接做对抗审查，核对输入泄漏�
 
 读取本技能 `references/audit.md`。交付明确状态：结构检查通过、编码待验、训练未运行、任务效果未验证等；不要给一个没有覆盖依据的“可上线”结论。
 
-公开依赖：[kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md)。`<kev_data>` 为 program_root 下 packages/host/hep-compute-variants/contracts。输入未准备好时，通过 [数据准备公开入口](https://github.com/wr5912/platform-manager-dsh-home/blob/main/skills/kev-trace-pipeline/SKILL.md#数据准备与审计交接) 交接原始材料、当前阶段与缺口，消费实际回执后继续，不读取兄弟技能私有资料。
+公开依赖：[kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-compute-variants/docs/kev-data.md)。`<kev_data>` 为 program_root 下 packages/host/hep-compute-variants/contracts。输入未准备好时，通过 [数据准备公开入口](../kev-trace-pipeline/SKILL.md#数据准备与审计交接) 交接原始材料、当前阶段与缺口，消费实际回执后继续，不读取兄弟技能私有资料。
 
 若输入是外部既有 Kev JSONL，先用上述公开工具检查原生格式、分组和复核缺口；不要因缺少本套 IR 审计字段就称其不兼容 Kev。报告先写会影响使用的结论，再用“问题、依据、影响、处理方法”表格呈现需要修改的事项。区分确定错误与待复核疑点，完整字段、错误码和哈希留在必要的定位明细中。

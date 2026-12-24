@@ -1,6 +1,6 @@
 # Harness 质量与资源研究
 
-研究相同业务任务能否以更少资源保持约定效果。变体在业务仓 `agents/<agent_id>/variants/<variant_id>/` 保存独立的 `harness.yaml` 和原生 `dsh/`。生成从固定父版开始，核验后自动登记为固定版本。路径核对、草稿编辑和登记步骤由 `compute-variant-research` Skill 维护。
+研究相同业务任务能否以更少资源保持约定效果。变体在业务仓 `agents/<agent_id>/variants/<variant_id>/` 保存独立的 `harness.yaml` 和原生 `dsh-home/`。生成从固定父版开始，核验后自动登记为固定版本。路径核对、草稿编辑和登记步骤由 `compute-variant-research` Skill 维护。
 
 ## 从实际成本出发
 

@@ -5,7 +5,7 @@ description: "部署或运维已有 Kev checkpoint：获取 TypeSafe/System One 
 
 # KEV 服务部署与运维
 
-先固定本次 checkpoint 或已有服务、用户所选环境和动作范围。固定算力 plan_only 或 Run 抽样专项继续其指定技能；没有实际执行工具时交付可用步骤和缺口，不猜平台部署接口。已有 checkpoint 可直接部署，不要求 Agent/Experiment、四分区数据或新训练；只有接入 Harness 变体时才核对相应平台目标。
+先固定本次 checkpoint 或已有服务、用户所选环境和动作范围。固定算力 plan_only 或 Run 抽样专项继续其指定技能；没有实际执行工具时交付可用步骤和缺口，不猜平台部署接口。已有 checkpoint 可直接部署，无需创建业务智能体、准备四分区数据或重新训练；只有接入 Harness 变体时才核对相应平台目标。
 
 ## 选择当前路径
 

@@ -26,7 +26,7 @@ description: "准备或继续 KEV 微调、编码检查、校准、评估与模�
 
 沿用决策合同中的目标 Skill 版本、source_refs 和 evaluation_slices；核对固定版本的渐进可见性和规范分支实际覆盖。训练与服务使用同一版本的状态和候选构造器，只投影当时可见内容。缺少规范覆盖或历史版本时列明范围；更换 Skill 后核对受影响职责，不沿用旧版本通过结论。
 
-1. 未准备好的输入交给 [数据准备公开入口](https://github.com/wr5912/platform-manager-dsh-home/blob/main/skills/kev-trace-pipeline/SKILL.md#数据准备与审计交接)；接收平台 v2 转换回执、已复核 IR 或原生 KEV 四分区及其分组审计，不读取对方私有资料。三种 dataset.kind 分别为 platform-v2、trace-ir、legacy-native。保留四份实际非空文件，不再运行官方 convert_data.py 或 split_data.py。
+1. 未准备好的输入交给 [数据准备公开入口](../kev-trace-pipeline/SKILL.md#数据准备与审计交接)；接收平台 v2 转换回执、已复核 IR 或原生 KEV 四分区及其分组审计，不读取对方私有资料。三种 dataset.kind 分别为 platform-v2、trace-ir、legacy-native。保留四份实际非空文件，不再运行官方 convert_data.py 或 split_data.py。
 2. 用真实 agent 与固定业务 Git ref 绑定目标；请求沿用的 parent_experiment_id 字段填写实际 business 来源选择器。轨迹和平台数据填写真实 source_run_ids；旧表格或既有 JSONL 确实没有 Run 时，legacy-native 允许空数组，来源留在导入材料中，不能补造 Run。界面的 `provider/model` 是运行路由；从实际可训练 checkpoint 的固定版本读取训练元数据，不直接将该路由拼成权重地址。
 3. 从固定 checkpoint 获取 training_config.json，记录来源与 SHA-256。准备 `assets/training-request.example.json` 所列字段；示例占位值不能直接提交。`init_from` 保留固定 Hub 来源身份；需要从已下载目录执行时，按 [训练交接合同](references/training-run.md#请求合同) 提供可选 `checkpoint.local_snapshot`，以固定仓库元数据及摘要绑定实际目录，不手改 argv。路径指向执行训练的同一环境；路径或内容改变后重新准备计划并做编码检查。
 4. 当前脚本支持原生 KEV LoRA 的 `cuda-bf16-lora`（默认）和 `cuda-fp32-lora` 两种 recipe。无原生 BF16 的 CUDA GPU 可显式选择 FP32；实际显存和训练可行性仍需核对。全量权重、其他后端、提高上下文预算或混入公共 replay 属于独立 recipe，需要实际验证，不能临场改参数绕过检查。 既有 `training.dtype=bf16/fp32` 请求继续兼容并映射到同精度配方；同时指定 recipe 时两者必须一致。
@@ -73,4 +73,4 @@ description: "准备或继续 KEV 微调、编码检查、校准、评估与模�
 
 ## 公开研究工具依赖
 
-离线方案和编码回执使用 [kev-data 公开合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md) 的数据复核、原生输入身份与中文报告函数。HARNESS_PROGRAM_ROOT 必须来自平台 context 的 program_root；数据和训练技能均不导入彼此私有脚本。缺失工具时停止准备，不跳过数据复核。部署由 kev-deploy 的公开入口独立负责，训练准备不再要求安装该技能的私有上游包。
+离线方案和编码回执使用 [kev-data 公开合同](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-compute-variants/docs/kev-data.md) 的数据复核、原生输入身份与中文报告函数。HARNESS_PROGRAM_ROOT 必须来自平台 context 的 program_root；数据和训练技能均不导入彼此私有脚本。缺失工具时停止准备，不跳过数据复核。部署由 kev-deploy 的公开入口独立负责，训练准备不再要求安装该技能的私有上游包。

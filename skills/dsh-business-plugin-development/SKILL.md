@@ -11,7 +11,7 @@ description: 为指定业务智能体设计、开发、适配、修复或审查 
 
 读取 `business/detail`，确认业务 Agent、当前 Harness、预期能力、代表输入与结果。修改使用授权的 `business:<id>` 当前工作树；固定 Git tag/commit 只读，作为完整来源与比较依据。语义变更按 `harness-evolution` 核对原能力与回归，设计或审查任务保持只读。
 
-开发或审查当前工作树的插件源码时，按 [业务源码检查](../agent-maintenance/SKILL.md#业务源码检查) 报告所选智能体的问题。完成源码改动后复查同一目标。
+设计和审查按需调用 `platform_agents` 的 `research/read-reference {topic:"agent-review"}` 核对原生能力、装配与隔离。开发或审查当前工作树的插件源码时，按 [业务源码检查](../agent-maintenance/SKILL.md#业务源码检查) 报告所选智能体的问题。完成源码改动后复查同一目标。
 
 实施前核对目标环境实际可用的编辑、构建/检查、安装/重载和验证入口，说明本次能完成的范围。缺少某个入口只暂停依赖它的步骤，继续可完成且已获授权的设计或资产工作；本技能和离线参考不新增执行能力，不授权任意 shell、依赖安装或程序内部实现。
 
@@ -25,7 +25,7 @@ description: 为指定业务智能体设计、开发、适配、修复或审查 
 
 ## 2. 读取对应的官方 Skill
 
-从受信任的 `program_root` 读取 `packages/runtime/hep-business-runtime/adapter/source.lock.json`，再核对目标实际运行来源。前者是平台运行时版本声明，后者说明执行环境；不把本技能的上游固定提交当成所有实例的当前版本。
+从授权回执核对实际运行来源。平台维护者可用程序仓 `packages/runtime/hep-business-runtime/adapter/source.lock.json` 核对版本声明。上游快照只说明对应版本，无法确认目标时标明限制。
 
 优先使用目标安装中已核实来源和版本的官方 Skill。不可直接加载时，读取下表中的完整原文；先比对 [UPSTREAM.json](references/.upstream/UPSTREAM.json) 的固定提交与目标版本。副本是离线参考，不自动提供同名工具或运行能力。版本不匹配时先取得匹配资料并核对差异；取不到就说明受影响步骤，不凭记忆编造 API 或修改官方要求来迁就环境。
 
@@ -51,7 +51,7 @@ description: 为指定业务智能体设计、开发、适配、修复或审查 
 
 沿用官方安装入口和原生访问策略；原生权限或构建脚本仍待批准时遵循真实回执，既有授权范围内继续办理，不增加另一套平台审批。
 
-数据根 `workspace.json` 的 `extensions` 用于工作区扩展，不能自动作为业务 Agent 的安装目的地。需要复用时保留固定来源和实际引用，不复制整个 Runtime HOME、Session 或缓存。目标业务 MCP 配置继续遵循平台连接合同；官方模板的示例配置不能未经核对直接当作目标运行参数。
+安装和验证仅指向实际授权的业务 Profile。需要复用时保留固定来源和实际引用，不复制整个 Runtime HOME、Session 或缓存。目标业务 MCP 配置继续遵循平台连接合同；官方模板的示例配置不能未经核对直接当作目标运行参数。
 
 ## 4. 验证与交付
 

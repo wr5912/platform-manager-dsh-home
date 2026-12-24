@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -36,7 +37,7 @@ const publicContracts = loadPublicContracts()
 test('管理方法示例只调用现行公开动作，并保留完整入口覆盖', () => {
   const methods = ['AGENTS.md', 'README.md', ...globSync('skills/**/*.md', {
     cwd: home, exclude: ['**/.upstream/**', '**/runs/**', '**/node_modules/**'],
-  }), ...globSync('docs/harness-research/*.md', { cwd: home })]
+  }), ...globSync('docs/**/*.md', { cwd: home })]
   const checked = new Set(), unavailable = []
   for (const path of methods) {
     for (const [, action] of readFileSync(join(home, path), 'utf8').matchAll(actions)) {
@@ -79,22 +80,30 @@ function releaseRegistration(ids) {
 }
 
 function createBusinessFixture(root) {
+  const contract = 'contract/asset-contract.v3.schema.json'
+  write(root, contract, readFileSync(join(business, contract), 'utf8'))
   const agent = join(root, 'agents/method-fixture')
-  write(agent, 'harness.yaml', `schema_version: "1.0"
+  write(agent, 'harness.yaml', `schema_version: "3.0"
 agent:
   id: method-fixture
 loadable_assets:
-  workspace: dsh/workspace
-  preset_root: dsh/presets
-  managed_root: dsh/managed
+  home: dsh-home
+  profile: web
   preset_id: method-fixture
-  preset_file: method-fixture/agent.cordis.yml
-  profile_patch: dsh/managed/main.patch.yml
 credential_environment_keys: []
 `)
-  write(agent, 'dsh/workspace/AGENTS.md', '# 固定业务角色\n')
-  write(agent, 'dsh/presets/method-fixture/agent.cordis.yml', '[]\n')
-  write(agent, 'dsh/managed/main.patch.yml', '[]\n')
+  const profile = join(agent, 'dsh-home/profiles/web')
+  const bundle = join(profile, 'harness-bundle')
+  const name = 'method-fixture-harness'
+  write(agent, 'dsh-home/AGENTS.md', '# 固定业务角色\n')
+  write(profile, 'package.json', JSON.stringify({
+    dependencies: { [name]: 'link:./harness-bundle' },
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', name] } },
+  }))
+  write(profile, 'cordis.patch.yml', '[]\n')
+  write(bundle, 'package.json', JSON.stringify({ name, dsh: { bundle: { patch: './cordis.patch.yml' } } }))
+  write(bundle, 'cordis.patch.yml', "- name: '@deepseek-ai/dsh-agent-preset'\n  config: {id: method-fixture}\n")
+  write(bundle, 'presets/method-fixture/agent.cordis.yml', '[]\n')
   write(agent, 'evaluation.md', '# 业务用例\n\n#### U-READ-001 固定资料查询\n\n**用户输入**\n\n> 读取固定示例\n\n**预期**\n\n依据实际资料回答。\n')
   write(root, 'manifest.yaml', `schema_version: 1
 agents:
@@ -145,6 +154,27 @@ function temporaryFixture(t) {
   return { root, data, fixture }
 }
 
+test('管理助手从授权主题按需读取业务智能体工程审查原则', t => {
+  const { root, data, fixture } = temporaryFixture(t)
+  const env = fixtureEnvironment(root, data, fixture)
+  const topic = 'agent-review'
+  const path = 'docs/harness-research/agent-review.md'
+  const content = readFileSync(join(home, path), 'utf8')
+  write(env.HARNESS_MANAGER_DSH_HOME, path, content)
+  write(data, 'workspace.json', '{"schemaVersion":1,"id":"workspace-method-fixture"}')
+  const result = agentAction(data, env, 'research/read-reference', { topic })
+  assert.equal(result.topic, topic)
+  assert.equal(result.path, path)
+  assert.equal(result.sha256, createHash('sha256').update(content).digest('hex'))
+  assert.deepEqual([...result.content.matchAll(/^### P(\d\d) /gm)].map(match => Number(match[1])),
+    Array.from({ length: 12 }, (_, index) => index + 1))
+  assert.match(result.content, /文档必要性与退役/)
+  for (const skill of ['workspace-management', 'agent-maintenance', 'dsh-business-plugin-development']) {
+    assert.match(readFileSync(join(home, 'skills', skill, 'SKILL.md'), 'utf8'),
+      /research\/read-reference \{topic:"agent-review"\}/, skill)
+  }
+})
+
 test('公开业务校验识别有效注册并拒绝遗漏活跃 Agent 的发布清单', t => {
   const { fixture } = temporaryFixture(t)
   function validate(root) {
@@ -155,7 +185,8 @@ test('公开业务校验识别有效注册并拒绝遗漏活跃 Agent 的发布�
     assert.ok(result.stdout, result.stderr)
     return JSON.parse(result.stdout)
   }
-  assert.equal(validate(fixture).valid, true)
+  const initial = validate(fixture)
+  assert.equal(initial.valid, true, JSON.stringify(initial.errors))
   write(fixture, 'release-manifest.yaml', releaseRegistration([]))
   assert.equal(validate(fixture).valid, false)
   write(fixture, 'release-manifest.yaml', releaseRegistration(['method-fixture']))
@@ -172,7 +203,7 @@ test('原生业务预览不写入，应用成功且固定来源保持只读', t 
   const source = 'business:method-fixture'
   const detail = call('business/detail', { source })
   assert.equal(detail.id, 'method-fixture')
-  const path = 'dsh/workspace/AGENTS.md'
+  const path = 'dsh-home/AGENTS.md'
   const prior = call('edit/read', { experiment_id: source, path })
   const content = '# 更新后的固定业务角色\n'
   const input = { experiment_id: source, edits: [{ path, content, expected_sha256: prior.sha256 }] }

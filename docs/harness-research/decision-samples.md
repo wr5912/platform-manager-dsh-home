@@ -12,7 +12,7 @@
 
 流程与任务说明真实行业场景和当前决策目的。可从已有安全事件、客服、发票或智能体运行记录提炼相应判断，但没有某类材料时不为覆盖行业名称虚构输入。补证、暂停或升级在当前流程确实可选、且可见材料足以支持时，本身就是有业务价值的决策；任务不清、选项无据或被评对象缺失导致的无法标注则应跳过，两者不能混称为“证据不足”。
 
-构建批次时说明所选决策支持的业务能力及实际场景，核对典型任务、异常恢复和必要边界的覆盖情况；缺少某类真实材料时记录缺口，不用相同轨迹改写或合成结果冒充独立业务证据。覆盖与效果判断参考[智能体能力数据集建设参考](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/standards/SOURCES.md#智能体能力数据集建设参考)，仍按本方法的来源、时点和用途合同办理。
+构建批次时说明所选决策支持的业务能力及实际场景，核对典型任务、异常恢复和必要边界的覆盖情况；缺少某类真实材料时记录缺口，不用相同轨迹改写或合成结果冒充独立业务证据。覆盖与效果判断参考[智能体能力数据集建设参考](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/docs/standards/SOURCES.md#智能体能力数据集建设参考)，仍按本方法的来源、时点和用途合同办理。
 
 用户可明确委托 AI 复核。普通管理会话通过 `datasets/review` 记录实际 Session、模型、时间及 `functional_validation` 用途；改写标签保留 `ai_annotation` 与原始来源，逐题复核标记为 `ai_delegated`。这项记录不表示人工或独立真值。固定抽样专项仍只生成待复核候选。
 
@@ -49,4 +49,4 @@
 
 复核并明确用途后保存平台实际导出回执。使用程序仓库 `node packages/host/hep-compute-variants/contracts/platform-export.ts` 将 choice、noul 和 score 的 v2 导出转为原生数据，保留标签、软分布、来源和用途。平台复核和原始轨迹 IR 分别保留各自证据。缺少真实回执或分组、同源跨用途、来源核对不通过时，转换会阻断并写入报告。
 
-详细办理路径见[算力变体研究](compute-variants.md)与[KEV 技能配置](kev-medium-variant-skills.md)。当前固定抽样任务到保存与回读结束；后续技能不通过改变会话范围接管当前任务。
+详细办理路径见[算力变体研究](compute-variants.md)与[KEV 数据输入与交接](../../skills/kev-trace-pipeline/SKILL.md)。当前固定抽样任务到保存与回读结束；后续技能不通过改变会话范围接管当前任务。

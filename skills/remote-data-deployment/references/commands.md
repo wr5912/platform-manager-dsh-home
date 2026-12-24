@@ -1,40 +1,25 @@
-# 远端更新命令
+# 部署入口选择
 
-执行前阅读程序根 `docs/platform-design/23_离线一键打包与安装.md` 并核对当前 `packages/tooling/hep-deploy/platform-support/dsh-deploy --help`。下列变量必须来自本次只读核对，不能原样执行占位值；命令由普通管理会话已提供的原生 Bash 执行，不落成另一套部署脚本。
+`deploy` 指向当前安装配套的 `packages/tooling/hep-deploy/platform-support/dsh-deploy`。变量从本次授权和实际回执取得。操作前按所在工作区的环境合同准备。预检与应用的安装根、来源和摘要保持一致。
 
-## 已安装仓库的增量更新
+## 单仓组件
 
-`hep_tool_root` 是受信任程序根；`hep_source_program_root` 是已准备的程序来源。仅更新数据时，后者的 HEAD 必须与目标程序提交一致，预检若仍包含程序变化则停止。`hep_source_data_root` 是待交付的数据仓库；`hep_remote_program_root`、`hep_remote_data_root` 是现场核实的远端绝对路径，`hep_ssh_target` 是授权的 SSH 目标。
-
-先仅执行预检：
+仅限完整离线安装中的 `business-agents` 或 `harness-engineering-platform-data`。在来源环境准备已提交版本，使用正式交付通道送达目标。在目标安装环境执行预检，确认介质和目标路径。
 
 ```bash
-hep_update_args=(update
-  --program-root "$hep_source_program_root"
-  --data-root "$hep_source_data_root"
-  --ssh "$hep_ssh_target"
-  --prefix "$hep_remote_program_root"
-  --remote-data-root "$hep_remote_data_root")
+"$deploy" pack-component --component "$component" --commit "$commit" --environment "$environment" --out "$zip"
+"$deploy" update --component "$component" --bundle "$zip" --dry-run --json
 ```
 
-目标为最小数据安装时，先追加这一项；完整安装不追加：
+获准应用时在目标环境去掉 `--dry-run`。需要恢复时先核对备份归属和代次，使用 `update --component "$component" --rollback --dry-run --json` 预检，按恢复授权执行并复测。
+
+## 双仓增量入口
+
+仅用于工具明确支持的既有安装。目标路径取远端绝对路径。此入口使用程序、数据两个已提交快照，不能据此承诺同步未提交内容、现场配置或独立管理 HOME。
 
 ```bash
-hep_update_args+=(--minimal-data)
+"$deploy" update --program-root "$source_program" --data-root "$source_data" \
+  --ssh "$target" --prefix "$installed_program" --remote-data-root "$installed_data" --dry-run
 ```
 
-```bash
-"$hep_tool_root/packages/tooling/hep-deploy/platform-support/dsh-deploy" "${hep_update_args[@]}" --dry-run
-```
-
-核对预检回执符合本次授权，且执行参数和来源未变化后再应用：
-
-```bash
-"$hep_tool_root/packages/tooling/hep-deploy/platform-support/dsh-deploy" "${hep_update_args[@]}"
-```
-
-不默认追加 `--install-deps` 或 `--start`；确有需要时按工具合同将选项加入同一参数组，重新预检再应用。不能省略远端目标参数后误用本地源码更新入口。整库更新不包含未提交文件；不要用 `--allow-dirty` 或不存在的 `--data-only` 试图改变该合同。
-
-## 指定实例的业务 source 更新
-
-在目标五仓工作区的业务仓保存当前 `business:<agent-id>` 文件，或使用 `packages/tooling/hep-deploy/platform-support/hep agent edit/read`、`edit/preview`、`edit/apply`；通过 `--input <JSON文件>` 传入 `source_id`、Agent 根下的相对路径和真实原文件摘要。需要编译的 Managed TypeScript 使用 `assets/build-preview`、`assets/build`，其 `experiment_id` 填业务 selector。保存后以 `packages/tooling/hep-deploy/platform-support/hep instance reload <实例名> --dry-run` 获取来源和运行代次摘要，再按同一命令的摘要参数重载，读回实际装载回执并验证行为。固定 `business:<agent-id>@<tag或commit>` 来源只读，新版本须选择新的来源创建或重新创建实例；跨主机完整资产交付使用平台 ZIP 全量更新。
+最小数据安装按目标合同增加 `--minimal-data`。预检可能产生传输暂存。用户仅授权数据更新时，若有程序或依赖变化则停止此路径。安装依赖、重载、迁移分别确认适用范围和现有授权。

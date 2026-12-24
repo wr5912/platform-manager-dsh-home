@@ -30,4 +30,4 @@ description: "只读审计 DSH 执行轨迹的版本、事件序列、surface �
 
 本技能复用程序侧公开研究工具；不要复制另一个解析器。若依赖缺失，继续阅读原始数据做有限审查，并明确自动检查未运行。
 
-公开依赖：[kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md)。`<kev_data>` 为 program_root 下 packages/host/hep-compute-variants/contracts；无需安装其他技能的私有资料。
+公开依赖：[kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-compute-variants/docs/kev-data.md)。`<kev_data>` 为 program_root 下 packages/host/hep-compute-variants/contracts；无需安装其他技能的私有资料。

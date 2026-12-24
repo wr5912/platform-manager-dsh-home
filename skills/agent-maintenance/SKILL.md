@@ -11,11 +11,13 @@ description: 整理智能体版本用途和特性，维护已授权目标的说�
 
 创建或改变 active 状态时，同步业务仓已有 `release-manifest.yaml` 的 active_agent_ids 与 manifest.yaml；该登记保证当前资产与打包选择一致，不表示已经发布。
 
-业务环境变量合同从选定 Harness 自动生成：公开名称、默认值与填写说明只维护 Agent 根目录下的 `deployment.env.example`，凭据名维护 `harness.yaml` 的 `credential_environment_keys`。平台实例与独立包共用合同，无需另改平台变量清单；平台现场覆盖写数据仓 `config/deployment.yaml` 的 `runtimeEnvironment`，独立包写 `config/deployment.env`，显式空值保留。增删声明后重载平台实例或重新导出独立包；已导出的包保持冻结声明。Harness 参数变更复用标准 Runtime 镜像。
+新建托管 Web 实例默认 HTTP、无需登录。协议和登录方式分别核对。仅 HTTPS 需要入口固定 IP 与签发配置，证书准备失败先查错误和资源登记。入口使用后端 `access_url`，核对网页、会话和 WebSocket 的实际协议。
 
-托管与独立实例共用原生 DSH MCP 发现、调用、资源与重连机制。托管实例按服务 ID 动态取得平台当前连接参数和凭据，宿主回环服务经平台 MCP 出口访问，不把现场 IP 写死在 Harness 或手工改托管 HOME。独立包使用目标环境本地配置；分组 Token 由平台生成，保存分组即可取得连接。通知订阅等公开参数从 Agent 根目录下的 `deployment.env.example` 进入包内 `config/deployment.env`；修改后执行 `./dsh-dev up --replace`，模型与 MCP 连接及凭据使用包内 configure 入口。网络安全运营专家可在同一文件设置 `THREAT_ANALYSIS_MODEL_PROVIDER`、`THREAT_ANALYSIS_MODEL` 和可选 `THREAT_ANALYSIS_REASONING_EFFORT`；留空继承主模型，重启后用于新任务。JSON 使用 UTF-8、两空格缩进和可读中文。通知卡片分别核对订阅、权威状态、填入输入框、已有草稿保留、状态颜色及没有自动发送，页面加载不能替代实际交互。
+公开参数取自目标 `deployment.env.example`，凭据名见 `harness.yaml`。托管覆盖由部署方管理，助手通过平台工具查询。独立包用其配置入口。增删声明后按影响重载或重新导出，已导出包沿用冻结声明。MCP 按 `mcp-composition` 核对实际服务、分组与调用，避免手改托管 HOME。
 
-当前状态与历史观察分别判断。必要时沿后续证据引用核对当前实例；历史待办不证明现在仍未完成。隔离工作区的验收记录可支持其说明的事实，但不能证明正式实例已装载同一资产。需要方法时按需读取 `research/read-reference` 的 controlled-improvement 或 inheritance-and-fusion。
+## 业务智能体工程审查
+
+用户要求工程审查时，通过 `platform_agents` 的 `research/read-reference {topic:"agent-review"}` 按需读取原则，核对返回的路径和摘要。先固定实际版本和授权范围，再核验相关原则。完整审查逐项记录 P01–P12 的证据、反例与待验证项。区分业务专业结论和工程证据。普通实例操作无需加载全文。
 
 ## 整理用途和特性
 

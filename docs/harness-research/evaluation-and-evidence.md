@@ -27,7 +27,7 @@ Agent 的 `evaluation.md` 是当前业务 Case 的唯一维护位置，每个 Ca
 
 任务失败后先核对输入、工具、环境、执行与评判，再判断是否存在具体的数据缺陷。能定位时说明缺失、过时、错误标注或覆盖不足如何影响任务，修订后按同一业务口径对照验证；暂不能定位时保留替代解释，不将所有失败归因于数据。数据本体改善与下游能力收益分别报告。
 
-能力与场景、过程数据、质量评价和反馈闭环参考[智能体能力数据集建设参考](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/standards/SOURCES.md#智能体能力数据集建设参考)。具体来源与采用边界由该条目维护，不将指南的固定量级、百分比或行业组织方式作为当前任务门槛。
+能力与场景、过程数据、质量评价和反馈闭环参考[智能体能力数据集建设参考](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/docs/standards/SOURCES.md#智能体能力数据集建设参考)。具体来源与采用边界由该条目维护，不将指南的固定量级、百分比或行业组织方式作为当前任务门槛。
 
 ## 证据分层
 

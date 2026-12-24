@@ -14,7 +14,7 @@ description: "从本地 DSH 轨迹、平台已复核 v2 导出或既有 KEV JSON
 | 平台固定 Run 的“抽取决策样本” | 使用已有 `decision-sample-extraction` 的单题合同；不自造来源或人工复核 |
 | 原始本地 trace，且当前任务允许离线文件处理 | 从下表首个未完成阶段开始 |
 | 平台已复核、已分用途的四类 v2 导出回执 | 读取 `references/platform-export.md`，执行桥接；保持既有分组，不重新随机切分 |
-| 既有 KEV JSONL，例如旧八类路由数据 | 读取 `references/legacy-native.md`；用 legacy-native.mts inspect 检查，真实复核后 build/audit；不伪造 DSH 来源 |
+| 既有 KEV JSONL，例如旧八类路由数据 | 读取 `references/legacy-native.md`；用 legacy-native.ts inspect 检查，真实复核后 build/audit；不伪造 DSH 来源 |
 | 已完成的数据集，要训练 | 交接 `kev-training`；格式通过不代表编码或效果通过 |
 
 当前没有实际执行工具时保留计划与缺口，不借 shell、子智能体或会话切换扩大范围。详见 `references/platform-runtime.md`。
@@ -59,7 +59,7 @@ description: "从本地 DSH 轨迹、平台已复核 v2 导出或既有 KEV JSON
 - 各层格式、示例与四种用途：`references/dataset-formats.md`。
 - 既有 KEV 数据接入：`references/legacy-native.md`。
 - 八类网络安全业务路由：`references/security-routing.md`。
-- DSH 事件：[DSH 轨迹审计入口](https://github.com/wr5912/platform-manager-dsh-home/blob/main/skills/dsh-trace-audit/SKILL.md)。
+- DSH 事件：[DSH 轨迹审计入口](../dsh-trace-audit/SKILL.md)。
 - 平台 v2 导出转换：`references/platform-export.md`。
 - 平台作用域：`references/platform-runtime.md`。
 - 训练与任务比较：`references/training-handoff.md`。
@@ -68,7 +68,7 @@ description: "从本地 DSH 轨迹、平台已复核 v2 导出或既有 KEV JSON
 
 ## 公开研究工具依赖
 
-数据转换与检查复用程序根的 [kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md)。通过平台 context 返回的 program_root 设置 HARNESS_PROGRAM_ROOT，`<kev_data>` 指该根下 packages/host/hep-compute-variants/contracts；工具源码只在程序仓库维护。技能自带的方法、输入合同、模板与阶段说明保留在本包。工具缺失时停止执行并说明依赖，不读取兄弟技能私有脚本兜底。
+数据转换与检查复用程序根的 [kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-compute-variants/docs/kev-data.md)。通过平台 context 返回的 program_root 设置 HARNESS_PROGRAM_ROOT，`<kev_data>` 指该根下 packages/host/hep-compute-variants/contracts；工具源码只在程序仓库维护。技能自带的方法、输入合同、模板与阶段说明保留在本包。工具缺失时停止执行并说明依赖，不读取兄弟技能私有脚本兜底。
 
 ## 数据准备与审计交接
 
