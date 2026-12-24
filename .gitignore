@@ -24,6 +24,7 @@ settings.yaml.imported
 # Generated profile links and platform overlays
 node_modules/
 profiles/**/cordis.yml
+!profiles/headless/cordis.yml
 profiles/harness-platform/harness-platform.patch.yml
 profiles/harness-platform/harness-platform.sources.json
 .local/
