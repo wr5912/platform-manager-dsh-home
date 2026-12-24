@@ -57,8 +57,7 @@
   },
   "local_additions": [
     "LICENSE",
-    "UPSTREAM.json",
-    "UPSTREAM.md"
+    "UPSTREAM.json"
   ],
   "verification": {
     "date_utc": "2026-10-26",

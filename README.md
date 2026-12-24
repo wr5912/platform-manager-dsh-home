@@ -1,6 +1,6 @@
 # 平台管理助手 DSH HOME
 
-这里维护管理助手的[运行身份](AGENTS.md)、[任务分流](skills/workspace-management/SKILL.md)、[方法索引](docs/README.md)和原生 [Profile](profiles/)。开发协作见 [AGENTS.override.md](AGENTS.override.md)。审查业务智能体时，按需读取[业务智能体审查原则](docs/harness-research/agent-review.md)。
+按任务查看[运行身份](AGENTS.md)、[任务分流](skills/workspace-management/SKILL.md)、[工作区指南](docs/workspace-guide.md)、[研究方法](docs/harness-research/README.md)和[业务智能体审查原则](docs/harness-research/agent-review.md)。维护 HOME 前读[研发协作约定](AGENTS.override.md)。
 
 ## 使用与核验
 
@@ -16,3 +16,5 @@ source ./tools/hep-env.sh --inherit
 按 [harness-platform](profiles/harness-platform/package.json) 核对 Bundle、有效补丁及跳过项。用新会话确认身份、Skill 发现与实际工具调用。已打开的会话沿用其 Preset。可选订阅授权和模型选择由现场配置。回退时核对程序、插件与 HOME 是否匹配。
 
 原生会话、附件、授权和生成状态随目标 HOME 保留。更新只交付版本化资产。凭据随所属配置管理，用户明确排除的 DeepSeek API Key 留在 Git 工作树之外。
+
+按[七仓文档原则](https://github.com/wr5912/hep-lab/blob/feat/PLATFORM-quasi-production-20261122/REVIEW.md#文档保留与退役)精简保留材料。任务方法归对应 Skill，避免复述工具 Schema。修改后用新会话核对发现、读取和实际调用。

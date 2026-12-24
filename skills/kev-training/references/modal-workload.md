@@ -24,4 +24,4 @@
 - 原生训练计划器不包装本配方。Modal train 的可配增强与原生配方不同，见 [training-run.md](training-run.md#官方-modal-路径的差别)；不向官方 CLI 添加未支持参数，也不把已登记 SSH 服务器静默换成 Modal。
 - 保留作业身份和已有产物；网络报错后先查询原作业，结果未知时不换名称重复启动。实际确认未启动或已失败后，才按官方不可变名称规则创建新尝试。
 
-官方来源固定于 [jaredpalmer/kev@2074cc44256200bb37540103fa4572901faa10f3](https://github.com/jaredpalmer/kev/tree/2074cc44256200bb37540103fa4572901faa10f3/skills/kev-finetune)，本地 [UPSTREAM.md](.upstream/kev-finetune/UPSTREAM.md) 与 [UPSTREAM.json](.upstream/kev-finetune/UPSTREAM.json) 保留原始来源记录。执行时使用已核对的本地固定副本，不照抄原文 main 下载示例；包外链接按该固定上游仓库解析。适配变更只写本地入口或另立适配文件，不修改上游原文件。
+从[上游清单](.upstream/kev-finetune/UPSTREAM.json)核对固定提交、许可与文件摘要。使用本地固定副本，按对应上游提交解析包外引用。保留原件，适配写在包外。

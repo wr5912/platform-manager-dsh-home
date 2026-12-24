@@ -8,6 +8,8 @@
 
 根据变更检查实际 Profile/Skill 装载，并通过新建的管理会话验证受影响的理解、工具调用与效果。静态检查与真实模型结果分别说明。跨仓事项查阅父工作区 AGENTS.md（存在时）；按用户授权连续完成实现、验证和提交。
 
+【判断】按[七仓文档原则](https://github.com/wr5912/hep-lab/blob/feat/PLATFORM-quasi-production-20261122/REVIEW.md#文档保留与退役)审查现有说明，运行方法归对应 Skill，原文和回执按来源保留。
+
 完成任务前运行 `hep check`。检查失败先修复或登记附理由、期限的豁免，见[ADR-0002](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/docs/adr/0002-checks.md)。
 
 研发指引、生成物、运行记录与提交格式分别见 C-AGENTS-01、C-SSOT-06、C-SEC-01、C-COMMIT-01。

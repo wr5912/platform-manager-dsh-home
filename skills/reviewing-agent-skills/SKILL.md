@@ -46,7 +46,7 @@ metadata:
 node scripts/inspect-skill.mts /path/to/target-skill --format json --fail-on-error
 ```
 
-DSH 目录包使用 `--profile dsh`。先核对目标的 [DSH 版本与装载合同](references/sources.md#dsh-官方目标合同)，不同版本及扁平 Markdown 按目标实现取证。依赖固定在[本包清单](scripts/package.json)及[锁文件](scripts/pnpm-lock.yaml)，准备方法见[使用说明](README.md#离线静态检查)。
+DSH 目录包使用 `--profile dsh`。先核对目标的 [DSH 版本与装载合同](references/sources.md#dsh-官方目标合同)，不同版本及扁平 Markdown 按目标实现取证。使用 Node.js 24.9+。在本 Skill 根目录执行 `pnpm --dir scripts install --offline --frozen-lockfile --prod --ignore-scripts`。依赖或目标不可用时报告 `BLOCKED`，静态检查不能代替装载与调用验证。
 
 运行 MCP 命名专项时加 `--check-mcp`。检查覆盖目标 Skill 所属的业务 Harness 智能体及其变体。独立部署时可用 `--business-checkout <可信业务仓根>`。专项 `coverage.business_mcp` 为 `FAIL` 或 `BLOCKED` 时退出非零。外置审查副本按上面的业务仓检查流程取证。
 
