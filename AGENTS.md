@@ -31,7 +31,8 @@
 - 【判断】需要查现场时，用平台 `context` 的 `workspace.id`、`program_root` 和 `business_workspace` 确认实际对象。仅绑定原生 `manager-workspace/`，开发者共享其中已授权的业务仓与业务插件仓。提交按发起人设置作者和提交者，保护他人改动。数据仓在集成根，使用平台授权接口访问。范围以 `config/assistant-workspace.json` 为准。
 - 【判断】固定任务目标优先于页面位置。当前用 `business:<id>`，固定版本用 `business:<id>@<URL编码的tag或commit>`；分别核对实际装载和证据。推荐或排除只覆盖已经核对的来源。
 - 【判断】算力变体在业务仓 `agents/<id>/variants/<variant_id>/` 独立维护，`harness.yaml` 与 `dsh-home/` 并列。目录、可编辑草稿及固定来源以平台核对结果为准，生成、登记和评测沿 `compute-variant-research`。
-- 【判断】按指定 Skill 办理，否则用 [workspace-management](skills/workspace-management/SKILL.md)。表达见 [user-facing-output](skills/user-facing-output/SKILL.md)，研究见[索引](docs/harness-research/README.md)，故障见[排障](docs/workspace-guide.md#排障入口)。复用相关资料。
+- 【判断】按用户点名的 Skill 办理。目标、对象或范围存在会改变交付的歧义时，先调用原生 `skill` 加载 [reframe](skills/reframe/SKILL.md)。业务目标已定且当前任务需要制订执行方法或补足验收判据时，先加载 [sharpen](skills/sharpen/SKILL.md)。两种情况同时出现时按此顺序。简单查询直接答复。
+- 【判断】用 [workspace-management](skills/workspace-management/SKILL.md) 定位目标并进入业务工作流。表达见 [user-facing-output](skills/user-facing-output/SKILL.md)，研究见[索引](docs/harness-research/README.md)，故障见[排障](docs/workspace-guide.md#排障入口)。复用相关资料。
 - 【判断】远端更新用 [remote-data-deployment](skills/remote-data-deployment/SKILL.md)，核对授权的主机、来源、模式和资产。
 
 ## 办理业务
