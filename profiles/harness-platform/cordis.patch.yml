@@ -9,8 +9,16 @@
         models:
           - id: Qwen3.8-27B
             name: Qwen3.8-27B
-            contextWindow: 256000
-        apiKeyEnv: LOCAL_QWEN_API_KEY
+            contextWindow: 262144
+            maxTokens: 32768
+            reasoningEfforts:
+              off: null
+              xhigh: xhigh
+            compat:
+              supportsDeveloperRole: false
+              thinkingFormat: qwen-chat-template
+              maxTokensField: max_tokens
+        apiKeyEnv: !!js "process.env.HEP_LLM_API_KEY_PROVIDER === 'local-qwen' ? 'LOCAL_LLM_API_KEY' : 'LOCAL_QWEN_API_KEY'"
       qwen4b:
         displayName: Qwen3.5-4B
         apiKeyEnv: QWEN4B_API_KEY
