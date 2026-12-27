@@ -26,7 +26,7 @@ HEP 项目的跨仓替换、存量数据处置及退役验收遵循[七仓退役
 | 项目合同 | 按目标版本已采用的资产、目录、依赖、发布及部署规则判定。Harness 工程平台（HEP）的适用要求见第四节。 |
 | 工程设计原则 | 按职责、耦合、变更成本、复用范围及可验证性评价。提出缺陷时应给出具体影响或反例。目录偏好、文件行数和插件数量不能单独构成否决依据。 |
 
-本文的 DSH 示例以 [0.3.0-rc.1 对应提交 `bb6cdc38265d`](https://github.com/deepseek-ai/deepseek-harness/tree/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87) 为参照。审查其他版本时，重新核对有差异的接口与行为。评审机全局安装的 DSH、平台管理助手的 Profile 和目标业务实例应分别确认。
+本文的 DSH 示例以 [0.4.0-rc.1 对应提交 `a27af8b2726e`](https://github.com/deepseek-ai/deepseek-harness/tree/a27af8b2726eccfcbdbffc1c79b5100248bb81bc) 为参照。审查其他版本时，重新核对有差异的接口与行为。评审机全局安装的 DSH、平台管理助手的 Profile 和目标业务实例应分别确认。
 
 ## 二、开发与审查从哪里开始
 

@@ -18,11 +18,11 @@
 
 ## DSH 官方目标合同
 
-`--profile dsh` 的目标版本为 `0.3.0-rc.1`，固定提交 `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`。
+`--profile dsh` 的目标版本为 `0.4.0-rc.1`，固定提交 `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`。
 
-- [skill-filesystem README](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem/README.md) 说明资源形态、查找范围和调用开关。
-- [skill-filesystem 实现](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem/src/index.ts) 定义原生 frontmatter、`whenToUse`、`metadata` 和调用开关。
-- [skill registry 实现](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill/src/index.ts) 定义 ASCII kebab-case 名称及注册合同。
+- [skill-filesystem README](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/skill/skill-filesystem/README.md) 说明资源形态、查找范围和调用开关。
+- [skill-filesystem 实现](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/skill/skill-filesystem/src/index.ts) 定义原生 frontmatter、`whenToUse`、`metadata` 和调用开关。
+- [skill registry 实现](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/skill/skill/src/index.ts) 定义 ASCII kebab-case 名称及注册合同。
 
 DSH 扩展合法性、通用可移植性、原生装载和实际调用效果分别报告。官方参考拒绝扩展字段不自动等于 DSH 缺陷；DSH 宽松接收某字段也不自动满足通用规范。
 
