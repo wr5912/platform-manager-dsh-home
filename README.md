@@ -1,25 +1,22 @@
-# 平台管理助手 DSH Home
+# 平台管理助手 DSH HOME
 
-本仓库以文件保存平台管理助手的原生 Harness：原则、技能、研究方法和稳定 Profile。Harness 资产不写入数据库。初始化后的目录同时作为实际 DSH HOME；会话、附件、身份、反馈、工作区登记和生成配置保存在这里，运行状态由 Git 忽略；凭据可按任务需要随所属配置纳入 Git。用户明确排除的 DeepSeek API Key 保留在 Git 工作树之外，不提交或推送到 GitHub。
+按任务查看[运行身份](AGENTS.md)、[任务分流](skills/workspace-management/SKILL.md)、[工作区指南](docs/workspace-guide.md)、[研究方法](docs/harness-research/README.md)和[业务智能体审查原则](docs/harness-research/agent-review.md)。维护 HOME 前读[研发协作约定](AGENTS.override.md)。
 
-运行环境使用 Node.js 24.9+、Python 3.10+。从匹配程序仓运行 `platform/hep platform prepare`；入口统一加载环境，直接脚本使用五仓 `tools/with-env.sh` 或程序 `platform/tool-env.sh`，无需逐条 export 解释器和业务路径。Python 测试使用 pytest。`hep-lab` 将本目录登记为管理助手 HOME，独立安装默认使用数据根 `.local/platform-home`；同一工作区使用统一入口解析出的这一份 HOME。
+## 使用与核验
 
-| Profile | 来源与用途 |
-|---|---|
-| `harness-platform` | 原生 `dsh-base`、`dsh-web-app` 与平台插件组合，提供管理界面与原生对话 |
-| `headless` | 原生 `dsh-base`、`dsh-headless`，用于无界面调用 |
-| `studio-dev` | 原生基础组合，供开发扩展 |
+管理助手使用集成根下的 `platform-manager-dsh-home/`。平台管理入口以 `standard` 创建会话，工作目录是 `manager-workspace/`。个人开发机将业务智能体仓和业务插件仓检出到当前开发者的分支。会话和附件按归属授权。数据仓由宿主管理，助手通过平台接口访问。详见[工作区与访问范围](docs/workspace-guide.md)。
 
-原生 bundle 从匹配的 DSH 安装解析；平台插件及路径 Overlay 由 `prepare` 构建，生成文件不绑定源仓。用户自行创建的 `web`、`web-source` Profile 可共存，平台不依赖它们。
+个人开发者使用本机 GitHub 身份提交和推送，在 PR 中查看检查和评审。可将 PR 地址交给 DSH 原生 Forge 面板跟踪。主线成果通过 Git 同步到个人分支，平台更新沿用本地账号与工作树。
 
-`harness-platform` 默认启用 `dsh-plugin-subscriptions`，由 DSH 原生 Profile 装载。Profile 锁定 npm 发布版本，离线安装包携带打包时已安装的依赖。安装时订阅依赖不可取得，或 DSH 启动时跳过订阅 bundle，管理助手仍使用默认模型 `deepseek-official/deepseek-flash`。 [DSH 插件打包与发布规范](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
+在 `hep-lab/` 根准备匹配的程序与 HOME，依赖版本沿工作区锁和工具链预检。
 
-可在 DSH 设置中授权 Codex，随后在模型选择器中选用其订阅模型。订阅查询和请求失败由订阅入口或相应会话显示，已选用 Codex 的会话可以手动切换模型。新安装的订阅授权由现场配置，部署更新保留目标 HOME 中已有的授权状态。
+```bash
+source ./tools/hep-env.sh --inherit
+./harness-engineering-platform/packages/tooling/hep-deploy/platform-support/hep platform prepare
+```
 
-含数据的部署包保存现场配置和完整 HOME 状态；更新保留目标现场状态。会话、附件、反馈、身份及凭据需要随包备份和恢复，日志、缓存与依赖可重建。部署包含秘密，应作为私有运行制品保存。
+按 [harness-platform](profiles/harness-platform/package.json) 核对 Bundle、有效补丁及跳过项。用新会话确认身份、Skill 发现与实际工具调用。已打开的会话沿用其 Preset。可选订阅授权和模型选择由现场配置。回退时核对程序、插件与 HOME 是否匹配。
 
-当前 Profile 要求 DSH `0.2.2-rc.2`，版本以平台程序 `runtime/adapters/dsh-container/source.lock.json` 为准。
+原生会话、附件、授权和生成状态随目标 HOME 保留。更新只交付版本化资产。凭据随所属配置管理，用户明确排除的 DeepSeek API Key 留在 Git 工作树之外。
 
-- [管理助手原则](AGENTS.md)
-- [管理技能](.agents/skills/)
-- [管理与研究方法](docs/README.md)
+按[七仓文档原则](https://github.com/wr5912/hep-lab/blob/feat/PLATFORM-quasi-production-20261122/REVIEW.md#文档保留与退役)精简保留材料。任务方法归对应 Skill，避免复述工具 Schema。修改后用新会话核对发现、读取和实际调用。

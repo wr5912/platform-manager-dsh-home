@@ -9,4 +9,4 @@ allowBuilds:
   protobufjs: false
 
 minimumReleaseAgeExclude:
-  - dsh-plugin-subscriptions@0.9.14
+  - dsh-plugin-subscriptions@0.11.1
