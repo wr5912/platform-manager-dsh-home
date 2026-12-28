@@ -68,7 +68,7 @@ description: "从本地 DSH 轨迹、平台已复核 v2 导出或既有 KEV JSON
 
 ## 公开研究工具依赖
 
-数据转换与检查复用程序根的 [kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-compute-variants/docs/kev-data.md)。通过平台 context 返回的 program_root 设置 HARNESS_PROGRAM_ROOT，`<kev_data>` 指该根下 packages/host/hep-compute-variants/contracts；工具源码只在程序仓库维护。技能自带的方法、输入合同、模板与阶段说明保留在本包。工具缺失时停止执行并说明依赖，不读取兄弟技能私有脚本兜底。
+数据转换与检查复用程序根的 [kev-data 工具合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md)。通过平台 context 返回的 program_root 设置 HARNESS_PROGRAM_ROOT，`<kev_data>` 指该根下 packages/host/hep-compute-variants/contracts；工具源码只在程序仓库维护。技能自带的方法、输入合同、模板与阶段说明保留在本包。工具缺失时停止执行并说明依赖，不读取兄弟技能私有脚本兜底。
 
 ## 数据准备与审计交接
 

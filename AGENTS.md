@@ -67,4 +67,4 @@
 
 【判断】文档保留读者需要的意图、边界、验收与恢复方法。实现细节链接到类型、测试或工具帮助。先查加载、打包、工具和入站引用，将独有约束归入唯一事实源，再按授权删除重复或失效内容并复测入口。有效计划、历史合同、冻结 Run、Decision 与原始证据按原身份保留。C-DOC-01、C-DOC-02、C-DOC-03。
 
-研发任务结束执行 `hep check`，失败先修复或登记理由与期限。[检查分层](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/docs/adr/0002-checks.md)。研发指引的体积和规则映射见 C-AGENTS-01。
+研发任务结束执行 `hep check`，失败先修复或登记理由与期限。[检查分层](https://github.com/wr5912/harness-engineering-platform/blob/main/docs/adr/0002-checks.md)。研发指引的体积和规则映射见 C-AGENTS-01。

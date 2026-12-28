@@ -73,4 +73,4 @@ description: "准备或继续 KEV 微调、编码检查、校准、评估与模�
 
 ## 公开研究工具依赖
 
-离线方案和编码回执使用 [kev-data 公开合同](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-compute-variants/docs/kev-data.md) 的数据复核、原生输入身份与中文报告函数。HARNESS_PROGRAM_ROOT 必须来自平台 context 的 program_root；数据和训练技能均不导入彼此私有脚本。缺失工具时停止准备，不跳过数据复核。部署由 kev-deploy 的公开入口独立负责，训练准备不再要求安装该技能的私有上游包。
+离线方案和编码回执使用 [kev-data 公开合同](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-compute-variants/docs/kev-data.md) 的数据复核、原生输入身份与中文报告函数。HARNESS_PROGRAM_ROOT 必须来自平台 context 的 program_root；数据和训练技能均不导入彼此私有脚本。缺失工具时停止准备，不跳过数据复核。部署由 kev-deploy 的公开入口独立负责，训练准备不再要求安装该技能的私有上游包。
