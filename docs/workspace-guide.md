@@ -1,61 +1,44 @@
 # 管理助手工作区
 
+管理助手的 DSH home 是本仓库。`AGENTS.md`、`.agents/skills/`、`docs/`、原生 Profile 和业务知识均以文件维护，复用 DSH 的规则、Skill、Cordis 和会话机制。Harness 不写入数据库。
+
 ## 默认业务工作区
 
-平台将 `manager-workspace/` 绑定为管理助手的唯一原生工作区。先用 `context` 核对工作区 ID 与实际授权根。获准开发者共享 `business-agents/` 和已接入的 `dsh-business-plugins/` 工作树、Git 索引与工作区文件。提交前核对范围和并行修改，仅对本次操作设置发起人的 Git 作者与提交者。预览、终端和助手工具遵循工作区访问范围。
+平台仅登记 `manager-workspace/` 一个原生工作区，普通新建管理会话的初始 cwd 使用该目录。其中 `harness-engineering-platform-data/` 与 `business-agents/` 是真实、独立的 Git 仓库。两个子仓仅作为业务目标，不另行注册工作区；删除其他工作区只撤销登记，保留会话和磁盘文件。数据仓保存来源登记、当前 Run、历史证据和运行配置；业务仓保存需求、设计、验收定义和当前 Harness。`config/assistant-workspace.json` 声明工作目录与业务范围，`config/repositories.json` 登记业务仓位置。
 
-管理会话和附件按归属授权。`superadmin` 对本工作区的跨账号查阅保留审计，写入、导出和账号管理另行授权。普通管理员的管理职责不自动授予跨账号会话读取权限。共享目录不用于保存私有会话副本。
+拉取 business-agents 时，真实业务网络地址属于 `172.16.x.x` 则优先使用 GitLab，其他环境优先使用 GitHub；首选源不可达再尝试另一端，仍按固定提交核对来源。传输地址不改变既有登记、研究记录或会话中的来源身份，也不以远端名称 `origin` 判断唯一来源。
 
-| 对象 | 从哪里核对 |
-|---|---|
-| 业务资产 | `business-agents/manifest.yaml`、`agents/<id>/harness.yaml`、`evaluation.md` 与 `dsh-home/`。固定 Git 来源只读。 |
-| 业务插件 | 从实际装载回执追到发布包、摘要和授权插件仓。平台插件由独立的平台插件仓维护。 |
-| 宿主数据 | 集成根下的 `harness-engineering-platform-data/` 维护来源、部署、分组和当前编排。`config/assistant-workspace.json` 定义工作区范围，`config/repositories.json` 登记业务来源。助手仅经平台授权接口读取和变更。 |
-| 管理助手 | 集成根下的 `platform-manager-dsh-home/` 提供管理身份、Skill 和 Profile。原生 Session 与 HOME 由 DSH 管理。 |
-| 工具与运行记录 | 程序仓提供平台工具和 Runtime 适配器。按域核对 PostgreSQL 接管状态，运行制品按回执定位。 |
+`harness-engineering-platform` 只作为平台工具与运行时实现来源，`platform-manager-dsh-home` 只作为管理身份、Skill 和 Profile 的装载来源；二者不登记为业务会话 cwd 或业务目标。该边界约束业务目标和默认工作区，不宣称操作系统级文件权限隔离；DSH 原生工具仍按其自身权限运行。
+
+| 位置 | 内容 |
+| --- | --- |
+| 程序仓库 `platform/`、`runtime/` | 平台程序、MCP 框架、组合执行能力、Runtime 适配器 |
+| 数据仓库 `agents/`、`evolution/` | 来源登记、当前 evolution/runs 与历史记录 |
+| 数据仓库 `config/`、`mcp/` | 平台登记的 MCP 服务、组合编排、来源和运行配置 |
+| 业务仓库 `agents/<id>/` | 可复用 Harness；DSH 的 workspace、presets、managed 配置和业务 MCP 声明 |
+| 本仓库 `.agents/skills/`、`docs/` | 管理助手身份、方法、业务 MCP 配置和组合开发能力 |
+
+业务 Harness 入口为业务仓的 `agents/<id>/harness.yaml`。当前来源为 business:<id>，固定 Git tag/commit 使用 @ 引用且只读；未提交修改允许使用，dirty 只作提示。必要构建后，通过指定实例重载并核对实际装载及新 Session 的业务效果，历史 Run 保持自身冻结事实。
 
 ## 启动
 
-按[管理助手 HOME](../README.md#使用与核验)准备。从集成根加载 `source ./tools/hep-env.sh --inherit` 后，在程序仓按授权使用 `./packages/tooling/hep-deploy/platform-support/hep platform start`。核对管理 Profile 的有效补丁、Preset、显式 Skill 根和新会话工作目录。业务插件在选定业务实例另行验证。
+在程序仓库运行：
+
+```bash
+./platform/hep platform prepare
+./platform/hep platform start
+```
+
+未显式指定管理助手 HOME 时，平台依次读取匹配当前数据根的部署定位、工作区外侧的 `platform-manager-dsh-home`，最后使用数据根下的 `.local/platform-home`。账号和模型密钥保存在数据仓库忽略的 `.local/credentials/`，不放入 Harness。
+
+本仓库的 `profiles/` 保存 DSH 原生 Profile 声明；依赖由匹配的 DSH 安装与平台 prepare 提供。`node_modules`、构建缓存、原生会话、设置和授权等本地数据遵循 `.gitignore`。部署备份会同时保留管理助手 HOME 与数据状态，业务实例 HOME 独立保存。
 
 ## 方法入口
 
-从 [workspace-management](../skills/workspace-management/SKILL.md) 分流。研究和审查按[主题](harness-research/README.md)读取。已知业务对象时核对 `business:<id>` 或固定来源和实际装载。历史 Run 保留其冻结来源。
+任务从 `.agents/skills/workspace-management/` 进入，按任务读取构建维护、评测改进、Harness 演进、MCP 组合、跨框架迁移或 KEV 技能。方法索引见 [研究方法](harness-research/README.md)。
 
-### 排障入口
+业务 Harness 保存原生 MCP 服务 ID、分组和工具选择；托管连接参数和凭据动态取平台当前登记，宿主回环服务通过统一 MCP 出口访问。独立实例从现场本地配置取参数，复用同一原生机制。分组 Token 自动生成，保存分组即可连接，不手工改托管 HOME 或将 IP 写死在 Harness。开发组合时使用 [MCP 组合方法](../.agents/skills/mcp-composition/SKILL.md)，业务实现说明见 [安全运营组合](mcp-security-operations.md)。平台登记及组合内容保存在数据仓库文件中。
 
-- 平台故障保留请求、状态码、错误与操作 ID，通过授权入口查询。需要程序侧诊断时交给平台维护者。
-- 业务故障按 Agent ID 和版本查对应的 `troubleshooting.md`（如有）、实际配置与加载回执。配置修改和实例操作按授权办理。
+原生执行工具需要调用公开脚本时，先通过五仓 tools/with-env.sh、业务仓同名入口或程序 platform/tool-env.sh 生效统一环境，不逐条 export 解释器和数据路径；Python 测试使用 pytest。模型、插件或 Profile 变更后，以 DSH 原生装载回执和真实会话确认生效。安装 DSH-Think-zh、Codex Connect 等插件时，把 `DSH_HOME` 指向本仓库，并使用 `harness-platform` Profile；授权文件只保存在忽略的本地目录。远端部署遵循已授权的目标与范围。
 
-## 任务文件
-
-助手和终端从进程的 `TMPDIR` 取得本次分配的 `tmp/`，同级 `out/` 用于下载交付。运维在宿主打开、检查或结清任务目录时使用以下 CLI，`PROGRAM_ROOT` 和 `TASK_ID` 取自平台配置及实际回执。
-
-```bash
-"$PROGRAM_ROOT/packages/tooling/hep-deploy/platform-support/hep" data task-files open --json
-"$PROGRAM_ROOT/packages/tooling/hep-deploy/platform-support/hep" data task-files inspect --task-id "$TASK_ID" --json
-"$PROGRAM_ROOT/packages/tooling/hep-deploy/platform-support/hep" data task-files close --task-id "$TASK_ID" --state completed --json
-```
-
-`open` 返回 `task_id`、`tmp` 和 `out`。暂停或换会话继续时，先用 `inspect` 核对原任务目录，再调用 `open --task-id "$TASK_ID" --json` 刷新活动时间，然后读写文件。回执显示目录缺失或已过期时，新开任务并告知用户旧文件状态。子任务沿用父任务分配的 ID，在 `tmp` 下使用独立位置。
-
-- 抓取副本、转换中间文件和临时脚本放在 `tmp/`。给脚本或工具传入回执中的临时路径。用户需要下载的成品放在 `out/`，用 DSH 原生 Markdown 文件链接交付，例如 `[报告](<.tmp/实际任务ID/out/报告.md>)`。当前 cwd 位于其他目录时使用回执里的绝对路径。交付前回读文件，用户能否打开仍以 DSH 原生权限为准。
-- 可长期维护的文件在到期前通过所属仓库的正式入口保存并回读。会话附件、Run、日志、部署制品和凭据沿用各自原生路径。
-- 收尾时等依赖该目录的子进程退出，再调用 `close` 并报告实际交付件。已完成任务从完成时起保留 7 天。打开、暂停、失败或结果未知的任务从最近活动起保留 30 天。`--retain-reason` 只记录原因。再次读写先用 `open` 续作。处理旧散落文件时核对归属、活动任务和直接引用，沿用单独授权的整理流程。
-
-## 层级索引与按需阅读
-
-从最近的索引定位实际对象。实时状态查平台，方法查对应 Skill。每个入口只保留用途、范围和必要链接。实现细节优先引用代码、测试或工具帮助，保留独有的判断依据。移动或删除时检查工具、打包和直接引用，详见[资料维护](../skills/workspace-management/references/document-maintenance.md)。
-
-### 组合编排资产自包含
-
-数据仓 `mcp/compositions/<id>/` 维护组合定义和 Python 源码。共用资料和测试按所属目录维护，跨组合依赖只通过公开 ID、固定发布和输入输出合同。禁止依赖兄弟包私有文件、凭据或运行记录。每个编排只保留当前发布或当前草稿。已执行的 Run 按原身份查询。
-
-业务 Harness 保存服务 ID、分组和工具选择。服务登记和凭据按实际接管结果核对。托管实例消费平台运行配置，独立实例使用目标环境配置。助手按 [MCP 组合方法](../skills/mcp-composition/SKILL.md) 在授权任务中准备与验证源码。
-
-### Skill 资产自包含
-
-- 每个 Skill 是独立的资产包。完成其职责所必需的方法、示例与资料在包内维护；入口 `SKILL.md` 保留触发、路径选择、关键约束和必要索引，详情按需引用 `references/`，可执行辅助放 `scripts/`，模板及静态资源放 `assets/`。不强制创建空目录，也不以篇幅或目录齐全代替任务完整。
-- 禁止将必要方法藏在包外说明文档、兄弟 Skill 的私有文件、临时目录、开发者绝对路径或越界软链接中。显式交给另一 Skill 的独立任务只能使用其公开入口，说明交接的输入、产出与恢复责任；不能用“交接”掩盖本 Skill 的缺失步骤。
-- 项目规范、公开工具合同、业务资产、凭据引用和 Run 保持各自唯一事实源，声明其用途与定位即可，不为自包含复制这些当前事实。必要外部资料应按需纳入包内 `references/` 并标注来源、版本与许可；固定上游快照只读，本地适配单独维护，不产生第二份可编辑权威。
-- 创建、修改、迁移、导出及审查均检查整个包的引用与依赖闭包，包括引用中的引用、脚本导入和静态资源。分别记录包内资源、公开规范/工具依赖、公开 Skill 交接与缺失依赖；必要资源缺失或私有越界依赖不得判为通过。原生装载和业务效果另行验证。检查仅用于资产维护和离线审查，不在 DSH 原生对话上增加检查或拦截。
+验收区分文件保存、实际装载、工具执行和业务结果。外部服务未配置或不可达时记录实际限制，历史记录、模型目录和 Skill 文件不能替代本次执行证据。
