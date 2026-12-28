@@ -4,7 +4,9 @@
 
 ## 使用与核验
 
-管理助手使用集成根下的 `platform-manager-dsh-home/`。平台管理入口以 `standard` 创建会话，工作目录是 `manager-workspace/`。开发者共享已授权的业务工作树，管理会话和附件按归属授权。数据仓由宿主管理，助手通过平台接口访问。详见[工作区与访问范围](docs/workspace-guide.md)。
+管理助手使用集成根下的 `platform-manager-dsh-home/`。平台管理入口以 `standard` 创建会话，工作目录是 `manager-workspace/`。个人开发机将业务智能体仓和业务插件仓检出到当前开发者的分支。会话和附件按归属授权。数据仓由宿主管理，助手通过平台接口访问。详见[工作区与访问范围](docs/workspace-guide.md)。
+
+个人开发者使用本机 GitHub 身份提交和推送，在 PR 中查看检查和评审。可将 PR 地址交给 DSH 原生 Forge 面板跟踪。主线成果通过 Git 同步到个人分支，平台更新沿用本地账号与工作树。
 
 在 `hep-lab/` 根准备匹配的程序与 HOME，依赖版本沿工作区锁和工具链预检。
 
