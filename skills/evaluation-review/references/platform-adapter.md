@@ -1,6 +1,6 @@
 # Harness 用例格式
 
-格式由平台[评测解析器](https://github.com/wr5912/harness-engineering-platform/blob/feat/PLATFORM-quasi-production-20261122/packages/host/hep-evaluation/src/contract.ts)读取；编号及改号操作按办理时核对的平台合同执行。
+格式由平台[评测解析器](https://github.com/wr5912/harness-engineering-platform/blob/main/packages/host/hep-evaluation/src/contract.ts)读取；编号及改号操作按办理时核对的平台合同执行。
 
 ## 四部分结构
 

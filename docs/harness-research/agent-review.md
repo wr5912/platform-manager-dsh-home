@@ -4,7 +4,7 @@
 
 **平台工程审查要判断一个业务智能体是否恰当地使用了 DeepSeek Harness（DSH）的原生能力，新增代码能否独立维护，插件能否按预期装配、隔离、停用和升级，交付版本能否复现已验证的行为。**
 
-HEP 项目的跨仓替换、存量数据处置及退役验收遵循[七仓退役治理](https://github.com/wr5912/hep-lab/blob/feat/PLATFORM-quasi-production-20261122/REVIEW.md#架构演进与退役治理)。
+HEP 项目的跨仓替换、存量数据处置及退役验收遵循[七仓退役治理](https://github.com/wr5912/hep-lab/blob/main/REVIEW.md#架构演进与退役治理)。
 
 ## 一、审查对象与责任
 
@@ -115,7 +115,7 @@ Package 提供实现、资源与导出。Bundle 通过 `dsh.bundle.patch` 组合
 
 ## 四、HEP 项目的适用要求
 
-管理助手通过 `platform_agents research/read-reference` 按需读取 `topic=agent-review`。依据返回的主题、路径和摘要标明本次使用的版本。跨仓事项同时查[《Harness 工程平台七仓库审查原则》](https://github.com/wr5912/hep-lab/blob/feat/PLATFORM-quasi-production-20261122/REVIEW.md)。
+管理助手通过 `platform_agents research/read-reference` 按需读取 `topic=agent-review`。依据返回的主题、路径和摘要标明本次使用的版本。跨仓事项同时查[《Harness 工程平台七仓库审查原则》](https://github.com/wr5912/hep-lab/blob/main/REVIEW.md)。
 
 | 对象 | 取证入口与判据 |
 |---|---|

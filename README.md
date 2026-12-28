@@ -19,4 +19,4 @@ source ./tools/hep-env.sh --inherit
 
 原生会话、附件、授权和生成状态随目标 HOME 保留。更新只交付版本化资产。凭据随所属配置管理，用户明确排除的 DeepSeek API Key 留在 Git 工作树之外。
 
-按[七仓文档原则](https://github.com/wr5912/hep-lab/blob/feat/PLATFORM-quasi-production-20261122/REVIEW.md#文档保留与退役)精简保留材料。任务方法归对应 Skill，避免复述工具 Schema。修改后用新会话核对发现、读取和实际调用。
+按[七仓文档原则](https://github.com/wr5912/hep-lab/blob/main/REVIEW.md#文档保留与退役)精简保留材料。任务方法归对应 Skill，避免复述工具 Schema。修改后用新会话核对发现、读取和实际调用。
