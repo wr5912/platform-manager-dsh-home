@@ -26,7 +26,7 @@
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
     provider: codex
-    model: gpt-6.3-astra
+    model: gpt-6.2-sol
     reasoningEffort: high
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
