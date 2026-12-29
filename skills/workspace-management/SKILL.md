@@ -47,7 +47,6 @@ description: 定位平台管理任务的工作区、目标和当前状态，澄�
 | 向远端平台增量更新数据工作区、管理助手技能或指定版本资产 | `remote-data-deployment` |
 | 审查、质疑或精简已有 Skill | `reviewing-agent-skills` |
 | 将其他框架的智能体工程或资产包迁移为 DSH Harness，并继续构建、装载和验证 | `agent-migration` |
-| 只读清点旧目录或归档 | `legacy-asset-intake` |
 
 已指定 Skill 时沿用当前任务，只在进入其他业务域时补读。实例查看和启停先用 `agent-maintenance`。业务源码检查按[开发者反馈入口](../agent-maintenance/SKILL.md#业务源码检查)报告，由负责开发的用户确定修复范围。知识集成仅写获准的业务 Harness。
 
