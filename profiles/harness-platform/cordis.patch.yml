@@ -6,17 +6,35 @@
         displayName: 业务模型
         api: openai-completions
         baseURL: http://172.16.138.233:8000/v1
-        apiKeyEnv: LOCAL_LLM_API_KEY
         models:
           - id: Qwen3.8-27B
             name: Qwen3.8-27B
-            contextWindow: 131072
-            maxTokens: 8192
-            reasoningEfforts: false
+            contextWindow: 262144
+            maxTokens: 32768
+            reasoningEfforts:
+              off: null
+              xhigh: xhigh
+            compat:
+              supportsDeveloperRole: false
+              thinkingFormat: qwen-chat-template
+              maxTokensField: max_tokens
+        apiKeyEnv: !!js "process.env.HEP_LLM_API_KEY_PROVIDER === 'local-qwen' ? 'LOCAL_LLM_API_KEY' : 'LOCAL_QWEN_API_KEY'"
+      qwen4b:
+        displayName: Qwen3.5-4B
+        apiKeyEnv: QWEN4B_API_KEY
+        api: openai-completions
+        baseURL: http://172.16.138.214:11299/v1
+        models:
+          - id: Qwen3.5-4B
+          - id: lr2e-4_ep3
+          - id: "2e-4"
 
 - id: agent-instructions
   config:
     projectRootMarkers: [ ".manager-workspace", ".git" ]
+
+- id: authentication-token
+  disabled: true
 
 - id: ui-theme
   name: "@deepseek-ai/dsh-client-ui-theme"
@@ -25,9 +43,9 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: codex
-    model: gpt-6.2-sol
-    reasoningEffort: high
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: off
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
   config:
@@ -39,3 +57,6 @@
 - id: llm-subscriptions
   config:
     providers: [ codex ]
+- id: hep-database-browser
+  config:
+    databaseBrowserEnabled: true
